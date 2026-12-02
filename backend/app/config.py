@@ -16,6 +16,35 @@ class Settings(BaseSettings):
     allowed_origins: Annotated[list[str], NoDecode] = []
     max_body_bytes: int = 2 * 1024 * 1024  # Req 20.18 default 2 MB
     db_connect_timeout_seconds: int = 3
+    # Pool settings (see .env.example). Used by app/db/session.py.
+    db_pool_size: int = 5
+    db_max_overflow: int = 5
+    db_pool_timeout_seconds: int = 10
+    # "direct", "session" or "transaction" (transaction = Supabase pooler, no prepared statements).
+    db_connection_mode: str = "direct"
+    # Auth (see app/auth). Server-side only. Issuer is derived from supabase_url.
+    supabase_url: str | None = None
+    supabase_jwks_url: str | None = None
+    jwt_verify_mode: str = "jwks"  # "jwks" or "hs256"
+    supabase_jwt_secret: str | None = None  # only read in hs256 mode
+    # Public key, kept for reference. The service-role/secret key (SUPABASE_SERVICE_ROLE_KEY or
+    # SUPABASE_SECRET_KEY) is deliberately NOT a setting: it is unused, and extra="ignore" skips it.
+    supabase_publishable_key: str | None = None
+
+    # AI (server-side only). See .env.example.
+    ai_provider: str = "gemini"  # "gemini" or "rule_based"
+    gemini_model: str | None = None
+    gemini_api_key: str | None = None
+    ai_timeout_seconds: int = 20
+    prompt_version: str = "v1"
+    ai_cache_ttl_seconds: int = 3600
+    # Quotas per verified user id.
+    ai_quota_per_minute: int = 10
+    ai_quota_per_day: int = 100
+    ai_anon_quota_per_minute: int = 3
+    ai_anon_quota_per_day: int = 20
+    # Guests with no activity for this many days are removed by the cleanup command.
+    anon_cleanup_age_days: int = 30
 
     @field_validator("allowed_origins", mode="before")
     @classmethod

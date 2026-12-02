@@ -43,9 +43,9 @@ def test_health_needs_no_auth_and_reports_database():
     c = make_client()
     res = c.get("/api/v1/health")
     assert res.status_code == 200
-    assert res.json() == {"status": "ok", "database": True}
+    assert res.json() == {"status": "ok", "database": "up"}
     c.app.state.db_check = lambda s: False
-    assert c.get("/api/v1/health").json() == {"status": "degraded", "database": False}
+    assert c.get("/api/v1/health").json() == {"status": "degraded", "database": "down"}
 
 
 def test_request_id_is_generated_and_safe_incoming_id_is_kept():

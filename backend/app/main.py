@@ -7,14 +7,17 @@ import uuid
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import InterfaceError, OperationalError
+from sqlalchemy.exc import TimeoutError as SATimeoutError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from starlette.middleware.cors import CORSMiddleware
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from app.api.v1 import health
+from app.api.v1 import health, me, projects
 from app.config import Settings, get_settings
 from app.errors import AppError
 from app.schemas.errors import STATUS_CODES, FieldError, build_error
+from app.startup_checks import assert_no_exposed_secrets
 
 log = logging.getLogger(__name__)
 
@@ -174,6 +177,13 @@ async def _http_handler(request: Request, exc: StarletteHTTPException) -> JSONRe
     return _error_response(_request_id(request.scope), exc.status_code, code, message)
 
 
+async def _db_error_handler(request: Request, exc: Exception) -> JSONResponse:
+    # Connection failures and pool timeouts. Details only in logs.
+    rid = _request_id(request.scope)
+    log.warning("database unavailable request_id=%s (%s)", rid, type(exc).__name__)
+    return _error_response(rid, 503, "db_unavailable", "The database is temporarily unavailable.")
+
+
 async def _unhandled_handler(request: Request, exc: Exception) -> JSONResponse:
     # Details only in logs, never in the response.
     rid = _request_id(request.scope)
@@ -182,6 +192,7 @@ async def _unhandled_handler(request: Request, exc: Exception) -> JSONResponse:
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
+    assert_no_exposed_secrets()
     settings = settings or get_settings()
     app = FastAPI(title="AI Music Co-Producer API", version="1.0.0")
     app.state.settings = settings
@@ -189,9 +200,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_exception_handler(AppError, _app_error_handler)
     app.add_exception_handler(RequestValidationError, _validation_handler)
     app.add_exception_handler(StarletteHTTPException, _http_handler)
+    app.add_exception_handler(OperationalError, _db_error_handler)
+    app.add_exception_handler(InterfaceError, _db_error_handler)
+    app.add_exception_handler(SATimeoutError, _db_error_handler)
     app.add_exception_handler(Exception, _unhandled_handler)
 
     app.include_router(health.router, prefix=API_PREFIX)
+    app.include_router(me.router, prefix=API_PREFIX)
+    app.include_router(projects.router, prefix=API_PREFIX)
 
     # Last added runs first (outermost): request id, then CORS, then size limit.
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_body_bytes)

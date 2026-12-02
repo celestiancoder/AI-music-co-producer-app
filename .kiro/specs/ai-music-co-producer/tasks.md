@@ -18,7 +18,7 @@ Conventions used in this plan:
 
 ### Phase 1 (Day 1): Scaffolding, domain math, Supabase setup
 
-- [ ] 1. Repository scaffolding and tooling
+- [x] 1. Repository scaffolding and tooling
   - [x] 1.1 Scaffold the frontend (Vite, React, TypeScript)
     - Create `frontend/` with the folder layout from the design (`domain`, `theory`, `store`, `audio`, `api`, `auth`, `features`, `app`)
     - Add dependencies: zustand, immer, tone, @supabase/supabase-js, openapi-typescript, openapi-fetch; dev: vitest, fast-check, @testing-library/react, eslint
@@ -29,20 +29,20 @@ Conventions used in this plan:
     - Add pytest, hypothesis, pytest-socket, httpx; configure pytest to fail any real network request and name the test
     - Implement the error envelope (`code`, `message`, `requestId`, `details`) and the 422 handler listing field names
     - _Requirements: 20.1, 20.13, 20.14, 20.17, 20.18, 20.19, 22.6, 18.11_
-  - [~] 1.3 Docker Compose with Postgres
+  - [x] 1.3 Docker Compose with Postgres
     - Add `docker-compose.yml` with `postgres` and `api` services (and optional frontend dev server), a backend Dockerfile, and a healthcheck
     - Document the single command to start the stack
     - _Requirements: 18.15, 20.6, 24.1_
-  - [~] 1.4 Create `.env.example`
+  - [x] 1.4 Create `.env.example`
     - List every variable with a description and no real values: AI_PROVIDER, GEMINI_MODEL, GEMINI_API_KEY, AI_TIMEOUT_SECONDS, PROMPT_VERSION, AI_CACHE_TTL_SECONDS, quota limits (registered and anonymous), DATABASE_URL, pool settings, connection mode, SUPABASE_URL, SUPABASE_ANON_KEY (frontend, as `VITE_` variables), JWT_VERIFY_MODE, SUPABASE_JWT_SECRET, ALLOWED_ORIGINS, MAX_BODY_BYTES, anonymous cleanup age
     - State that the Supabase service-role key is optional, server-only, and left empty
     - Add a startup check that refuses to start if a service-role key is exposed through a `VITE_` variable
     - _Requirements: 24.2, 24.3, 21.22, 21.23, 20.9, 10.5_
-  - [~] 1.5 Create `shared/test-vectors/` and loader helpers
+  - [x] 1.5 Create `shared/test-vectors/` and loader helpers
     - Create the directory with a short README describing the vector file format (`name`, `input`, `expected`)
     - Add a small loader in the Vitest setup and in the pytest `conftest.py` that reads these JSON files
     - _Requirements: 9.11_
-  - [~] 1.6 Add the dependency-rule lint
+  - [x] 1.6 Add the dependency-rule lint
     - Configure dependency-cruiser (or ESLint `no-restricted-imports`) to enforce the module table in the design (`domain` imports nothing, `theory` imports only `domain`, `audio` reads store selectors only, `api` does not import `store` or `audio`)
     - Add an npm script `lint:deps` that fails on a violation
     - _Requirements: 14.9, 14.10_
@@ -51,65 +51,65 @@ Conventions used in this plan:
     - Each file contains only a heading and a `TODO` comment for the user. Do NOT write any prompt wording, parameters or examples
     - _Requirements: 10.12, 22.12_
 
-- [ ] 2. Domain math (ticks and snapping)
-  - [~] 2.1 Implement `domain/types.ts`, `domain/ticks.ts`, `domain/snap.ts`
+- [x] 2. Domain math (ticks and snapping)
+  - [x] 2.1 Implement `domain/types.ts`, `domain/ticks.ts`, `domain/snap.ts`
     - Define the shared TypeScript types from the design (Note, Track, ProjectDocument, DrumLane, Layer, CandidatePattern and others that are store-only)
     - Implement `PPQ = 480`, `ticksToSeconds`, `secondsToTicks`, `barTicks`, `stepTicks`, and snap functions (`snapDown`, `snapNearest`, `clamp`, `moveNote`, `resizeNote`)
     - _Requirements: 14.2, 14.3, 14.13, 3.2, 3.3, 3.4, 3.5_
-  - [~] 2.2 Write property test for tick and time conversion
+  - [x] 2.2 Write property test for tick and time conversion
     - **Property 3: Tick and time conversion is invertible and tempo independent**
     - **Validates: Requirements 14.3, 14.13**
-  - [ ]* 2.3 Write property test for snapping and clamping
+  - [x]* 2.3 Write property test for snapping and clamping
     - **Property 4: Snapping and clamping stay on the grid and inside bounds**
     - **Validates: Requirements 3.2, 3.3, 3.4, 3.5**
 
-- [ ] 3. [USER] Supabase project setup
-  - [~] 3.1 [USER] Create the Supabase project and enable anonymous sign-ins
+- [x] 3. [USER] Supabase project setup
+  - [x] 3.1 [USER] Create the Supabase project and enable anonymous sign-ins
     - Create a Supabase project, copy the project URL and publishable (anon) key into a local `.env`, copy the Postgres connection string (direct connection) into `DATABASE_URL`
     - Enable anonymous sign-ins in Authentication settings. Consider raising the per-IP anonymous limit before a live demo
     - This task is done by the user, not the agent
     - _Requirements: 21.15, 21.24, 20.7, 20.8_
-  - [~] 3.2 [USER] Check the Supabase JWT signing-key type
+  - [x] 3.2 [USER] Check the Supabase JWT signing-key type
     - In the dashboard (Authentication, JWT signing keys), check whether the project uses an asymmetric key (use `JWT_VERIFY_MODE=jwks`) or only the legacy shared secret (use `hs256` with `SUPABASE_JWT_SECRET`, or migrate to an asymmetric key)
     - Record the result in the local `.env`. This task is done by the user, not the agent
     - _Requirements: 21.8, 21.22_
 
-- [~] 4. Checkpoint - Day 1 complete
+- [x] 4. Checkpoint - Day 1 complete
   - Run the frontend and backend test suites. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 2 (Day 2): Project_Store and project controls
 
-- [ ] 5. Project_Store with named actions
-  - [~] 5.1 Implement `domain/validation.ts`
+- [x] 5. Project_Store with named actions
+  - [x] 5.1 Implement `domain/validation.ts`
     - Pure validators for BPM (integer 40 to 240), Project name (1 to 100), Track name (1 to 50), Velocity (integer 1 to 127), refinement text (1 to 200), Note fields, document structure (1 to 16 Tracks)
     - Return typed errors that name the invalid field
     - _Requirements: 1.4, 1.8, 3.7, 3.8, 4.1, 4.6, 8.8, 14.2, 14.6_
-  - [~] 5.2 Implement `store/projectStore.ts` and `store/actions.ts` (Zustand + Immer)
+  - [x] 5.2 Implement `store/projectStore.ts` and `store/actions.ts` (Zustand + Immer)
     - Implement the `act` wrapper: Immer `produceWithPatches`, validate the next document, reject on error without changing state, increment `version`, keep `savedVersion` for dirty tracking
     - Export read-only `getState` and named actions only (never `set`): `setBpm, setKey, setScale, setLoopBars, newProject, loadProject, addTrack, renameTrack, deleteTrack, setVolume, setMute, setSolo, addNote, moveNotes, resizeNote, setVelocity, deleteNotes, toggleStep`
     - Enforce the 16-Track limit, unique Track and Note ids, new Project defaults (BPM 120, key C, major, four empty Tracks)
     - _Requirements: 1.1, 1.2, 1.7, 4.1, 4.2, 4.5, 4.8, 14.1, 14.4, 14.5, 14.6, 14.8_
-  - [~] 5.3 Implement selectors, `uiStore` and `suggestionsStore` skeleton
+  - [x] 5.3 Implement selectors, `uiStore` and `suggestionsStore` skeleton
     - `selectAudibleTrackIds` (pure mute and solo rules), `selectBpm`, `resolveTargetTrack`
     - `uiStore`: playback position, selection, grid division, selected track, tool (not persisted)
     - `suggestionsStore`: suggestions list, selected id, loading and error state (skeleton only)
     - _Requirements: 5.2, 5.9, 5.10, 14.8_
-  - [ ]* 5.4 Write property test for input validation
+  - [x]* 5.4 Write property test for input validation
     - **Property 1: Input validation accepts exactly the valid range**
     - **Validates: Requirements 1.4, 1.8, 3.7, 3.8, 4.6, 8.8, 22.8**
-  - [ ]* 5.5 Write property test for store note validation
+  - [x]* 5.5 Write property test for store note validation
     - **Property 2: Store actions reject invalid notes and keep the project unchanged**
     - **Validates: Requirements 14.2, 14.4, 14.6**
-  - [ ]* 5.6 Write property test for audible track selection
+  - [x]* 5.6 Write property test for audible track selection
     - **Property 5: Audible track selection follows mute and solo rules**
     - **Validates: Requirements 5.2, 5.9, 5.10**
 
-- [ ] 6. Project controls and Track list UI
-  - [~] 6.1 Build `features/studio` layout shell and project controls
+- [x] 6. Project controls and Track list UI
+  - [x] 6.1 Build `features/studio` layout shell and project controls
     - `StudioLayout` with regions for transport, project controls, track list, editor, and co-producer panel (later tasks mount their components in these regions)
     - BPM, Key, Scale, Loop_Region (1 to 8 Bars), Project name controls with inline error messages that show the allowed range and keep the previous value
     - _Requirements: 1.1, 1.2, 1.4, 1.8, 5.6, 15.1_
-  - [~] 6.2 Build `features/tracks` Track list
+  - [x] 6.2 Build `features/tracks` Track list
     - Add Track (with limit message at 16), rename (1 to 50), delete with a confirmation naming the Track, cancel keeps the Track
     - Select Track
     - _Requirements: 4.1, 4.2, 4.3, 4.5, 4.6, 4.7, 4.8, 4.9_
@@ -123,11 +123,11 @@ Conventions used in this plan:
 ### Phase 3 (Day 3): Audio_Engine spike
 
 - [ ] 8. Audio engine, voices and scheduler
-  - [~] 8.1 Implement `audio/engine.ts` core
+  - [x] 8.1 Implement `audio/engine.ts` core
     - `start()` resumes the AudioContext on the first gesture with a 3-second timeout and a visible failure message; `play`, `pause`, `stop`, `getPositionTicks`
     - Set `Tone.getTransport().PPQ = 480`, loop points from Loop_Region, stop sets position to loop start, pause retains position
     - _Requirements: 5.2, 5.3, 5.4, 5.6, 5.11, 16.1_
-  - [~] 8.2 Implement `audio/voices.ts`
+  - [x] 8.2 Implement `audio/voices.ts`
     - Default Synth_Voice per Track type, four drum voices (kick, snare, closed hat, open hat as a dedicated mono voice), closed-hat choke that releases the open hat within 20 ms
     - _Requirements: 2.6, 2.7, 4.3_
   - [~] 8.3 Implement the pull-per-16th scheduler and window index
@@ -169,11 +169,11 @@ Conventions used in this plan:
 ### Phase 5 (Day 5): Piano roll
 
 - [ ] 12. Canvas piano roll
-  - [~] 12.1 Implement `theory/scales.ts` (`isInScale`) and piano roll rendering
+  - [x] 12.1 Implement `theory/scales.ts` (`isInScale`) and piano roll rendering
     - Scale interval table (major, natural minor) and `isInScale`
     - `features/pianoroll/render.ts`: three stacked canvases (grid and in-scale shading, notes, overlay with playhead), viewport-only drawing, `devicePixelRatio` capped at 2, beat and Bar grid lines
     - _Requirements: 3.1, 1.5, 6.1, 16.6_
-  - [~] 12.2 Implement `hit.ts` and the interaction state machine
+  - [x] 12.2 Implement `hit.ts` and the interaction state machine
     - `idle -> pressing -> dragging -> commit`; draw (velocity 100, snapDown), move (snapNearest, clamp), resize (grid multiples, minimum one division), delete with Delete or Backspace, velocity entry with range rejection; one store action per gesture
     - _Requirements: 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8_
   - [~] 12.3 Add click preview and grid division selector
@@ -191,39 +191,39 @@ Conventions used in this plan:
 
 ### Phase 6 (Day 6): Backend foundation and authentication
 
-- [ ] 14. Database, Alembic and JWT verification
-  - [~] 14.1 SQLAlchemy models and Alembic migration 0001
+- [x] 14. Database, Alembic and JWT verification
+  - [x] 14.1 SQLAlchemy models and Alembic migration 0001
     - Models and one Alembic environment (`DATABASE_URL` from env, SSL option, pool settings from config)
     - Revision 0001 creates `projects`, `decision_records`, `ai_request_logs`, `ai_response_cache` in `public`, the unique `(owner_id, lower(name))` index, other indexes, `ENABLE ROW LEVEL SECURITY` on all four tables with no policies, and the guarded `REVOKE` for the Supabase `anon` and `authenticated` roles
     - `owner_id` is a UUID with no foreign key into `auth`
     - _Requirements: 20.5, 20.6, 20.7, 20.8, 20.9, 20.10, 20.11, 22.5_
-  - [~] 14.2 Implement the token verifier package
+  - [x] 14.2 Implement the token verifier package
     - `TokenVerifier` Protocol, `supabase_jwks.py` (fixed algorithm list ES256 and RS256, checks signature, exp, `aud == authenticated`, issuer, `sub` as UUID, refresh on unknown `kid`), `supabase_hs256.py` (only when `JWT_VERIFY_MODE=hs256`), `mock.py` (`MockVerifier` with configurable user id, `is_anonymous`, expiry, audience)
     - JWKS unreachable with no cached key raises an `auth_unavailable` error (503)
     - _Requirements: 21.8, 21.9, 21.10, 21.13, 21.14, 18.17_
-  - [~] 14.3 Implement `deps.py`, `/me` and the DB-aware `/health`
+  - [x] 14.3 Implement `deps.py`, `/me` and the DB-aware `/health`
     - `get_db`, `get_current_user` (replaceable through `dependency_overrides`), `GET /me` returning `{userId, isAnonymous}`, `/health` with `database: up|down` and no auth, 503 `db_unavailable` handling
     - No endpoint creates guest sessions or issues tokens
     - _Requirements: 20.2, 20.3, 20.4, 20.19, 21.9, 21.16_
-  - [~] 14.4 Backend test infrastructure on Docker Postgres
+  - [x] 14.4 Backend test infrastructure on Docker Postgres
     - `conftest.py`: run Alembic migrations against the Compose Postgres once per session, truncate between tests, TestClient fixtures for user A and user B with `MockVerifier`, socket blocking
     - _Requirements: 18.9, 18.10, 18.11, 20.5, 21.14_
-  - [~] 14.5 Write authentication tests
+  - [x] 14.5 Write authentication tests
     - **Property 24: Authentication accepts only valid tokens and trusts only `sub`**
     - HTTP 401 for missing, malformed, tampered, expired and wrong-audience or wrong-issuer tokens; the user id equals `sub` even when the body, query or headers carry another id
     - **Validates: Requirements 21.8, 21.9, 21.10, 18.18**
-  - [~] 14.6 Write the migration and RLS test
+  - [x] 14.6 Write the migration and RLS test
     - Migrate an empty database through Alembic only, assert `relrowsecurity` is true for every application table and that no policies exist
     - _Requirements: 20.5, 20.10_
 
-- [ ] 15. Frontend authentication
-  - [~] 15.1 Build `auth/` (Supabase client, session hook, sign-in screen, guest banner)
+- [x] 15. Frontend authentication
+  - [x] 15.1 Build `auth/` (Supabase client, session hook, sign-in screen, guest banner)
     - Email and password sign-up and sign-in with plain-language errors, sign-out, password reset, session restore on reload, "Try as guest" with anonymous sign-in, guest banner, privacy notice link, only the public anon key in the bundle
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.15, 21.17, 21.23, 17.10, 17.11_
-  - [~] 15.2 Build `api/client.ts` and the OpenAPI type generation script
+  - [x] 15.2 Build `api/client.ts` and the OpenAPI type generation script
     - `openapi-fetch` client that obtains the current token from Supabase on every request (no own token copy), one refresh retry on 401 then redirect to sign-in with the in-memory Project unchanged, an `npm run gen:api` script that fetches `/openapi.json` and writes `api/generated/schema.d.ts`
     - _Requirements: 21.7, 21.11, 12.19, 18.12_
-  - [~] 15.3 [USER] Verify a real sign-in to `/me` round trip
+  - [x] 15.3 [USER] Verify a real sign-in to `/me` round trip
     - Run the stack, use "Try as guest" in the browser, and confirm `/me` returns your user id with `isAnonymous` true. Do this before moving on, because auth mistakes are security bugs
     - This task is done by the user, not the agent
     - _Requirements: 21.8, 21.15, 20.3_
@@ -233,21 +233,21 @@ Conventions used in this plan:
 
 ### Phase 7 (Day 7): Project persistence
 
-- [ ] 17. Project API with ownership and revisions
-  - [~] 17.1 Pydantic project schemas and document migration registry
+- [x] 17. Project API with ownership and revisions
+  - [x] 17.1 Pydantic project schemas and document migration registry
     - `schemas/project.py` mirroring the TypeScript types (camelCase aliases, `extra='forbid'`), unique track and note id validators, `schemas/errors.py`, a migration registry `{n: migrate}` with a fake v0 fixture, `document_invalid` error naming the failing field
     - _Requirements: 20.11, 12.10, 12.11, 12.12, 14.13_
-  - [~] 17.2 Implement `db/repos/projects.py`
+  - [x] 17.2 Implement `db/repos/projects.py`
     - Every function takes `owner_id` and filters by it, optimistic update with `WHERE revision = :expected RETURNING`, 404 versus 409 disambiguation under the same owner, unique-name handling, duplicate naming ("X (copy)", "X (copy 2)"), paging with total
     - _Requirements: 20.12, 20.15, 20.16, 12.5, 12.6, 12.7_
-  - [~] 17.3 Implement project routes
+  - [x] 17.3 Implement project routes
     - `GET/POST /projects`, `GET/PUT/PATCH/DELETE /projects/{id}`, `POST /projects/{id}/duplicate`, pagination (default 20, max 100), 404 for foreign projects, 409 `revision_conflict` and `name_conflict`
     - _Requirements: 20.2, 20.12, 20.15, 20.16, 12.3, 12.4, 12.5, 12.6, 12.7, 21.12_
-  - [~] 17.4 Write property test for project round trip
+  - [x] 17.4 Write property test for project round trip
     - **Property 19: Project save and load round trip**
     - Generate valid documents with Hypothesis, save and load through the API on Docker Postgres, assert equality of settings, tracks, notes, drum steps and mixer, schema version present, no UI-only fields
     - **Validates: Requirements 12.8, 12.10, 12.13, 14.8, 14.12**
-  - [~] 17.5 Write ownership isolation tests for project routes
+  - [x] 17.5 Write ownership isolation tests for project routes
     - **Property 23: Ownership isolation**
     - User B calling read, update, rename, delete and duplicate on user A's Project gets 404 and nothing changes; B's list never contains A's Projects
     - **Validates: Requirements 18.10, 20.15, 21.12**

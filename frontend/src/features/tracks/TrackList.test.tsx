@@ -1,0 +1,72 @@
+import { fireEvent, render, screen } from '@testing-library/react';
+import { act } from 'react';
+import { addNote, addTrack, newProject } from '../../store/actions';
+import { getState } from '../../store/projectStore';
+import { uiStore } from '../../store/uiStore';
+import { TrackList } from './TrackList';
+
+beforeEach(() => {
+  act(() => {
+    newProject();
+    uiStore.getState().reset();
+  });
+});
+
+describe('TrackList', () => {
+  it('shows the 16-track limit message and keeps the tracks (Req 4.2)', () => {
+    act(() => {
+      while (getState().doc.tracks.length < 16) addTrack('lead');
+    });
+    render(<TrackList />);
+    fireEvent.click(screen.getByRole('button', { name: 'Add track' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('A project can have at most 16 tracks.');
+    expect(getState().doc.tracks).toHaveLength(16);
+  });
+
+  it('asks for confirmation naming the track, and cancel keeps track and notes (Req 4.7, 4.9)', () => {
+    const melody = getState().doc.tracks.find((t) => t.type === 'melody')!;
+    act(() => {
+      addNote(melody.id, { pitch: 60, startTick: 0, durationTick: 480, velocity: 100 });
+    });
+    render(<TrackList />);
+    fireEvent.click(screen.getByRole('button', { name: `Delete track ${melody.name}` }));
+    expect(screen.getByRole('dialog')).toHaveTextContent(melody.name);
+    expect(getState().doc.tracks).toHaveLength(4);
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    const kept = getState().doc.tracks.find((t) => t.id === melody.id)!;
+    expect(kept.notes).toHaveLength(1);
+  });
+
+  it('confirming removes the track and selects another (Req 4.8)', () => {
+    render(<TrackList />);
+    const [first, second] = getState().doc.tracks;
+    act(() => uiStore.getState().selectTrack(first!.id));
+    fireEvent.click(screen.getByRole('button', { name: `Delete track ${first!.name}` }));
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    expect(getState().doc.tracks.some((t) => t.id === first!.id)).toBe(false);
+    expect(uiStore.getState().selectedTrackId).toBe(second!.id);
+  });
+
+  it('rejects an empty or too-long name, keeps the old one, shows 1 to 50 (Req 4.6)', () => {
+    render(<TrackList />);
+    const track = getState().doc.tracks[0]!;
+    const input = screen.getByLabelText(`Name of track ${track.name}`);
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.blur(input);
+    expect(screen.getByRole('alert')).toHaveTextContent('1 to 50');
+    expect(getState().doc.tracks[0]!.name).toBe(track.name);
+    expect(screen.getByLabelText(`Name of track ${track.name}`)).toHaveValue(track.name);
+    const again = screen.getByLabelText(`Name of track ${track.name}`);
+    fireEvent.change(again, { target: { value: 'x'.repeat(51) } });
+    fireEvent.blur(again);
+    expect(getState().doc.tracks[0]!.name).toBe(track.name);
+  });
+
+  it('selecting a track updates uiStore (Req 4.4)', () => {
+    render(<TrackList />);
+    const second = getState().doc.tracks[1]!;
+    fireEvent.click(screen.getByRole('button', { name: `Select track ${second.name}` }));
+    expect(uiStore.getState().selectedTrackId).toBe(second.id);
+  });
+});

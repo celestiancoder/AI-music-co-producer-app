@@ -1,0 +1,13 @@
+# Env files (keep the examples)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+coverage/

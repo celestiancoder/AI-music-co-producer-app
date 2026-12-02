@@ -1,0 +1,6 @@
+# Override: point the api at the Compose postgres instead of the DATABASE_URL in backend/.env.
+# docker compose -f docker-compose.yml -f docker-compose.local-db.yml up --build
+services:
+  api:
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-coproducer}:${POSTGRES_PASSWORD:-coproducer_dev}@postgres:5432/${POSTGRES_DB:-coproducer}

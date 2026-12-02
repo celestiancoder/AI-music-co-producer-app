@@ -1,0 +1,67 @@
+# AI Music Co-Producer: local stack.
+# Start everything:   docker compose up --build
+# Use the Compose DB: docker compose -f docker-compose.yml -f docker-compose.local-db.yml up --build
+# See README-docker.md for details.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-coproducer}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-coproducer_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-coproducer}
+    ports:
+      # Bound to localhost only so the pytest suite can reach it.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    # Secrets live in backend/.env (never committed). DATABASE_URL there is used
+    # as is (for example Supabase) unless the local-db override file is added.
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:5173}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      # /api/v1/health answers 200 even when the database is degraded.
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Optional Vite dev server: docker compose --profile frontend up
+  frontend:
+    profiles: ["frontend"]
+    image: node:20-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    env_file:
+      - path: ./frontend/.env.local
+        required: false
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  frontend_node_modules:

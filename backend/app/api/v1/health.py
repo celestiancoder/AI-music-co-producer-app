@@ -2,6 +2,7 @@
 
 import logging
 from collections.abc import Callable
+from typing import Literal
 
 from fastapi import APIRouter, Request
 from pydantic import BaseModel
@@ -21,7 +22,7 @@ class HealthResponse(BaseModel):
     model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
 
     status: str
-    database: bool
+    database: Literal["up", "down"]
 
 
 def check_database(settings: Settings) -> bool:
@@ -49,4 +50,7 @@ def check_database(settings: Settings) -> bool:
 def health(request: Request) -> HealthResponse:
     check: DbCheck = getattr(request.app.state, "db_check", check_database)
     reachable = check(request.app.state.settings)
-    return HealthResponse(status="ok" if reachable else "degraded", database=reachable)
+    return HealthResponse(
+        status="ok" if reachable else "degraded",
+        database="up" if reachable else "down",
+    )

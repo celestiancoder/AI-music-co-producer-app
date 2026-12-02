@@ -1,0 +1,7 @@
+{
+  "description": "Tiny sample used to prove both loaders work",
+  "vectors": [
+    { "name": "major scale pitch class 0 is in C major", "input": { "pitch": 60, "key": 0, "scale": "major" }, "expected": true },
+    { "name": "pitch class 1 is not in C major", "input": { "pitch": 61, "key": 0, "scale": "major" }, "expected": false }
+  ]
+}

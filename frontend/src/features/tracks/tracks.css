@@ -1,0 +1,58 @@
+.track-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+.track-rows {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.track-row {
+  border: 1px solid #d9dce5;
+  border-radius: 4px;
+  padding: 0.4rem;
+}
+.track-row.selected {
+  border-color: #3b5bdb;
+  background: #eef1ff;
+}
+.track-row-main {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.track-name {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 0.2rem 0.4rem;
+}
+.track-row-extras {
+  /* Mixer controls are added here in task 10.4. */
+  min-height: 0;
+}
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+.dialog-backdrop [role='dialog'] {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 6px;
+  max-width: 24rem;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

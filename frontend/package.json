@@ -9,8 +9,9 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
+    "lint:deps": "depcruise src --config .dependency-cruiser.cjs",
     "test": "vitest --run",
-    "gen:api": "openapi-typescript http://localhost:8000/openapi.json -o src/api/generated/schema.d.ts"
+    "gen:api": "node scripts/gen-api.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
@@ -29,6 +30,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "dependency-cruiser": "^18.9.0",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "fast-check": "^4.11.0",
