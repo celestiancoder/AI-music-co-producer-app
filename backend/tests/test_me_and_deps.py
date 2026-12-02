@@ -99,6 +99,7 @@ def test_no_endpoint_issues_tokens_or_guest_sessions():
         "/api/v1/projects",
         "/api/v1/projects/{project_id}",
         "/api/v1/projects/{project_id}/duplicate",
+        "/api/v1/projects/{project_id}/ai/recommend",
     }
     assert not any("token" in p or "guest" in p or "session" in p for p in paths)
 

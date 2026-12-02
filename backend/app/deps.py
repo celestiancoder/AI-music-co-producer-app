@@ -10,6 +10,10 @@ from collections.abc import Iterator
 from fastapi import Depends, Header, Request
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.ai.orchestrator import AiOrchestrator
+from app.ai.providers.base import AiProvider
+from app.ai.providers.registry import ProviderConfigError, get_provider
+from app.ai.providers.rule_based import RuleBasedProvider
 from app.auth.supabase_hs256 import SupabaseHS256Verifier
 from app.auth.supabase_jwks import SupabaseJwksVerifier
 from app.auth.verifier import AuthUser, TokenVerifier, auth_unavailable, unauthorized
@@ -47,6 +51,28 @@ def get_db(request: Request) -> Iterator[Session]:
         yield session
     finally:
         session.close()
+
+
+def _build_primary_provider(settings: Settings) -> AiProvider:
+    """The configured provider. Falls back to rule-based (with a warning) when Gemini is not usable."""
+    if settings.ai_provider.strip().lower() == "gemini" and not (settings.gemini_api_key and settings.gemini_model):
+        log.warning("AI_PROVIDER=gemini but GEMINI_API_KEY or GEMINI_MODEL is missing; using the rule-based provider")
+        return RuleBasedProvider()
+    try:
+        return get_provider(settings)
+    except ProviderConfigError as exc:
+        log.warning("AI provider is not available (%s); using the rule-based provider", exc)
+        return RuleBasedProvider()
+
+
+def get_orchestrator(request: Request, db: Session = Depends(get_db)) -> AiOrchestrator:
+    """One orchestrator per request. The provider is built once per app and cached on app.state."""
+    state = request.app.state
+    provider = getattr(state, "ai_provider", None)
+    if provider is None:
+        provider = _build_primary_provider(state.settings)
+        state.ai_provider = provider
+    return AiOrchestrator(db, state.settings, primary=provider, fallback=RuleBasedProvider())
 
 
 def _build_verifier(settings: Settings) -> TokenVerifier:
