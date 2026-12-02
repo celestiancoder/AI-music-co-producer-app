@@ -1,4 +1,4 @@
-// Regenerates shared/test-vectors/{prng,in_scale,chords,progression,bass}.json from the
+// Regenerates shared/test-vectors/{prng,in_scale,chords,detect,progression,bass}.json from the
 // TypeScript theory library. Run: `npm run gen:vectors` (from frontend/). Do not hand-edit the JSON.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -124,6 +124,85 @@ try {
       required: false,
       input: p,
       expected: generateBassline(p),
+    })),
+  );
+
+  // (e) Chord detection per bar (required: Python detect_chords_per_bar must match).
+  const { detectChordsPerBar } = await server.ssrLoadModule('/src/theory/detect.ts');
+  const BAR = 1920;
+  const HALF = BAR / 2;
+  const stack = (pitches, startTick, durationTick) =>
+    pitches.map((pitch) => ({ pitch, startTick, durationTick }));
+  const detectCases = [
+    {
+      name: 'detect C Am F G progression, one chord per bar',
+      key: 0,
+      scale: 'major',
+      bars: 4,
+      notes: [
+        ...stack([60, 64, 67], 0, BAR),
+        ...stack([57, 60, 64], BAR, BAR),
+        ...stack([53, 57, 60], 2 * BAR, BAR),
+        ...stack([55, 59, 62], 3 * BAR, BAR),
+      ],
+    },
+    {
+      name: 'detect non-diatonic Cm in C major',
+      key: 0,
+      scale: 'major',
+      bars: 1,
+      notes: stack([60, 63, 67], 0, BAR),
+    },
+    {
+      name: 'detect empty bar between chords',
+      key: 0,
+      scale: 'major',
+      bars: 3,
+      notes: [...stack([60, 64, 67], 0, BAR), ...stack([55, 59, 62], 2 * BAR, BAR)],
+    },
+    {
+      name: 'detect two chords in one bar',
+      key: 0,
+      scale: 'major',
+      bars: 1,
+      notes: [...stack([60, 64, 67], 0, HALF), ...stack([55, 59, 62], HALF, HALF)],
+    },
+    {
+      name: 'detect bar with only two pitch classes gives no chord',
+      key: 0,
+      scale: 'major',
+      bars: 1,
+      notes: [...stack([60, 67], 0, BAR), ...stack([72], 0, BAR)],
+    },
+    {
+      name: 'detect first-inversion C chord (E G C) in C major',
+      key: 0,
+      scale: 'major',
+      bars: 1,
+      notes: stack([52, 55, 60], 0, BAR),
+    },
+    {
+      name: 'detect diminished chord and seventh chord in A natural minor',
+      key: 9,
+      scale: 'natural_minor',
+      bars: 2,
+      notes: [...stack([59, 62, 65], 0, BAR), ...stack([57, 60, 64, 67], BAR, BAR)],
+    },
+    {
+      name: 'detect chord starting in the previous bar and sustaining',
+      key: 7,
+      scale: 'major',
+      bars: 2,
+      notes: stack([55, 59, 62], HALF, BAR),
+    },
+  ];
+  write(
+    'detect.json',
+    'detectChordsPerBar: input {key, scale, bars, notes[{pitch,startTick,durationTick}]}, expected is chord names per bar (array of arrays).',
+    detectCases.map(({ name, key, scale, bars, notes }) => ({
+      name,
+      input: { key, scale, bars, notes },
+      expected: detectChordsPerBar(notes, bars, key, scale),
     })),
   );
 } finally {

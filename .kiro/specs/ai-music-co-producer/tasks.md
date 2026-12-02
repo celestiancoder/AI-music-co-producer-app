@@ -313,14 +313,14 @@ Conventions used in this plan:
 
 ### Phase 9 (Day 9): Snapshot and Python theory
 
-- [ ] 22. Composition_Snapshot
+- [x] 22. Composition_Snapshot
   - [x] 22.1 Implement `domain/snapshot.ts` and `theory/detect.ts`
     - `buildSnapshot(state)` with BPM, key, scale, loop bars, per-Track statistics (null values for empty Tracks, average velocity rounded, notes per Bar to 2 decimals), `chordsPerBar` via chord detection, drum steps expanded across the loop, missing layers, no names or free text
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.10_
-  - [~] 22.2 Add snapshot schema validation
+  - [x] 22.2 Add snapshot schema validation
     - Structural validator for the snapshot; on failure do not send, show an "invalid snapshot" error, leave the store unchanged
     - _Requirements: 7.7, 7.8, 7.11_
-  - [~] 22.3 Write property test for snapshot round trip
+  - [x] 22.3 Write property test for snapshot round trip
     - **Property 11: Snapshot serialization round trip**
     - **Validates: Requirements 7.9**
   - [ ]* 22.4 Write property test for snapshot statistics
@@ -329,14 +329,14 @@ Conventions used in this plan:
     - **Validates: Requirements 7.1, 7.2, 7.3, 7.5, 7.6, 7.7, 7.10**
 
 - [ ] 23. Python Music_Theory_Library
-  - [~] 23.1 Port `prng.py`, `scales.py`, `chords.py`, `detect.py` to Python
+  - [x] 23.1 Port `prng.py`, `scales.py`, `chords.py`, `detect.py` to Python
     - Same algorithms as the TypeScript versions (masking with `& 0xFFFFFFFF`), pure functions, no I/O
     - _Requirements: 6.1, 9.11_
-  - [~] 23.2 Write the Python parity test
+  - [x] 23.2 Write the Python parity test
     - **Property 28: TypeScript and Python agree on shared test vectors** (Python side)
     - Load the same vector files; add chord detection example vectors that both languages must satisfy
     - **Validates: Requirements 9.11**
-  - [~] 23.3 Write Hypothesis property tests for the Python library
+  - [x] 23.3 Write Hypothesis property tests for the Python library
     - Scale membership, chord construction and generator determinism (identical output on 2 consecutive runs), at least one unit test per behavior
     - _Requirements: 18.1, 18.8_
 
@@ -346,20 +346,20 @@ Conventions used in this plan:
 ### Phase 10 (Day 10): Server-side AI core with the Rule_Based_Provider
 
 - [ ] 25. Validator, providers, orchestrator and recommend route
-  - [~] 25.1 Define AI Pydantic schemas
+  - [x] 25.1 Define AI Pydantic schemas
     - `CompositionSnapshot` (server re-validation), `LlmInput`, `Constraints`, `MemoryForLlm`, `LlmOutput`, `LlmSuggestion`, `LlmNote`, `LlmDrumSteps`, `Suggestion`, `AiRecommendRequest`, `AiRecommendResponse` with notices, `FallbackCause`, all exposed in OpenAPI with `title` (1 to 8 words) and `plain_description` (1 to 20 words) documented
     - _Requirements: 7.7, 10.11, 8.15, 22.8_
-  - [~] 25.2 Implement `ai/validator.py` (Suggestion_Validator)
+  - [x] 25.2 Implement `ai/validator.py` (Suggestion_Validator)
     - Reason codes in order: `schema`, `too_many_suggestions`, `layer_mismatch`, `pattern_shape`, `pitch_range`, `velocity_range`, `start_negative`, `duration_not_positive`, `outside_loop`, `scale_fit` (90 percent, bass and melody, scale or sounding chord), `rationale_length`, `title_length`, `plain_description_length`, `forbidden_term` (`(?i)\b(midi|tick)\b`), `rationale_no_reference`, `bad_citation`, `duplicate_pattern`, `blocked_feature`
     - One shared word counter (`len(s.split())`), per-suggestion reasons returned for logging
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.12, 8.3, 8.15, 8.16, 8.19_
-  - [~] 25.3 Implement `ai/features.py` and `ai/mapping.py`
+  - [x] 25.3 Implement `ai/features.py` and `ai/mapping.py`
     - Pattern features (density, span, register, rhythm) from a Candidate_Pattern with thresholds in one config table; mapping from 16th-step units to ticks (1 step = 120 ticks), server-assigned suggestion ids
     - _Requirements: 11.1, 10.11_
   - [~] 25.4 Implement `theory/patterns.py` and the Rule_Based_Provider
     - Pattern library of drum grooves and bass and chord patterns transposed to the key; each has `title` and `plain_description` templates and a rationale that cites a snapshot value (BPM, key, scale or a track type); scoring with seeded tie-break; 1 to 10 outputs; no network
     - _Requirements: 10.3, 10.13, 8.3, 11.5_
-  - [~] 25.5 Implement the provider interface, registry and mock provider
+  - [x] 25.5 Implement the provider interface, registry and mock provider
     - `AiProvider` Protocol with `ProviderError(cause)`, registry selected by `AI_PROVIDER`, `MockProvider` with configurable canned responses, errors and timeouts
     - _Requirements: 10.1, 10.9, 10.10, 18.4_
   - [~] 25.6 Implement quota, in-flight guard and AI log repo

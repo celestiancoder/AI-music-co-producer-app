@@ -16,6 +16,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from app.api.v1 import health, me, projects
 from app.config import Settings, get_settings
 from app.errors import AppError
+from app.schemas.ai import register_ai_components
 from app.schemas.errors import STATUS_CODES, FieldError, build_error
 from app.startup_checks import assert_no_exposed_secrets
 
@@ -208,6 +209,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health.router, prefix=API_PREFIX)
     app.include_router(me.router, prefix=API_PREFIX)
     app.include_router(projects.router, prefix=API_PREFIX)
+    register_ai_components(app)
 
     # Last added runs first (outermost): request id, then CORS, then size limit.
     app.add_middleware(BodySizeLimitMiddleware, max_bytes=settings.max_body_bytes)

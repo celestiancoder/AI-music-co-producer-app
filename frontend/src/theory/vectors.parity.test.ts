@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { PitchClass, ScaleId } from '../domain/types';
+import type { Note, PitchClass, ScaleId } from '../domain/types';
+import { detectChordsPerBar } from './detect';
 import { loadVectors } from '../test/vectors';
 import { createRng } from './prng';
 import { isInScale } from './scales';
@@ -58,6 +59,18 @@ describe('Property 28: shared vectors (TypeScript side)', () => {
       expect({ root: t.root, quality: t.quality, tones: t.tones, name: t.name }, v.name).toEqual(
         v.expected,
       );
+    }
+  });
+
+  it('Property 28: detect.json matches detectChordsPerBar', () => {
+    const vectors = loadVectors<
+      KeyScale & { bars: number; notes: Note[] },
+      string[][]
+    >('detect');
+    expect(vectors.length).toBeGreaterThanOrEqual(6);
+    for (const v of vectors) {
+      const { notes, bars, key, scale } = v.input;
+      expect(detectChordsPerBar(notes, bars, key, scale), v.name).toEqual(v.expected);
     }
   });
 

@@ -1,0 +1,358 @@
+{
+  "description": "detectChordsPerBar: input {key, scale, bars, notes[{pitch,startTick,durationTick}]}, expected is chord names per bar (array of arrays).",
+  "vectors": [
+    {
+      "name": "detect C Am F G progression, one chord per bar",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "bars": 4,
+        "notes": [
+          {
+            "pitch": 60,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 64,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 67,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 57,
+            "startTick": 1920,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 60,
+            "startTick": 1920,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 64,
+            "startTick": 1920,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 53,
+            "startTick": 3840,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 57,
+            "startTick": 3840,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 60,
+            "startTick": 3840,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 55,
+            "startTick": 5760,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 59,
+            "startTick": 5760,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 62,
+            "startTick": 5760,
+            "durationTick": 1920
+          }
+        ]
+      },
+      "expected": [
+        [
+          "C"
+        ],
+        [
+          "Am"
+        ],
+        [
+          "F"
+        ],
+        [
+          "G"
+        ]
+      ]
+    },
+    {
+      "name": "detect non-diatonic Cm in C major",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "bars": 1,
+        "notes": [
+          {
+            "pitch": 60,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 63,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 67,
+            "startTick": 0,
+            "durationTick": 1920
+          }
+        ]
+      },
+      "expected": [
+        [
+          "Cm"
+        ]
+      ]
+    },
+    {
+      "name": "detect empty bar between chords",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "bars": 3,
+        "notes": [
+          {
+            "pitch": 60,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 64,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 67,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 55,
+            "startTick": 3840,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 59,
+            "startTick": 3840,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 62,
+            "startTick": 3840,
+            "durationTick": 1920
+          }
+        ]
+      },
+      "expected": [
+        [
+          "C"
+        ],
+        [],
+        [
+          "G"
+        ]
+      ]
+    },
+    {
+      "name": "detect two chords in one bar",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "bars": 1,
+        "notes": [
+          {
+            "pitch": 60,
+            "startTick": 0,
+            "durationTick": 960
+          },
+          {
+            "pitch": 64,
+            "startTick": 0,
+            "durationTick": 960
+          },
+          {
+            "pitch": 67,
+            "startTick": 0,
+            "durationTick": 960
+          },
+          {
+            "pitch": 55,
+            "startTick": 960,
+            "durationTick": 960
+          },
+          {
+            "pitch": 59,
+            "startTick": 960,
+            "durationTick": 960
+          },
+          {
+            "pitch": 62,
+            "startTick": 960,
+            "durationTick": 960
+          }
+        ]
+      },
+      "expected": [
+        [
+          "C",
+          "G"
+        ]
+      ]
+    },
+    {
+      "name": "detect bar with only two pitch classes gives no chord",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "bars": 1,
+        "notes": [
+          {
+            "pitch": 60,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 67,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 72,
+            "startTick": 0,
+            "durationTick": 1920
+          }
+        ]
+      },
+      "expected": [
+        []
+      ]
+    },
+    {
+      "name": "detect first-inversion C chord (E G C) in C major",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "bars": 1,
+        "notes": [
+          {
+            "pitch": 52,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 55,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 60,
+            "startTick": 0,
+            "durationTick": 1920
+          }
+        ]
+      },
+      "expected": [
+        [
+          "C"
+        ]
+      ]
+    },
+    {
+      "name": "detect diminished chord and seventh chord in A natural minor",
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "bars": 2,
+        "notes": [
+          {
+            "pitch": 59,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 62,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 65,
+            "startTick": 0,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 57,
+            "startTick": 1920,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 60,
+            "startTick": 1920,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 64,
+            "startTick": 1920,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 67,
+            "startTick": 1920,
+            "durationTick": 1920
+          }
+        ]
+      },
+      "expected": [
+        [
+          "Bdim"
+        ],
+        [
+          "Am"
+        ]
+      ]
+    },
+    {
+      "name": "detect chord starting in the previous bar and sustaining",
+      "input": {
+        "key": 7,
+        "scale": "major",
+        "bars": 2,
+        "notes": [
+          {
+            "pitch": 55,
+            "startTick": 960,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 59,
+            "startTick": 960,
+            "durationTick": 1920
+          },
+          {
+            "pitch": 62,
+            "startTick": 960,
+            "durationTick": 1920
+          }
+        ]
+      },
+      "expected": [
+        [
+          "G"
+        ],
+        [
+          "G"
+        ]
+      ]
+    }
+  ]
+}
