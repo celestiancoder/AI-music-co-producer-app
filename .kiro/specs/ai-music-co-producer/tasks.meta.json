@@ -1,0 +1,889 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Scaffold the frontend (Vite, React, TypeScript)": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189087380
+      },
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189129272
+      },
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189491047
+      }
+    ],
+    "1.2 Scaffold the backend (FastAPI)": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189087753
+      },
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189129405
+      },
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189491303
+      }
+    ],
+    "1.3 Docker Compose with Postgres": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189087995
+      }
+    ],
+    "1.4 Create `.env.example`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189088188
+      }
+    ],
+    "1.5 Create `shared/test-vectors/` and loader helpers": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189088396
+      }
+    ],
+    "1.6 Add the dependency-rule lint": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189088596
+      }
+    ],
+    "1.7 Create placeholder prompt template files (headings and TODO comments only)": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189088787
+      },
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189129716
+      },
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189491410
+      }
+    ],
+    "2.1 Implement `domain/types.ts`, `domain/ticks.ts`, `domain/snap.ts`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189088987
+      }
+    ],
+    "2.2 Write property test for tick and time conversion": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189089180
+      }
+    ],
+    "3.1 [USER] Create the Supabase project and enable anonymous sign-ins": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189089379
+      }
+    ],
+    "3.2 [USER] Check the Supabase JWT signing-key type": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189089573
+      }
+    ],
+    "4. Checkpoint - Day 1 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189089799
+      }
+    ],
+    "5.1 Implement `domain/validation.ts`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189090037
+      }
+    ],
+    "5.2 Implement `store/projectStore.ts` and `store/actions.ts` (Zustand + Immer)": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189090218
+      }
+    ],
+    "5.3 Implement selectors, `uiStore` and `suggestionsStore` skeleton": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189090391
+      }
+    ],
+    "6.1 Build `features/studio` layout shell and project controls": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189090591
+      }
+    ],
+    "6.2 Build `features/tracks` Track list": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189090775
+      }
+    ],
+    "7. Checkpoint - Day 2 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189090972
+      }
+    ],
+    "8.1 Implement `audio/engine.ts` core": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189091208
+      }
+    ],
+    "8.2 Implement `audio/voices.ts`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189091397
+      }
+    ],
+    "8.3 Implement the pull-per-16th scheduler and window index": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189091706
+      }
+    ],
+    "8.4 Build the transport bar and a hard-coded drum loop check": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189091896
+      }
+    ],
+    "9. Checkpoint - Day 3 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189092115
+      }
+    ],
+    "10.1 Implement `audio/mixer.ts` and store subscribers": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189092316
+      }
+    ],
+    "10.2 Implement `audio/clock.ts` and the playhead rAF loop": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189092492
+      }
+    ],
+    "10.3 Build `features/drums/DrumGrid.tsx`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189092667
+      }
+    ],
+    "10.4 Build the mixer strip in the Track list": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189092844
+      }
+    ],
+    "11. Checkpoint - Day 4 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189093037
+      }
+    ],
+    "12.1 Implement `theory/scales.ts` (`isInScale`) and piano roll rendering": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189093225
+      }
+    ],
+    "12.2 Implement `hit.ts` and the interaction state machine": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189093411
+      }
+    ],
+    "12.3 Add click preview and grid division selector": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189093594
+      }
+    ],
+    "12.4 Build `PianoRoll.tsx` and the editor switch": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189093775
+      }
+    ],
+    "13. Checkpoint - Day 5 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189093950
+      }
+    ],
+    "14.1 SQLAlchemy models and Alembic migration 0001": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189094133
+      }
+    ],
+    "14.2 Implement the token verifier package": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189094320
+      }
+    ],
+    "14.3 Implement `deps.py`, `/me` and the DB-aware `/health`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189094509
+      }
+    ],
+    "14.4 Backend test infrastructure on Docker Postgres": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189094686
+      }
+    ],
+    "14.5 Write authentication tests": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189094878
+      }
+    ],
+    "14.6 Write the migration and RLS test": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189095048
+      }
+    ],
+    "15.1 Build `auth/` (Supabase client, session hook, sign-in screen, guest banner)": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189095239
+      }
+    ],
+    "15.2 Build `api/client.ts` and the OpenAPI type generation script": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189095426
+      }
+    ],
+    "15.3 [USER] Verify a real sign-in to `/me` round trip": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189095737
+      }
+    ],
+    "16. Checkpoint - Day 6 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189095999
+      }
+    ],
+    "17.1 Pydantic project schemas and document migration registry": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189096177
+      }
+    ],
+    "17.2 Implement `db/repos/projects.py`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189096362
+      }
+    ],
+    "17.3 Implement project routes": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189096549
+      }
+    ],
+    "17.4 Write property test for project round trip": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189096731
+      }
+    ],
+    "17.5 Write ownership isolation tests for project routes": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189096954
+      }
+    ],
+    "18.1 Implement `StorageAdapter` and `ApiStorageAdapter`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189097133
+      }
+    ],
+    "18.2 Build save status, project list and conflict dialog": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189097366
+      }
+    ],
+    "19. Checkpoint - Day 7 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189097535
+      }
+    ],
+    "20.1 Implement `theory/prng.ts` (mulberry32) and `theory/chords.ts`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189097787
+      }
+    ],
+    "20.2 Implement `theory/progression.ts` and `theory/bass.ts`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189098006
+      }
+    ],
+    "20.3 Add `insertGenerated` and the generation UI": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189098395
+      }
+    ],
+    "20.4 Write property test for chord generation": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189098716
+      }
+    ],
+    "20.6 Write property test for determinism": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189099001
+      }
+    ],
+    "20.8 Create shared test vectors and the TypeScript parity test": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189099210
+      }
+    ],
+    "21. Checkpoint - Day 8 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189099464
+      }
+    ],
+    "22.1 Implement `domain/snapshot.ts` and `theory/detect.ts`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189099641
+      }
+    ],
+    "22.2 Add snapshot schema validation": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189099828
+      }
+    ],
+    "22.3 Write property test for snapshot round trip": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189100010
+      }
+    ],
+    "23.1 Port `prng.py`, `scales.py`, `chords.py`, `detect.py` to Python": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189100223
+      }
+    ],
+    "23.2 Write the Python parity test": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189100456
+      }
+    ],
+    "23.3 Write Hypothesis property tests for the Python library": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189100770
+      }
+    ],
+    "24. Checkpoint - Day 9 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189100969
+      }
+    ],
+    "25.1 Define AI Pydantic schemas": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189101186
+      }
+    ],
+    "25.2 Implement `ai/validator.py` (Suggestion_Validator)": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189101365
+      }
+    ],
+    "25.3 Implement `ai/features.py` and `ai/mapping.py`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189101561
+      }
+    ],
+    "25.4 Implement `theory/patterns.py` and the Rule_Based_Provider": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189101824
+      }
+    ],
+    "25.5 Implement the provider interface, registry and mock provider": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189102002
+      }
+    ],
+    "25.6 Implement quota, in-flight guard and AI log repo": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189102181
+      }
+    ],
+    "25.7 Implement `ai/orchestrator.py`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189102376
+      }
+    ],
+    "25.8 Implement `POST /projects/{id}/ai/recommend`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189102626
+      }
+    ],
+    "25.9 Write validator tests and shared validator vectors": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189102803
+      }
+    ],
+    "26. Checkpoint - Day 10 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189102994
+      }
+    ],
+    "27.1 Implement the decisions API": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189103202
+      }
+    ],
+    "27.2 Implement `api/aiClient.ts` and `api/decisionsClient.ts`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189103440
+      }
+    ],
+    "27.3 Implement client structural checks and `applyCandidate`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189103628
+      }
+    ],
+    "27.4 Implement `audio/preview.ts`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189103844
+      }
+    ],
+    "27.5 Build the co-producer panel": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189104044
+      }
+    ],
+    "27.6 Build the accept, reject and decision flow and the decision memory view": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189104223
+      }
+    ],
+    "27.7 Extend ownership isolation tests to decisions and AI routes": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189104409
+      }
+    ],
+    "28. Checkpoint - Day 11 complete: the AI loop works with the Rule_Based_Provider": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189104632
+      }
+    ],
+    "29.1 Implement `thumbnailGeometry.ts` and `describePattern`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189105016
+      }
+    ],
+    "29.2 Build `PatternThumbnail.tsx` (inline SVG)": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189105242
+      }
+    ],
+    "29.3 Build `SuggestionCard.tsx`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189105867
+      }
+    ],
+    "29.4 Update the accept flow to select the target Track and confirm": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189106146
+      }
+    ],
+    "29.5 Add `features/studio/hintSteps.ts`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189106352
+      }
+    ],
+    "29.6 Write property test for the thumbnail mark count": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189106568
+      }
+    ],
+    "30. Checkpoint - Day 11.5 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189106772
+      }
+    ],
+    "31.1 Implement `ai/memory.py`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189106989
+      }
+    ],
+    "31.2 Implement `memory_rules.enforce`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189107192
+      }
+    ],
+    "31.3 Integrate memory into the orchestrator and Rule_Based_Provider": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189107435
+      }
+    ],
+    "31.4 Show citations on the card": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189107665
+      }
+    ],
+    "31.5 Write property test for rejection avoidance": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189107879
+      }
+    ],
+    "32. Checkpoint - Day 12 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189108108
+      }
+    ],
+    "33.1 [USER] Write the prompt templates and tune parameters in `backend/prompts/v1/`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189109209
+      }
+    ],
+    "33.2 [USER] Choose the Gemini model name and set the API key": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189109477
+      }
+    ],
+    "33.3 Implement `ai/prompts.py`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189109714
+      }
+    ],
+    "33.4 Implement `ai/providers/gemini.py`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189109904
+      }
+    ],
+    "33.5 Implement the Response_Cache and wire it into the orchestrator": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189110166
+      }
+    ],
+    "33.6 Implement structured logging with redaction": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189110440
+      }
+    ],
+    "34. Checkpoint - Day 13 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189110625
+      }
+    ],
+    "35.1 Implement `POST /projects/{id}/ai/refine`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189111042
+      }
+    ],
+    "35.2 Implement `POST /projects/{id}/ai/feedback`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189111235
+      }
+    ],
+    "35.3 Build the refine UI and request-state UX": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189111442
+      }
+    ],
+    "35.4 Add error boundaries and unreachable-service messages": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189111698
+      }
+    ],
+    "36. Checkpoint - Day 14 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189111942
+      }
+    ],
+    "37.1 Add the single test command": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189112236
+      }
+    ],
+    "37.2 Block network access in Vitest": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189112598
+      }
+    ],
+    "38. Checkpoint - Day 15 complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189112806
+      }
+    ],
+    "39.1 Create the demo Project and the seed command": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189112982
+      }
+    ],
+    "39.2 Create the starter Project and the guided hint": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189113162
+      }
+    ],
+    "39.3 Finish single-screen layout and error messaging": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189113349
+      }
+    ],
+    "39.4 Write `docs/glossary.md`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189113533
+      }
+    ],
+    "39.5 Write the README": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189113733
+      }
+    ],
+    "39.6 [USER] Rehearse the demo and record performance": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189113916
+      }
+    ],
+    "40. Checkpoint - Day 16 complete (all P0 work done)": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189114135
+      }
+    ],
+    "52. Checkpoint - P1 work complete": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189114321
+      }
+    ],
+    "53.1 Write `docs/PROJECT_OVERVIEW.md`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189114441
+      }
+    ],
+    "53.2 Write `docs/ARCHITECTURE_OVERVIEW.md`": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189114532
+      }
+    ],
+    "54. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796189114719
+      }
+    ]
+  }
+}
