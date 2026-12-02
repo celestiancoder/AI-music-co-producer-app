@@ -122,7 +122,7 @@ Conventions used in this plan:
 
 ### Phase 3 (Day 3): Audio_Engine spike
 
-- [ ] 8. Audio engine, voices and scheduler
+- [x] 8. Audio engine, voices and scheduler
   - [x] 8.1 Implement `audio/engine.ts` core
     - `start()` resumes the AudioContext on the first gesture with a 3-second timeout and a visible failure message; `play`, `pause`, `stop`, `getPositionTicks`
     - Set `Tone.getTransport().PPQ = 480`, loop points from Loop_Region, stop sets position to loop start, pause retains position
@@ -130,11 +130,11 @@ Conventions used in this plan:
   - [x] 8.2 Implement `audio/voices.ts`
     - Default Synth_Voice per Track type, four drum voices (kick, snare, closed hat, open hat as a dedicated mono voice), closed-hat choke that releases the open hat within 20 ms
     - _Requirements: 2.6, 2.7, 4.3_
-  - [~] 8.3 Implement the pull-per-16th scheduler and window index
+  - [x] 8.3 Implement the pull-per-16th scheduler and window index
     - `audio/scheduler.ts` using `scheduleRepeat` every 120 ticks, reading notes and drum steps from the store (no note copy), pure `hitsInWindow` function with a lazy `WeakMap` index keyed by the Track notes array reference, hits only in `[0, loopTicks)`, empty Project runs silently
     - Add a short spike script or log that prints the window for 3 loops to confirm loop wrapping
     - _Requirements: 5.5, 5.7, 5.12, 5.13, 2.4, 2.5, 14.7, 16.1_
-  - [~] 8.4 Build the transport bar and a hard-coded drum loop check
+  - [x] 8.4 Build the transport bar and a hard-coded drum loop check
     - Play, pause and stop controls with active states, Space bar toggle when no text field has focus, audio-could-not-start message
     - _Requirements: 5.1, 5.2, 5.11, 15.4_
   - [ ]* 8.5 Write property test for scheduling
@@ -168,7 +168,7 @@ Conventions used in this plan:
 
 ### Phase 5 (Day 5): Piano roll
 
-- [ ] 12. Canvas piano roll
+- [x] 12. Canvas piano roll
   - [x] 12.1 Implement `theory/scales.ts` (`isInScale`) and piano roll rendering
     - Scale interval table (major, natural minor) and `isInScale`
     - `features/pianoroll/render.ts`: three stacked canvases (grid and in-scale shading, notes, overlay with playhead), viewport-only drawing, `devicePixelRatio` capped at 2, beat and Bar grid lines
@@ -176,10 +176,10 @@ Conventions used in this plan:
   - [x] 12.2 Implement `hit.ts` and the interaction state machine
     - `idle -> pressing -> dragging -> commit`; draw (velocity 100, snapDown), move (snapNearest, clamp), resize (grid multiples, minimum one division), delete with Delete or Backspace, velocity entry with range rejection; one store action per gesture
     - _Requirements: 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8_
-  - [~] 12.3 Add click preview and grid division selector
+  - [x] 12.3 Add click preview and grid division selector
     - `engine.previewNote(pitch, trackType, maxMs)` (starts within 100 ms, ends on release or 1 second), grid divisions 1/4, 1/8, 1/16 with 1/16 as default
     - _Requirements: 3.9, 3.10_
-  - [~] 12.4 Build `PianoRoll.tsx` and the editor switch
+  - [x] 12.4 Build `PianoRoll.tsx` and the editor switch
     - Show only the selected Track's notes (within 100 ms), show the Drum_Sequencer for a drums Track and the Piano_Roll for others, scroll and playhead overlay
     - _Requirements: 3.1, 4.4, 16.4, 16.6_
   - [ ]* 12.5 Write unit tests for piano roll geometry and interactions
@@ -263,11 +263,11 @@ Conventions used in this plan:
     - Regenerate types from `/openapi.json` and fail if the committed `schema.d.ts` differs
     - _Requirements: 18.12_
 
-- [ ] 18. Frontend persistence
-  - [~] 18.1 Implement `StorageAdapter` and `ApiStorageAdapter`
+- [x] 18. Frontend persistence
+  - [x] 18.1 Implement `StorageAdapter` and `ApiStorageAdapter`
     - Interface (`list, get, create, save, rename, duplicate, remove`), `ConflictError` on 409, document validation on load, refusal of newer schema versions, regenerate `schema.d.ts`
     - _Requirements: 12.1, 12.13, 12.17, 12.18, 12.19, 14.12_
-  - [~] 18.2 Build save status, project list and conflict dialog
+  - [x] 18.2 Build save status, project list and conflict dialog
     - Save status (saved, unsaved changes, saving, save failed, saving unavailable), project list with open, rename, duplicate, delete with confirmation, conflict dialog (Save as copy or Reload server version), `beforeunload` warning while dirty, load errors shown without loading the Project
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.9, 12.12, 12.18, 15.9, 17.6, 17.11_
   - [ ]* 18.3 Write Vitest tests for `ApiStorageAdapter`
@@ -280,10 +280,10 @@ Conventions used in this plan:
 ### Phase 8 (Day 8): TypeScript music theory and generation
 
 - [ ] 20. TypeScript Music_Theory_Library and generation UI
-  - [~] 20.1 Implement `theory/prng.ts` (mulberry32) and `theory/chords.ts`
+  - [x] 20.1 Implement `theory/prng.ts` (mulberry32) and `theory/chords.ts`
     - Seeded PRNG with `Math.imul` and `>>> 0`, diatonic triad construction by scale degree, pure functions only
     - _Requirements: 6.1, 6.7, 14.10_
-  - [~] 20.2 Implement `theory/progression.ts` and `theory/bass.ts`
+  - [x] 20.2 Implement `theory/progression.ts` and `theory/bass.ts`
     - Degree pattern library, one chord per Bar, tiled or truncated to any Bar count (tested to 32), chord blocks at octave 4; bassline following chord roots on beat 1 or root and fifth without chords; `regenerate` with a new seed and a different variant index
     - _Requirements: 6.2, 6.3, 6.4, 6.8, 6.9_
   - [~] 20.3 Add `insertGenerated` and the generation UI

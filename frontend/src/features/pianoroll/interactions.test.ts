@@ -63,6 +63,44 @@ describe('hitTest', () => {
   });
 });
 
+describe('click preview (Req 3.9, 3.10)', () => {
+  const withPreview = () => {
+    const onPreview = vi.fn();
+    const onPreviewEnd = vi.fn();
+    roll = createInteractions({
+      getTrackId: () => trackId,
+      getNotes: notes,
+      getViewport: () => vp,
+      onPreview,
+      onPreviewEnd,
+    });
+    return { onPreview, onPreviewEnd };
+  };
+
+  it('previews the pitch of a pressed note and ends on release', () => {
+    seed(60, 480);
+    const { onPreview, onPreviewEnd } = withPreview();
+    roll.pointerDown(60, yOf(60));
+    expect(onPreview).toHaveBeenCalledWith(60);
+    expect(onPreviewEnd).not.toHaveBeenCalled();
+    roll.pointerUp(60, yOf(60));
+    expect(onPreviewEnd).toHaveBeenCalledOnce();
+  });
+
+  it('previews a newly drawn note, and not with the select tool', () => {
+    const { onPreview, onPreviewEnd } = withPreview();
+    roll.pointerDown(xOf(250), yOf(64));
+    expect(onPreview).toHaveBeenCalledWith(64);
+    roll.pointerUp(xOf(250), yOf(64));
+    expect(onPreviewEnd).toHaveBeenCalledOnce();
+    uiStore.getState().setTool('select');
+    roll.pointerDown(xOf(250), yOf(65));
+    expect(onPreview).toHaveBeenCalledTimes(1);
+    roll.pointerUp(xOf(250), yOf(65));
+    expect(onPreviewEnd).toHaveBeenCalledOnce();
+  });
+});
+
 describe('draw (Req 3.2)', () => {
   it('adds one note snapped down, one grid long, velocity 100', () => {
     const result = (roll.pointerDown(xOf(250), yOf(64)), roll.pointerUp(xOf(250), yOf(64)));

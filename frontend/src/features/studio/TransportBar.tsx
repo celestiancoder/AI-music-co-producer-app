@@ -1,0 +1,81 @@
+// Transport bar: play, pause, stop (Req 5.1, 5.2, 5.11, 15.4).
+// The first Play press starts the audio engine (browser needs a user gesture).
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { getAudioRuntime } from '../../audio/audioRuntime';
+
+type TransportState = 'stopped' | 'playing' | 'paused';
+
+/** True when the key press belongs to something the user is typing in. */
+function isTextTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.isContentEditable || ['INPUT', 'SELECT', 'TEXTAREA'].includes(target.tagName);
+}
+
+export function TransportBar() {
+  const [state, setState] = useState<TransportState>('stopped');
+  const [error, setError] = useState<string | null>(null);
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
+
+  const play = useCallback(async () => {
+    const { engine } = getAudioRuntime();
+    const result = await engine.start();
+    if (!result.ok) {
+      setError(result.message);
+      return;
+    }
+    setError(null);
+    engine.play();
+    setState('playing');
+  }, []);
+
+  const pause = useCallback(() => {
+    getAudioRuntime().engine.pause();
+    setState('paused');
+  }, []);
+
+  const stop = useCallback(() => {
+    getAudioRuntime().engine.stop();
+    setState('stopped');
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.code !== 'Space' || e.repeat || isTextTarget(e.target)) return;
+      e.preventDefault(); // no page scroll, no extra button click
+      if (stateRef.current === 'playing') pause();
+      else void play();
+    };
+    // A focused button would otherwise also "click" when Space is released.
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.code === 'Space' && !isTextTarget(e.target)) e.preventDefault();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
+  }, [play, pause]);
+
+  return (
+    <div className="transport-bar" role="group" aria-label="Transport controls">
+      <button type="button" className={state === 'playing' ? 'active' : ''} aria-pressed={state === 'playing'} onClick={() => void play()}>
+        Play
+      </button>
+      <button type="button" className={state === 'paused' ? 'active' : ''} aria-pressed={state === 'paused'} onClick={pause}>
+        Pause
+      </button>
+      <button type="button" onClick={stop}>
+        Stop
+      </button>
+      {error && (
+        <span role="alert" className="transport-error">
+          {error}
+        </span>
+      )}
+    </div>
+  );
+}

@@ -1,3 +1,4 @@
+import { EditorPanel } from './EditorPanel';
 import { ConfigErrorScreen } from '../auth/ConfigErrorScreen';
 import { GuestBanner } from '../auth/GuestBanner';
 import { PrivacyNotice } from '../auth/PrivacyNotice';
@@ -6,8 +7,15 @@ import { SignOutButton } from '../auth/SignOutButton';
 import { isSupabaseConfigured } from '../auth/supabaseClient';
 import { UNAVAILABLE_MESSAGE } from '../auth/authMessages';
 import { useSession } from '../auth/useSession';
+import { ProjectBar } from '../features/projects/ProjectBar';
 import { StudioLayout } from '../features/studio/StudioLayout';
 import { TrackList } from '../features/tracks/TrackList';
+import { TransportBar } from '../features/studio/TransportBar';
+import { initAudioRuntime } from '../audio/audioRuntime';
+import { getState, subscribe } from '../store/projectStore';
+
+// Give the audio layer read-only access to the store, once. No sound is created yet.
+initAudioRuntime(getState, subscribe);
 
 function GatedApp() {
   const { session, status, isAnonymous } = useSession();
@@ -21,9 +29,10 @@ function GatedApp() {
       <div className="account-bar">
         <SignOutButton />
         <PrivacyNotice />
+        <ProjectBar />
       </div>
       {isAnonymous && <GuestBanner />}
-      <StudioLayout trackList={<TrackList />} />
+      <StudioLayout transport={<TransportBar />} trackList={<TrackList />} editor={<EditorPanel />} />
     </>
   );
 }

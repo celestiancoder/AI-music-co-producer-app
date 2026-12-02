@@ -75,6 +75,16 @@
         "executionId": "894a7cfe-8979-407b-9888-b598d26895b1",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796195096306
+      },
+      {
+        "executionId": "b8e9712b-10d1-4c95-83aa-eba18b459764",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796216614173
+      },
+      {
+        "executionId": "b8e9712b-10d1-4c95-83aa-eba18b459764",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796216673666
       }
     ],
     "1.4 Create `.env.example`": [
@@ -361,6 +371,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189091706
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215256461
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215568304
       }
     ],
     "8.4 Build the transport bar and a hard-coded drum loop check": [
@@ -368,6 +388,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189091896
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215576896
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215903159
       }
     ],
     "9. Checkpoint - Day 3 complete": [
@@ -451,6 +481,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189093594
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215256371
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215568784
       }
     ],
     "12.4 Build `PianoRoll.tsx` and the editor switch": [
@@ -458,6 +498,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189093775
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215576484
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796216147430
       }
     ],
     "13. Checkpoint - Day 5 complete": [
@@ -712,6 +762,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189097133
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215257101
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215567806
       }
     ],
     "18.2 Build save status, project list and conflict dialog": [
@@ -719,6 +779,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189097366
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215577917
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215904099
       }
     ],
     "19. Checkpoint - Day 7 complete": [
@@ -733,6 +803,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189097787
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215256093
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215567219
       }
     ],
     "20.2 Implement `theory/progression.ts` and `theory/bass.ts`": [
@@ -740,6 +820,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189098006
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215576684
+      },
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215902357
       }
     ],
     "20.3 Add `insertGenerated` and the generation UI": [
@@ -1347,6 +1437,27 @@
         "executionId": "016e3004-fe91-4c36-8e53-d5c32a2355a3",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796215002570
+      }
+    ],
+    "8. Audio engine, voices and scheduler": [
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215903321
+      }
+    ],
+    "18. Frontend persistence": [
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796215904216
+      }
+    ],
+    "12. Canvas piano roll": [
+      {
+        "executionId": "dd387703-ae0b-4ce1-95db-14f592e1713c",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796216147824
       }
     ]
   }

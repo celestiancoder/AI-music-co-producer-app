@@ -28,6 +28,12 @@ export interface Voices {
   disposeAll(): void;
 }
 
+/** Held-note voice used for click previews (Req 3.9, 3.10). Separate from Voices so existing fakes stay valid. */
+export interface PreviewVoices {
+  attackNote(trackType: Exclude<TrackType, 'drums'>, pitch: number, time: number, velocity: number): void;
+  releaseNote(trackType: Exclude<TrackType, 'drums'>, pitch: number, time: number): void;
+}
+
 const midiToHz = (pitch: number): number => 440 * Math.pow(2, (pitch - 69) / 12);
 /** Domain velocity is 1..127. Tone wants 0..1. */
 const toGain = (velocity: number): number => Math.min(1, Math.max(0, velocity / 127));
@@ -64,7 +70,9 @@ const PITCHED_PRESETS: Record<PitchedType, PitchedPreset> = {
  * (for example a per-Track Tone.Channel). When it is omitted or returns undefined, the
  * output stays unconnected so the mixer can attach it later with `outputs[key].connect(...)`.
  */
-export function createVoices(destinationFor?: (key: VoiceKey) => Tone.InputNode | undefined): Voices {
+export function createVoices(
+  destinationFor?: (key: VoiceKey) => Tone.InputNode | undefined,
+): Voices & PreviewVoices {
   const outputs = {} as Record<VoiceKey, Tone.Gain>;
   for (const key of TRACK_TYPES) {
     const out = new Tone.Gain(1);
@@ -112,6 +120,12 @@ export function createVoices(destinationFor?: (key: VoiceKey) => Tone.InputNode 
     outputs,
     triggerNote(trackType, pitch, durationSeconds, time, velocity) {
       pitched[trackType].triggerAttackRelease(midiToHz(pitch), durationSeconds, time, toGain(velocity));
+    },
+    attackNote(trackType, pitch, time, velocity) {
+      pitched[trackType].triggerAttack(midiToHz(pitch), time, toGain(velocity));
+    },
+    releaseNote(trackType, pitch, time) {
+      pitched[trackType].triggerRelease(midiToHz(pitch), time);
     },
     triggerDrum(lane, time, velocity) {
       const v = toGain(velocity);

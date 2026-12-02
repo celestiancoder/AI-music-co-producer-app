@@ -32,6 +32,10 @@ export interface InteractionDeps {
   getViewport(): Viewport;
   /** Called when the phase or the preview changes, so the owner can repaint. */
   onChange?(): void;
+  /** Pointer pressed on a note, or on empty grid with the draw tool (Req 3.9). Starts a preview sound. */
+  onPreview?(pitch: number): void;
+  /** Pointer released or the gesture was cancelled (Req 3.10). Ends the preview sound. */
+  onPreviewEnd?(): void;
 }
 
 type Press =
@@ -59,6 +63,13 @@ export function createInteractions(deps: InteractionDeps): Interactions {
   let phase: InteractionPhase = 'idle';
   let press: Press | null = null;
   let preview: PreviewNote[] = [];
+  let previewing = false;
+
+  const endPreview = (): void => {
+    if (!previewing) return;
+    previewing = false;
+    deps.onPreviewEnd?.();
+  };
 
   const setState = (next: InteractionPhase, nextPreview: PreviewNote[]): void => {
     phase = next;
@@ -126,6 +137,10 @@ export function createInteractions(deps: InteractionDeps): Interactions {
         press = { kind: 'empty', x, y, tick: hit.tick, pitch: hit.pitch };
       }
       setState('pressing', []);
+      if (hit.kind === 'note' || ui.tool === 'draw') {
+        previewing = true;
+        deps.onPreview?.(hit.kind === 'note' ? hit.note.pitch : hit.pitch);
+      }
     },
 
     pointerMove(x, y) {
@@ -136,6 +151,7 @@ export function createInteractions(deps: InteractionDeps): Interactions {
 
     pointerUp(x, y) {
       const current = press;
+      endPreview();
       const trackId = deps.getTrackId();
       if (!current || phase === 'idle' || trackId === null) {
         setState('idle', []);
@@ -176,6 +192,7 @@ export function createInteractions(deps: InteractionDeps): Interactions {
     },
 
     cancel() {
+      endPreview();
       setState('idle', []);
     },
 

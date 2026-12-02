@@ -6,6 +6,12 @@
 import * as Tone from 'tone';
 import { PPQ, barTicks } from '../domain/ticks';
 import { selectLoopBars, selectLoopEnabled, type DocState } from '../store/selectors';
+import type { TrackType } from '../domain/types';
+import type { PreviewVoices } from './voices';
+
+/** Longest a click preview can sound (Req 3.10). */
+export const PREVIEW_MAX_MS = 1000;
+const PREVIEW_VELOCITY = 100;
 
 /** How long start() waits for the AudioContext to become "running" (Req 5.11). */
 export const AUDIO_START_TIMEOUT_MS = 3000;
@@ -29,6 +35,8 @@ export interface AudioEngineOptions {
   /** Read-only access to the Project state (e.g. `useProjectStore.getState`). */
   getState: () => DocState;
   scheduler?: SchedulerHook;
+  /** Held-note voices for click previews (from createVoices()). Without it, previews are silent. */
+  preview?: PreviewVoices;
 }
 
 export interface AudioEngine {
@@ -41,11 +49,28 @@ export interface AudioEngine {
   /** Re-apply loop points from the Project (call when the Loop_Region changes). */
   syncLoop(): void;
   isPlaying(): boolean;
+  /**
+   * Starts a note now (no Transport needed) and holds it until releasePreview() or maxMs.
+   * Does nothing before a successful start() or for drums. Never touches the Project_Store.
+   */
+  previewNote(pitch: number, trackType: TrackType, maxMs?: number): void;
+  /** Ends the current preview note (pointer release). Safe to call when nothing sounds. */
+  releasePreview(): void;
 }
 
 export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
-  const { getState, scheduler } = options;
+  const { getState, scheduler, preview } = options;
   let started = false;
+  let active: { trackType: Exclude<TrackType, 'drums'>; pitch: number; timerId: number } | null = null;
+
+  function endPreview(): void {
+    if (!active) return;
+    const { trackType, pitch, timerId } = active;
+    active = null;
+    // Tone's own context timer, cleared on release. Not used to schedule music.
+    Tone.getContext().clearTimeout(timerId);
+    preview?.releaseNote(trackType, pitch, Tone.now());
+  }
   let startPromise: Promise<StartResult> | null = null;
 
   const transport = () => Tone.getTransport();
@@ -138,5 +163,16 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
     isPlaying() {
       return transport().state === 'started';
     },
+
+    previewNote(pitch, trackType, maxMs = PREVIEW_MAX_MS) {
+      if (!preview || !started || trackType === 'drums') return;
+      endPreview();
+      const limitMs = Math.min(Math.max(maxMs, 0), PREVIEW_MAX_MS);
+      preview.attackNote(trackType, pitch, Tone.now(), PREVIEW_VELOCITY);
+      const timerId = Tone.getContext().setTimeout(endPreview, limitMs / 1000) as number;
+      active = { trackType, pitch, timerId };
+    },
+
+    releasePreview: endPreview,
   };
 }

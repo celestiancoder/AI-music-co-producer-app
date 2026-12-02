@@ -21,6 +21,16 @@ The api reads `backend/.env`. Compose waits for the Postgres healthcheck before 
   This sets `DATABASE_URL=postgresql+psycopg://coproducer:coproducer_dev@postgres:5432/coproducer`.
   Change the defaults with `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB`, `POSTGRES_PORT` in your shell.
 
+## Database migrations
+
+The api image contains `alembic.ini` and `alembic/`. To apply migrations to the database in `DATABASE_URL`:
+
+```
+docker compose run --rm --no-deps api alembic upgrade head
+```
+
+Check the migration files without connecting to a database: `docker compose run --rm --no-deps api alembic heads`.
+
 ## Backend tests
 
 The pytest suite needs only Postgres: `docker compose up -d postgres`, then `cd backend; pytest`.
