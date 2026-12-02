@@ -345,7 +345,7 @@ Conventions used in this plan:
 
 ### Phase 10 (Day 10): Server-side AI core with the Rule_Based_Provider
 
-- [ ] 25. Validator, providers, orchestrator and recommend route
+- [x] 25. Validator, providers, orchestrator and recommend route
   - [x] 25.1 Define AI Pydantic schemas
     - `CompositionSnapshot` (server re-validation), `LlmInput`, `Constraints`, `MemoryForLlm`, `LlmOutput`, `LlmSuggestion`, `LlmNote`, `LlmDrumSteps`, `Suggestion`, `AiRecommendRequest`, `AiRecommendResponse` with notices, `FallbackCause`, all exposed in OpenAPI with `title` (1 to 8 words) and `plain_description` (1 to 20 words) documented
     - _Requirements: 7.7, 10.11, 8.15, 22.8_
@@ -356,37 +356,37 @@ Conventions used in this plan:
   - [x] 25.3 Implement `ai/features.py` and `ai/mapping.py`
     - Pattern features (density, span, register, rhythm) from a Candidate_Pattern with thresholds in one config table; mapping from 16th-step units to ticks (1 step = 120 ticks), server-assigned suggestion ids
     - _Requirements: 11.1, 10.11_
-  - [~] 25.4 Implement `theory/patterns.py` and the Rule_Based_Provider
+  - [x] 25.4 Implement `theory/patterns.py` and the Rule_Based_Provider
     - Pattern library of drum grooves and bass and chord patterns transposed to the key; each has `title` and `plain_description` templates and a rationale that cites a snapshot value (BPM, key, scale or a track type); scoring with seeded tie-break; 1 to 10 outputs; no network
     - _Requirements: 10.3, 10.13, 8.3, 11.5_
   - [x] 25.5 Implement the provider interface, registry and mock provider
     - `AiProvider` Protocol with `ProviderError(cause)`, registry selected by `AI_PROVIDER`, `MockProvider` with configurable canned responses, errors and timeouts
     - _Requirements: 10.1, 10.9, 10.10, 18.4_
-  - [~] 25.6 Implement quota, in-flight guard and AI log repo
+  - [x] 25.6 Implement quota, in-flight guard and AI log repo
     - Per-minute and per-day counts computed from `ai_request_logs` (`counts_toward_quota`), separate anonymous limits (defaults 3 per minute and 20 per day, registered 10 per minute), `Retry-After` seconds, in-memory per-project in-flight guard returning `request_in_progress`, log row writer with the fields in the design
     - _Requirements: 22.1, 22.2, 22.3, 22.5, 17.8, 17.9, 21.18_
-  - [~] 25.7 Implement `ai/orchestrator.py`
+  - [x] 25.7 Implement `ai/orchestrator.py`
     - Pipeline: quota, in-flight guard, build `LlmInput` (no names, user ids, emails), provider call, parse, validate, retry once only for unusable output, fall back to the Rule_Based_Provider with the machine-readable cause, truncate to 3, notices (`fallback`, `suggestion_discarded`), log write
     - Route handlers never call providers directly
     - _Requirements: 8.1, 8.2, 9.6, 9.8, 10.1, 10.6, 10.7, 10.9, 17.1, 17.2, 22.5, 22.7_
-  - [~] 25.8 Implement `POST /projects/{id}/ai/recommend`
+  - [x] 25.8 Implement `POST /projects/{id}/ai/recommend`
     - Owner-filtered project load first (404), Bearer auth, 429 envelopes, response within 30 seconds in default configuration
     - _Requirements: 20.2, 8.1, 16.10, 17.8, 17.9, 20.15_
-  - [~] 25.9 Write validator tests and shared validator vectors
+  - [x] 25.9 Write validator tests and shared validator vectors
     - **Property 12: Validator accepts exactly the valid Suggestions, on server and client**
     - **Property 34: Title and plain description limits and the forbidden-word rule**
     - One test per rejection rule where the suggestion violates only that rule, plus a valid-suggestion acceptance test, Hypothesis generators for violation of exactly one rule, cases such as "MIDI", "midi", "Tick", "ticket" (accepted) and "tick." (rejected), a 9-word title, an empty description
     - Write validator and word-limit vectors to `shared/test-vectors/` for the TypeScript client check
     - **Validates: Requirements 9.1, 9.2, 9.3, 9.4, 9.5, 9.10, 9.12, 8.15, 8.16, 8.19, 10.13, 18.2**
-  - [ ]* 25.10 Write property test for the orchestrator contract
+  - [x]* 25.10 Write property test for the orchestrator contract
     - **Property 13: Orchestrator output contract holds for any provider behavior**
     - Use `MockProvider` for valid, partly invalid, malformed JSON, schema-invalid, network error, 429, timeout, safety block and empty candidates; the real provider is called at most twice
     - **Validates: Requirements 8.2, 8.3, 9.6, 9.8, 10.6, 10.7, 10.9**
-  - [ ]* 25.11 Write property test for the Rule_Based_Provider
+  - [x]* 25.11 Write property test for the Rule_Based_Provider
     - **Property 14: Rule-based provider always yields valid Suggestions offline**
     - Block sockets during the test
     - **Validates: Requirements 10.3, 10.13**
-  - [ ]* 25.12 Write quota tests
+  - [x]* 25.12 Write quota tests
     - **Property 25: Quota limits depend on the anonymous flag**
     - **Validates: Requirements 22.1, 22.2, 17.9, 18.19**
 
@@ -395,39 +395,39 @@ Conventions used in this plan:
 
 ### Phase 11 (Day 11): Full demo loop with the Rule_Based_Provider
 
-- [ ] 27. Decisions API and co-producer integration
-  - [~] 27.1 Implement the decisions API
+- [x] 27. Decisions API and co-producer integration
+  - [x] 27.1 Implement the decisions API
     - Schemas, repo (owner and project filtered), `GET/POST/DELETE /projects/{id}/decisions`, server-computed features from the pattern, ordering by `createdAt` then `id`, 409 on an existing id, stored within 500 ms
     - _Requirements: 11.1, 11.3, 11.8, 11.9, 11.10, 20.2, 20.15_
-  - [~] 27.2 Implement `api/aiClient.ts` and `api/decisionsClient.ts`
+  - [x] 27.2 Implement `api/aiClient.ts` and `api/decisionsClient.ts`
     - AbortController cancel, 30-second timeout with retry action, 429 handling that exposes retry seconds and `request_in_progress`, regenerate `schema.d.ts`
     - _Requirements: 8.10, 8.11, 8.13, 17.8, 17.9, 16.10_
-  - [~] 27.3 Implement client structural checks and `applyCandidate`
+  - [x] 27.3 Implement client structural checks and `applyCandidate`
     - Client check of pitch, velocity, start, duration and loop bounds, word-count and forbidden-term rules using the shared vectors, discard with a notice
     - `applyCandidate(suggestion)` as one named action (notes via `insertGenerated` add mode, drums via step logic, creating a Track within the 16-Track limit when none exists), returns `{ok, trackId, trackName}`
     - _Requirements: 9.7, 9.9, 9.10, 8.5, 8.19, 14.4_
-  - [~] 27.4 Implement `audio/preview.ts`
+  - [x] 27.4 Implement `audio/preview.ts`
     - Separate preview scheduler and voices on the same Transport, reading only `suggestionsStore.previewCandidate`, `startPreview` and `stopPreview`, never calling a store action
     - _Requirements: 8.4, 8.24_
-  - [~] 27.5 Build the co-producer panel
+  - [x] 27.5 Build the co-producer panel
     - First-use data disclosure with a confirm control (AI disabled until confirmed, nothing sent if dismissed), "Help me" button, loading indicator with cancel, error with retry, provider label ("Gemini" or "Rule-based"), fallback and discard notices within 1 second, error boundary around the panel only, playback and editing stay responsive, plain-text rendering
     - Lazy-load the panel
     - _Requirements: 8.1, 8.9, 8.10, 8.11, 8.12, 8.14, 10.7, 10.8, 17.3, 17.4, 17.5, 17.7, 15.9_
-  - [~] 27.6 Build the accept, reject and decision flow and the decision memory view
+  - [x] 27.6 Build the accept, reject and decision flow and the decision memory view
     - Accept calls `applyCandidate`, removes the card, selects the target Track and posts a Decision_Record; reject leaves the Project unchanged and posts a record; view of the current Project's records with a "clear all" confirmation showing a count of 0
     - _Requirements: 8.5, 8.6, 11.1, 11.8, 11.9, 9.7_
-  - [~] 27.7 Extend ownership isolation tests to decisions and AI routes
+  - [x] 27.7 Extend ownership isolation tests to decisions and AI routes
     - **Property 23: Ownership isolation** (decisions, AI recommend, feedback when added)
     - User B cannot read, create, clear or request AI for user A's Project, and cannot read A's Decision_Records
     - **Validates: Requirements 18.10, 20.15, 21.12**
-  - [ ]* 27.8 Write property test for decision records round trip
+  - [x]* 27.8 Write property test for decision records round trip
     - **Property 18: Decision records round trip through the API and clear completely**
     - **Validates: Requirements 11.1, 11.3, 11.9, 11.10**
   - [ ]* 27.9 Write property test for preview and accept
     - **Property 29: Preview never changes the Project, accept inserts exactly the candidate**
     - **Validates: Requirements 8.4, 8.5, 9.7**
 
-- [~] 28. Checkpoint - Day 11 complete: the AI loop works with the Rule_Based_Provider
+- [x] 28. Checkpoint - Day 11 complete: the AI loop works with the Rule_Based_Provider
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 11.5 (Half day): Suggestion_Card and Pattern_Thumbnail

@@ -169,6 +169,30 @@ export interface Notice {
   message: string;
 }
 
+/** Answer of the recommend endpoint: 1..3 suggestions for one layer. */
+export interface AiRecommendResponse {
+  requestId: string;
+  provider: Provider;
+  model: string | null;
+  promptVersion: string | null;
+  targetLayer: Layer;
+  suggestions: Suggestion[];
+  notices: Notice[];
+}
+
+/** What the client sends when the user decides on a suggestion. */
+export interface NewDecision {
+  id: string;
+  suggestionId: string;
+  layer: Layer;
+  outcome: 'accepted' | 'rejected' | 'refined';
+  provider: string;
+  pattern: CandidatePattern;
+  citedDecisionIds: string[];
+  requestId?: string | null;
+  createdAt: string;
+}
+
 // ---- Store-only and UI-only types (never persisted in the Project document) ----
 
 /** Grid divisions offered by the piano roll. */

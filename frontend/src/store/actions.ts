@@ -10,10 +10,13 @@ import type {
   ProjectDocument,
   ScaleId,
   StoredProject,
+  Suggestion,
   Track,
   TrackType,
   ValidationError,
 } from '../domain/types';
+import { checkSuggestion } from '../domain/suggestionChecks';
+import { resolveTargetTrack } from './selectors';
 import { clearHistory, pushHistory } from './history';
 import {
   DEFAULT_PROJECT_NAME,
@@ -222,6 +225,56 @@ export const toggleStep = act('toggleStep', (d, trackId: string, lane: DrumLane,
   }
   pattern!.steps[lane][step] = !pattern!.steps[lane][step];
 });
+
+// ---- Accepting a Suggestion ----
+
+/**
+ * Inserts the candidate into the first Track of the Suggestion's layer. ONE act() call, so one
+ * accept is one history entry (Req 9.7). Notes are added to the Track's existing notes. Drum steps
+ * are switched on in the Track's pattern (the pattern is rebuilt when the step count differs).
+ * Rejects (Project unchanged) on a failed structural check, a missing target Track or an invalid result.
+ */
+const applyCandidateAction = act('applyCandidate', (d, suggestion: Suggestion) => {
+  const reasons = checkSuggestion(suggestion, d.settings.loop.bars);
+  if (reasons.length > 0) fail('invalid_suggestion', `Suggestion failed checks: ${reasons.join(', ')}.`, 'suggestion');
+  const track = resolveTargetTrack(d, suggestion.layer);
+  if (!track) fail('no_target_track', `There is no ${suggestion.layer} track to add this to.`, 'layer');
+  const target = track!;
+  const pattern = suggestion.pattern;
+  if (pattern.kind === 'notes') {
+    if (target.type === 'drums') fail('invalid_track', 'Drum tracks use steps, not notes.', 'layer');
+    for (const note of pattern.notes) {
+      target.notes.push({
+        id: newId('note'),
+        pitch: note.pitch,
+        startTick: note.startTick,
+        durationTick: note.durationTick,
+        velocity: note.velocity,
+      });
+    }
+  } else {
+    if (target.type !== 'drums' || !target.drumPattern) {
+      fail('invalid_track', 'Drum steps need a drums track.', 'layer');
+    }
+    const existing = target.drumPattern!;
+    if (existing.stepCount !== pattern.stepCount) {
+      existing.stepCount = pattern.stepCount;
+      for (const lane of DRUM_LANES) existing.steps[lane] = new Array<boolean>(pattern.stepCount).fill(false);
+    }
+    for (const lane of DRUM_LANES) {
+      for (const i of pattern.steps[lane]) existing.steps[lane][i] = true;
+    }
+  }
+});
+
+export type ApplyCandidateResult = { ok: true; trackId: string } | { ok: false; error: ValidationError };
+
+export function applyCandidate(suggestion: Suggestion): ApplyCandidateResult {
+  const trackId = resolveTargetTrack(getState().doc, suggestion.layer)?.id;
+  const result = applyCandidateAction(suggestion);
+  if (!result.ok) return result;
+  return { ok: true, trackId: trackId! };
+}
 
 // ---- Whole-project actions (not undoable, reset history) ----
 

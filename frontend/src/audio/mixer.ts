@@ -24,7 +24,7 @@ export interface Mixer {
   /** Match channels to the project: create missing, dispose removed, apply volume and mute/solo. */
   sync(state: DocState): void;
   /** Held-note voices for click previews. They go to the master limiter, not through a Track channel. */
-  readonly preview: PreviewVoices;
+  readonly preview: Voices & PreviewVoices;
   /** Number of live Track channels (for tests and debugging). */
   channelCount(): number;
   dispose(): void;

@@ -31,6 +31,18 @@
     "22.3 Write property test for snapshot round trip": {
       "status": "passed",
       "lastRunTimestamp": 1796230237052
+    },
+    "25.11 Write property test for the Rule_Based_Provider": {
+      "status": "passed",
+      "lastRunTimestamp": 1796233109422
+    },
+    "25.10 Write property test for the orchestrator contract": {
+      "status": "passed",
+      "lastRunTimestamp": 1796235588419
+    },
+    "27.8 Write property test for decision records round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796238872115
     }
   },
   "executionHistory": {
@@ -1130,6 +1142,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189101824
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796231508940
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796232874201
       }
     ],
     "25.5 Implement the provider interface, registry and mock provider": [
@@ -1154,6 +1176,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189102181
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796231509684
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796232874374
       }
     ],
     "25.7 Implement `ai/orchestrator.py`": [
@@ -1161,6 +1193,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189102376
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796232875292
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796233933286
       }
     ],
     "25.8 Implement `POST /projects/{id}/ai/recommend`": [
@@ -1168,6 +1210,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189102626
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796233935239
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796235607465
       }
     ],
     "25.9 Write validator tests and shared validator vectors": [
@@ -1175,6 +1227,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189102803
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796231510307
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796232875137
       }
     ],
     "26. Checkpoint - Day 10 complete": [
@@ -1189,6 +1251,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189103202
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796238156406
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796238689185
       }
     ],
     "27.2 Implement `api/aiClient.ts` and `api/decisionsClient.ts`": [
@@ -1196,6 +1268,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189103440
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796238690697
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796239928720
       }
     ],
     "27.3 Implement client structural checks and `applyCandidate`": [
@@ -1203,6 +1285,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189103628
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796238158018
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796238686827
       }
     ],
     "27.4 Implement `audio/preview.ts`": [
@@ -1210,6 +1302,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189103844
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796238157407
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796238688200
       }
     ],
     "27.5 Build the co-producer panel": [
@@ -1217,6 +1319,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189104044
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796239931818
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796240463732
       }
     ],
     "27.6 Build the accept, reject and decision flow and the decision memory view": [
@@ -1224,6 +1336,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189104223
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796240464647
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796240723412
       }
     ],
     "27.7 Extend ownership isolation tests to decisions and AI routes": [
@@ -1231,6 +1353,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189104409
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796238691771
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796239929681
       }
     ],
     "28. Checkpoint - Day 11 complete: the AI loop works with the Rule_Based_Provider": [
@@ -1238,6 +1370,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189104632
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796240723966
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796243677147
       }
     ],
     "29.1 Implement `thumbnailGeometry.ts` and `describePattern`": [
@@ -1670,6 +1812,83 @@
         "executionId": "ead55509-f14a-4db6-b29e-d4e19d058bd8",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796230546671
+      }
+    ],
+    "25.11 Write property test for the Rule_Based_Provider": [
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796232875710
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796233933671
+      }
+    ],
+    "25.12 Write quota tests": [
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796232876645
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796233934485
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796235973942
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796237250481
+      }
+    ],
+    "25.10 Write property test for the orchestrator contract": [
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796233936043
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796235607638
+      }
+    ],
+    "25. Validator, providers, orchestrator and recommend route": [
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796235607703
+      },
+      {
+        "executionId": "81fe572d-159c-4b49-a97f-98d9fcfe1fef",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796235607771
+      }
+    ],
+    "27.8 Write property test for decision records round trip": [
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796238692302
+      },
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796239931175
+      }
+    ],
+    "27. Decisions API and co-producer integration": [
+      {
+        "executionId": "19c87a08-9e44-46c3-b6b8-311c478b7f02",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796240723788
       }
     ]
   }

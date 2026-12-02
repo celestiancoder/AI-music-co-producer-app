@@ -22,6 +22,8 @@ import {
 } from './actions';
 import { getHistory } from './history';
 import { getState, isDirty } from './projectStore';
+import { applyCandidate } from './actions';
+import type { Suggestion } from '../domain/types';
 
 const trackOf = (type: string) => getState().doc.tracks.find((t) => t.type === type)!;
 const note = { pitch: 60, startTick: 0, durationTick: 480, velocity: 100 };
@@ -215,5 +217,64 @@ describe('dirty tracking and loading', () => {
     const before = getState();
     expect(loadProject({ ...stored, document: bad }).ok).toBe(false);
     expect(getState()).toBe(before);
+  });
+});
+
+describe('applyCandidate (Req 9.7, 8.5, 9.10)', () => {
+  const sugg = (over: Partial<Suggestion>): Suggestion => ({
+    id: 's',
+    layer: 'bass',
+    title: 'Steady root bass',
+    plainDescription: 'A low note on each beat.',
+    rationale: 'r',
+    citedDecisionIds: [],
+    provider: 'rule_based',
+    pattern: {
+      kind: 'notes',
+      notes: [
+        { pitch: 36, startTick: 0, durationTick: 480, velocity: 90 },
+        { pitch: 43, startTick: 480, durationTick: 480, velocity: 90 },
+      ],
+    },
+    ...over,
+  });
+
+  it('inserts notes into the first bass track as one history entry', () => {
+    const before = getHistory().length;
+    const res = applyCandidate(sugg({}));
+    expect(res).toEqual({ ok: true, trackId: trackOf('bass').id });
+    expect(trackOf('bass').notes).toHaveLength(2);
+    expect(trackOf('bass').notes.every((n) => n.id.length > 0)).toBe(true);
+    expect(getHistory().length).toBe(before + 1);
+  });
+
+  it('turns on drum steps', () => {
+    const res = applyCandidate(
+      sugg({
+        layer: 'drums',
+        pattern: { kind: 'drums', stepCount: 16, steps: { kick: [0, 8], snare: [4], closed_hat: [], open_hat: [] } },
+      }),
+    );
+    expect(res.ok).toBe(true);
+    const steps = trackOf('drums').drumPattern!.steps;
+    expect(steps.kick[0] && steps.kick[8] && steps.snare[4]).toBe(true);
+    expect(steps.kick[1]).toBe(false);
+  });
+
+  it('rejects a failing suggestion and leaves the project unchanged', () => {
+    const before = getState().doc;
+    const v = getState().meta.version;
+    const res = applyCandidate(sugg({ title: 'Some midi notes' }));
+    expect(res.ok).toBe(false);
+    expect(getState().doc).toBe(before);
+    expect(getState().meta.version).toBe(v);
+  });
+
+  it('rejects when there is no target track', () => {
+    deleteTrack(trackOf('melody').id);
+    const before = getState().doc;
+    const res = applyCandidate(sugg({ layer: 'melody' }));
+    expect(res.ok).toBe(false);
+    expect(getState().doc).toBe(before);
   });
 });

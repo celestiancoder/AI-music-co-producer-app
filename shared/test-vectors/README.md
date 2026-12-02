@@ -36,6 +36,7 @@ A vector may add `"required": false` to mark it informational (another language 
 | `progression.json` | `generateProgression` output for explicit params (informational)        | no       |
 | `bass.json`        | `generateBassline` output for explicit params, no chords (informational) | no      |
 | `sample.json`      | Tiny file used by the loader tests                                       | yes      |
+| `validator.json`   | Suggestion_Validator verdicts. `input` = `{snapshot, constraints, memoryBlocked?, response}` (LLM units are 16th steps), `expected` = per suggestion `{index, accepted, reasons[]}` in fixed reason order. Each vector has `"scope"`: `"both"` (only client-checkable reasons: pitch_range, velocity_range, start_negative, duration_not_positive, outside_loop, title_length, plain_description_length, forbidden_term) or `"server"`. `blocked_feature` vectors use the `density/span/register/rhythm` features of `backend/app/ai/features.py`. | yes (server), client runs `both` |
 
 ## Regenerating
 
@@ -46,6 +47,14 @@ npm run gen:vectors
 ```
 
 This runs `frontend/scripts/gen-vectors.mjs`, which rewrites the six generated files. The TypeScript parity test is `frontend/src/theory/vectors.parity.test.ts` (Property 28).
+
+`validator.json` comes from the Python validator instead. From `backend/`:
+
+```
+.venv\Scripts\python scripts\gen_validator_vectors.py
+```
+
+Inputs live in the script; `expected` is computed by `validate_suggestions`. Never hand-edit the JSON. The Python parity test is `backend/tests/test_validator_vectors.py` (Property 28).
 
 ## Loaders
 

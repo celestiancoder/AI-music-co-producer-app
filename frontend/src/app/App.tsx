@@ -7,7 +7,9 @@ import { SignOutButton } from '../auth/SignOutButton';
 import { isSupabaseConfigured } from '../auth/supabaseClient';
 import { UNAVAILABLE_MESSAGE } from '../auth/authMessages';
 import { useSession } from '../auth/useSession';
+import { CoProducerSlot } from '../features/coproducer/CoProducerSlot';
 import { ProjectBar } from '../features/projects/ProjectBar';
+import { getDefaultStorage } from '../features/projects/useSaveController';
 import { GeneratePanel } from '../features/studio/GeneratePanel';
 import { StudioLayout } from '../features/studio/StudioLayout';
 import { TrackList } from '../features/tracks/TrackList';
@@ -42,6 +44,7 @@ function GatedApp() {
           </>
         }
         editor={<EditorPanel />}
+        coproducer={<CoProducerSlot onSave={() => void getDefaultStorage().controller.save()} />}
       />
     </div>
   );

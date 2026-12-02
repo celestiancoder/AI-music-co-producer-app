@@ -6,6 +6,7 @@ import { selectBpm, selectLoopBars, selectLoopEnabled, type DocState } from '../
 import { createPlayheadClock, type PlayheadClock } from './clock';
 import { createAudioEngine, type AudioEngine } from './engine';
 import { createMixer, type Mixer } from './mixer';
+import { createPreviewLayer } from './preview';
 import { createScheduler } from './scheduler';
 
 /** Same shape as the Project_Store's `subscribe`: the listener gets the new and previous state. */
@@ -53,7 +54,8 @@ export function getAudioRuntime(): AudioRuntime {
   mixer.sync(getState());
   Tone.getTransport().bpm.value = selectBpm(getState());
   const scheduler = createScheduler({ getState, voices: (track) => mixer.voicesFor(track) });
-  const engine = createAudioEngine({ getState, scheduler, preview: mixer.preview });
+  const suggestionPreview = createPreviewLayer({ getState, voices: mixer.preview });
+  const engine = createAudioEngine({ getState, scheduler, preview: mixer.preview, suggestionPreview });
   const clock = createPlayheadClock(engine, {
     raf: (cb) => requestAnimationFrame(cb),
     caf: (h) => cancelAnimationFrame(h),

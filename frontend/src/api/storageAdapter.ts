@@ -3,7 +3,18 @@
 // failures into typed errors, and never returns a document that fails validateDocument.
 import type { ProjectDocument, StoredProject } from '../domain/types';
 import { validateDocument } from '../domain/validation';
-import { AuthExpiredError, getApiClient, type ApiClient } from './client';
+import { getApiClient, type ApiClient } from './client';
+import {
+  ApiRequestError,
+  NetworkError,
+  NotFoundError,
+  StorageError,
+  call as sharedCall,
+  isRecord,
+  need,
+  type HttpFailure,
+  type Result,
+} from './httpCall';
 import type { components } from './generated/schema';
 
 /** The newest document schema version this client understands (matches the store's SCHEMA_VERSION). */
@@ -36,12 +47,7 @@ export interface StorageAdapter {
 
 // ---- Typed errors ----------------------------------------------------------------------------
 
-export class StorageError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'StorageError';
-  }
-}
+export { StorageError, NotFoundError, NetworkError, ApiRequestError };
 
 /** The stored revision is newer than the one the client expected (409 revision_conflict). */
 export class ConflictError extends StorageError {
@@ -59,21 +65,6 @@ export class NameConflictError extends StorageError {
   }
 }
 
-export class NotFoundError extends StorageError {
-  constructor(message = 'Project not found.') {
-    super(message);
-    this.name = 'NotFoundError';
-  }
-}
-
-/** The server could not be reached. The UI shows "saving unavailable". */
-export class NetworkError extends StorageError {
-  constructor(message = 'Saving unavailable. Check your connection.') {
-    super(message);
-    this.name = 'NetworkError';
-  }
-}
-
 /** The stored document is invalid or too new. `field` names the first bad field when known. */
 export class InvalidDocumentError extends StorageError {
   readonly field?: string;
@@ -84,25 +75,9 @@ export class InvalidDocumentError extends StorageError {
   }
 }
 
-/** Any other non-success answer (422, 413, 5xx...). */
-export class ApiRequestError extends StorageError {
-  readonly status: number;
-  readonly code: string;
-  constructor(status: number, code: string, message: string) {
-    super(message);
-    this.name = 'ApiRequestError';
-    this.status = status;
-    this.code = code;
-  }
-}
-
 // ---- Mapping and validation -------------------------------------------------------------------
 
 type WireProject = components['schemas']['StoredProject'];
-
-function isRecord(v: unknown): v is Record<string, unknown> {
-  return typeof v === 'object' && v !== null;
-}
 
 /** Checks the version and the whole document. Throws InvalidDocumentError, never returns a bad one. */
 function checkDocument(raw: unknown): ProjectDocument {
@@ -142,44 +117,15 @@ export function toStoredProject(wire: WireProject): StoredProject {
   };
 }
 
-function errorCode(body: unknown): { code: string; message: string } {
-  const e = isRecord(body) && isRecord(body.error) ? body.error : null;
-  return {
-    code: e && typeof e.code === 'string' ? e.code : 'unknown',
-    message: e && typeof e.message === 'string' ? e.message : 'The server could not complete the request.',
-  };
+/** Storage-specific 409 mapping for the shared call(). */
+function storageFailure(f: HttpFailure): Error | undefined {
+  if (f.status === 409 && f.code === 'name_conflict') return new NameConflictError();
+  if (f.status === 409 && f.code === 'revision_conflict') return new ConflictError();
+  return undefined;
 }
 
-interface Result<T> {
-  data?: T;
-  error?: unknown;
-  response: Response;
-}
-
-/** Runs a request, mapping thrown fetch failures and HTTP errors to typed errors. */
-async function call<T>(run: () => Promise<Result<T>>): Promise<T | undefined> {
-  let res: Result<T>;
-  try {
-    res = await run();
-  } catch (e) {
-    if (e instanceof AuthExpiredError) throw e;
-    throw new NetworkError();
-  }
-  const { status } = res.response;
-  if (status >= 200 && status < 300) return res.data;
-  const { code, message } = errorCode(res.error);
-  if (status === 404) throw new NotFoundError();
-  if (status === 409) {
-    if (code === 'name_conflict') throw new NameConflictError();
-    if (code === 'revision_conflict') throw new ConflictError();
-  }
-  if (status === 401) throw new AuthExpiredError();
-  throw new ApiRequestError(status, code, message);
-}
-
-function need<T>(data: T | undefined): T {
-  if (data === undefined) throw new ApiRequestError(500, 'empty_response', 'The server sent an empty answer.');
-  return data;
+function call<T>(run: () => Promise<Result<T>>): Promise<T | undefined> {
+  return sharedCall(run, storageFailure);
 }
 
 // ---- Adapter ----------------------------------------------------------------------------------

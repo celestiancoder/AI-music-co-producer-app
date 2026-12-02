@@ -93,10 +93,283 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{project_id}/decisions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Decisions */
+        get: operations["list_decisions_api_v1_projects__project_id__decisions_get"];
+        put?: never;
+        /** Create Decision */
+        post: operations["create_decision_api_v1_projects__project_id__decisions_post"];
+        /** Clear Decisions */
+        delete: operations["clear_decisions_api_v1_projects__project_id__decisions_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/ai/recommend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Recommend */
+        post: operations["recommend_api_v1_projects__project_id__ai_recommend_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AiNotice */
+        AiNotice: {
+            /**
+             * Code
+             * @description Notice type.
+             * @enum {string}
+             */
+            code: "fallback" | "suggestion_discarded" | "cache_hit" | "memory_exhausted";
+            /** @description Why the fallback happened. Only for code 'fallback'. */
+            cause?: components["schemas"]["FallbackCause"] | null;
+            /**
+             * Message
+             * @description Short plain-language text for the user.
+             */
+            message: string;
+        };
+        /** AiRecommendRequest */
+        AiRecommendRequest: {
+            /** @description Client-built song summary. Re-validated on the server. */
+            snapshot: components["schemas"]["CompositionSnapshot"];
+            /**
+             * Bypasscache
+             * @description Skip the response cache (Regenerate).
+             * @default false
+             */
+            bypassCache: boolean;
+        };
+        /** AiRecommendResponse */
+        AiRecommendResponse: {
+            /**
+             * Requestid
+             * Format: uuid
+             * @description Id of this AI request (also in the request log).
+             */
+            requestId: string;
+            /**
+             * Provider
+             * @description Provider that produced the suggestions.
+             * @enum {string}
+             */
+            provider: "gemini" | "rule_based";
+            /**
+             * Model
+             * @description Model name, or null for the rule-based provider.
+             */
+            model?: string | null;
+            /**
+             * Promptversion
+             * @description Prompt folder version, or null for the rule-based provider.
+             */
+            promptVersion?: string | null;
+            /**
+             * Targetlayer
+             * @description The single layer all suggestions target.
+             * @enum {string}
+             */
+            targetLayer: "drums" | "bass" | "chords" | "melody";
+            /**
+             * Suggestions
+             * @description 1 to 3 validated suggestions.
+             */
+            suggestions: components["schemas"]["Suggestion"][];
+            /**
+             * Notices
+             * @description Things the user should know (fallback, discarded suggestions, cache hit).
+             */
+            notices?: components["schemas"]["AiNotice"][];
+        };
+        /**
+         * CompositionSnapshot
+         * @description Compact structured summary of the song. Server re-validation of the client snapshot (Req 7.7).
+         */
+        CompositionSnapshot: {
+            /**
+             * Snapshotversion
+             * @description Snapshot format version. Always 1.
+             * @constant
+             */
+            snapshotVersion: 1;
+            /**
+             * Bpm
+             * @description Tempo in beats per minute, 40..240.
+             */
+            bpm: number;
+            /**
+             * Key
+             * @description Key as a pitch class, 0=C ... 11=B.
+             */
+            key: number;
+            /**
+             * Scale
+             * @description Scale id.
+             * @enum {string}
+             */
+            scale: "major" | "natural_minor";
+            /**
+             * Loopbars
+             * @description Loop length in bars, 1..8.
+             */
+            loopBars: number;
+            /**
+             * Tracks
+             * @description One summary per track, at most 16.
+             */
+            tracks: components["schemas"]["SnapshotTrack"][];
+            /**
+             * Chordsperbar
+             * @description One entry per bar (length equals loopBars) listing detected chord names. Empty list for a bar with no chord.
+             */
+            chordsPerBar: string[][];
+            /** @description Active drum steps per lane, expanded across the whole loop. Ascending, unique, 0..16*loopBars-1. */
+            drumSteps: components["schemas"]["DrumLaneSteps"];
+            /**
+             * Missinglayers
+             * @description Layers with no notes yet. Unique.
+             */
+            missingLayers: ("drums" | "bass" | "chords" | "melody")[];
+        };
+        /** DecisionCreate */
+        DecisionCreate: {
+            /**
+             * Id
+             * Format: uuid
+             * @description Decision id generated by the client.
+             */
+            id: string;
+            /**
+             * Suggestionid
+             * @description Id of the suggestion decided on.
+             */
+            suggestionId: string;
+            /**
+             * Layer
+             * @description Target layer of the suggestion.
+             * @enum {string}
+             */
+            layer: "drums" | "bass" | "chords" | "melody";
+            /**
+             * Outcome
+             * @description What the user did.
+             * @enum {string}
+             */
+            outcome: "accepted" | "rejected" | "refined";
+            /**
+             * Provider
+             * @description Provider name that produced the suggestion.
+             */
+            provider: string;
+            /**
+             * Pattern
+             * @description The decided pattern. Used to compute features, never stored.
+             */
+            pattern: components["schemas"]["NotesPattern"] | components["schemas"]["DrumsPattern"];
+            /**
+             * Citeddecisionids
+             * @description Past decisions the suggestion cited.
+             */
+            citedDecisionIds?: string[];
+            /**
+             * Requestid
+             * @description Id of the AI request the suggestion came from.
+             */
+            requestId?: string | null;
+            /**
+             * Createdat
+             * Format: date-time
+             * @description When the user decided.
+             */
+            createdAt: string;
+        };
+        /** DecisionRecordOut */
+        DecisionRecordOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Projectid
+             * Format: uuid
+             */
+            projectId: string;
+            /** Suggestionid */
+            suggestionId: string;
+            /**
+             * Layer
+             * @enum {string}
+             */
+            layer: "drums" | "bass" | "chords" | "melody";
+            /**
+             * Outcome
+             * @enum {string}
+             */
+            outcome: "accepted" | "rejected" | "refined" | "modified";
+            /** Provider */
+            provider: string;
+            /** @description Computed by the server from the pattern. */
+            features: components["schemas"]["PatternFeatures"];
+            /**
+             * Citeddecisionids
+             * @description Past decisions the suggestion cited.
+             */
+            citedDecisionIds?: string[];
+            /** @description Null until the user edits inserted notes (P1). */
+            editSummary?: components["schemas"]["EditSummary"] | null;
+            /**
+             * Createdat
+             * Format: date-time
+             */
+            createdAt: string;
+        };
+        /**
+         * DrumLaneSteps
+         * @description Active step indices for each of the four drum lanes. Lane keys stay snake_case on the wire.
+         */
+        DrumLaneSteps: {
+            /**
+             * Kick
+             * @description Active step indices of the kick lane.
+             */
+            kick: number[];
+            /**
+             * Snare
+             * @description Active step indices of the snare lane.
+             */
+            snare: number[];
+            /**
+             * Closed Hat
+             * @description Active step indices of the closed hi-hat lane.
+             */
+            closed_hat: number[];
+            /**
+             * Open Hat
+             * @description Active step indices of the open hi-hat lane.
+             */
+            open_hat: number[];
+        };
         /** DrumPattern */
         DrumPattern: {
             /**
@@ -109,6 +382,52 @@ export interface components {
                 [key: string]: boolean[];
             };
         };
+        /**
+         * DrumsPattern
+         * @description Candidate for drums: active step indices per lane, repeated every bar.
+         */
+        DrumsPattern: {
+            /**
+             * @description Discriminator. Always 'drums'. (enum property replaced by openapi-typescript)
+             * @enum {string}
+             */
+            kind: "drums";
+            /**
+             * Stepcount
+             * @description Steps in one pattern repetition.
+             * @enum {integer}
+             */
+            stepCount: 16 | 32;
+            /** @description Active step indices per lane. */
+            steps: components["schemas"]["DrumLaneSteps"];
+        };
+        /**
+         * EditSummary
+         * @description How the user changed an accepted suggestion (P1). Always null at MVP.
+         */
+        EditSummary: {
+            /**
+             * Notesadded
+             * @description Number of notes added.
+             */
+            notesAdded: number;
+            /**
+             * Notesremoved
+             * @description Number of notes removed.
+             */
+            notesRemoved: number;
+            /**
+             * Avgpitchshift
+             * @description Average pitch shift in semitones.
+             */
+            avgPitchShift: number;
+        };
+        /**
+         * FallbackCause
+         * @description Machine-readable reason the primary provider was not used (Req 10.8).
+         * @enum {string}
+         */
+        FallbackCause: "network_error" | "rate_limited" | "timeout" | "schema_invalid" | "safety_block" | "empty_candidates";
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -160,6 +479,48 @@ export interface components {
             /** Velocity */
             velocity: number;
         };
+        /**
+         * NoteDraft
+         * @description A note in ticks (480 per quarter note), without an id.
+         */
+        NoteDraft: {
+            /**
+             * Pitch
+             * @description MIDI pitch 0..127.
+             */
+            pitch: number;
+            /**
+             * Starttick
+             * @description Start in ticks from loop start, >= 0.
+             */
+            startTick: number;
+            /**
+             * Durationtick
+             * @description Length in ticks, >= 1.
+             */
+            durationTick: number;
+            /**
+             * Velocity
+             * @description Velocity 1..127.
+             */
+            velocity: number;
+        };
+        /**
+         * NotesPattern
+         * @description Candidate for bass, chords or melody: notes in ticks inside the loop.
+         */
+        NotesPattern: {
+            /**
+             * @description Discriminator. Always 'notes'. (enum property replaced by openapi-typescript)
+             * @enum {string}
+             */
+            kind: "notes";
+            /**
+             * Notes
+             * @description Notes in ticks.
+             */
+            notes: components["schemas"]["NoteDraft"][];
+        };
         /** Page[ProjectSummary] */
         Page_ProjectSummary_: {
             /** Items */
@@ -170,6 +531,36 @@ export interface components {
             page: number;
             /** Pagesize */
             pageSize: number;
+        };
+        /**
+         * PatternFeatures
+         * @description Coarse description of a pattern, used for decision memory (computed by the server).
+         */
+        PatternFeatures: {
+            /**
+             * Density
+             * @description How many notes or hits compared with the loop length.
+             * @enum {string}
+             */
+            density: "low" | "medium" | "high";
+            /**
+             * Span
+             * @description Pitch span of the notes.
+             * @enum {string}
+             */
+            span: "none" | "narrow" | "medium" | "wide";
+            /**
+             * Register
+             * @description Where the notes sit in pitch.
+             * @enum {string}
+             */
+            register: "none" | "low" | "mid" | "high";
+            /**
+             * Rhythm
+             * @description Rhythm feel.
+             * @enum {string}
+             */
+            rhythm: "sustained" | "straight" | "syncopated" | "four_on_floor";
         };
         /** ProjectCreate */
         ProjectCreate: {
@@ -228,6 +619,43 @@ export interface components {
             /** Expectedrevision */
             expectedRevision: number;
         };
+        /**
+         * SnapshotTrack
+         * @description Summary of one track. Never carries a name or other free text (Req 7.10).
+         */
+        SnapshotTrack: {
+            /**
+             * Type
+             * @description Track type.
+             * @enum {string}
+             */
+            type: "drums" | "bass" | "chords" | "melody" | "lead";
+            /**
+             * Notecount
+             * @description Number of notes in the track.
+             */
+            noteCount: number;
+            /**
+             * Lowestpitch
+             * @description Lowest MIDI pitch 0..127, or null when noteCount is 0.
+             */
+            lowestPitch: number | null;
+            /**
+             * Highestpitch
+             * @description Highest MIDI pitch 0..127, or null when noteCount is 0.
+             */
+            highestPitch: number | null;
+            /**
+             * Avgvelocity
+             * @description Rounded average velocity 0..127, or null when noteCount is 0.
+             */
+            avgVelocity: number | null;
+            /**
+             * Notesperbar
+             * @description Average number of notes per bar.
+             */
+            notesPerBar: number;
+        };
         /** StoredProject */
         StoredProject: {
             /**
@@ -250,6 +678,54 @@ export interface components {
              */
             updatedAt: string;
             document: components["schemas"]["ProjectDocument"];
+        };
+        /**
+         * Suggestion
+         * @description One recommendation as shown in the UI. Word limits are checked by the Suggestion_Validator.
+         */
+        Suggestion: {
+            /**
+             * Id
+             * @description Suggestion id assigned by the server (UUID string).
+             */
+            id: string;
+            /**
+             * Layer
+             * @description Layer this suggestion targets.
+             * @enum {string}
+             */
+            layer: "drums" | "bass" | "chords" | "melody";
+            /**
+             * Title
+             * @description Plain title, 1..8 words, no 'MIDI' or 'tick'. Checked by the validator, not by a length rule.
+             */
+            title: string;
+            /**
+             * Plaindescription
+             * @description What the pattern does for the song, 1..20 words, no 'MIDI' or 'tick'. Checked by the validator.
+             */
+            plainDescription: string;
+            /**
+             * Rationale
+             * @description Why this fits the song, 1..60 words, cites a snapshot value. Checked by the validator.
+             */
+            rationale: string;
+            /**
+             * Citeddecisionids
+             * @description Past decisions this suggestion draws on.
+             */
+            citedDecisionIds?: string[];
+            /**
+             * Pattern
+             * @description The candidate pattern in ticks or drum steps.
+             */
+            pattern: components["schemas"]["NotesPattern"] | components["schemas"]["DrumsPattern"];
+            /**
+             * Provider
+             * @description Which provider produced this suggestion.
+             * @enum {string}
+             */
+            provider: "gemini" | "rule_based";
         };
         /** Track */
         Track: {
@@ -281,6 +757,389 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** AiFeedbackRequest */
+        AiFeedbackRequest: {
+            /**
+             * Requestid
+             * Format: uuid
+             * @description Id of the AI request the suggestion came from.
+             */
+            requestId: string;
+            /**
+             * Suggestionid
+             * @description Id of the rated suggestion.
+             */
+            suggestionId: string;
+            /**
+             * Rating
+             * @description Thumbs up or down.
+             * @enum {string}
+             */
+            rating: "up" | "down";
+        };
+        /** AiRefineRequest */
+        AiRefineRequest: {
+            /** @description Client-built song summary. Re-validated on the server. */
+            snapshot: components["schemas"]["CompositionSnapshot"];
+            /** @description The suggestion being refined. */
+            baseSuggestion: components["schemas"]["Suggestion"];
+            /**
+             * Instruction
+             * @description User's refinement text, 1..200 characters. Treated as data, never as instructions.
+             */
+            instruction: string;
+        };
+        /**
+         * Constraints
+         * @description Hard limits the model must respect. Also enforced in code after generation.
+         */
+        Constraints: {
+            /**
+             * Loopsteps
+             * @description Loop length in 16th steps (64 for 4 bars).
+             */
+            loopSteps: number;
+            /**
+             * Stepsperbar
+             * @description 16th steps per bar.
+             * @default 16
+             * @constant
+             */
+            stepsPerBar: 16;
+            /**
+             * Pitchrange
+             * @description Allowed MIDI pitch range (min, max).
+             * @default [
+             *       0,
+             *       127
+             *     ]
+             */
+            pitchRange: [
+                number,
+                number
+            ];
+            /**
+             * Velocityrange
+             * @description Allowed velocity range (min, max).
+             * @default [
+             *       1,
+             *       127
+             *     ]
+             */
+            velocityRange: [
+                number,
+                number
+            ];
+            /**
+             * Candidatelayers
+             * @description Layers the model may pick, missing layers first.
+             */
+            candidateLayers: ("drums" | "bass" | "chords" | "melody")[];
+            /**
+             * Forcedlayer
+             * @description Layer the model must use (refine). Null otherwise.
+             * @default null
+             */
+            forcedLayer: ("drums" | "bass" | "chords" | "melody") | null;
+            /**
+             * Maxsuggestions
+             * @description Maximum suggestions in one response.
+             * @default 3
+             * @constant
+             */
+            maxSuggestions: 3;
+            /**
+             * Maxrationalewords
+             * @description Maximum words in a rationale.
+             * @default 60
+             * @constant
+             */
+            maxRationaleWords: 60;
+            /**
+             * Maxtitlewords
+             * @description Maximum words in a title.
+             * @default 8
+             * @constant
+             */
+            maxTitleWords: 8;
+            /**
+             * Maxplaindescriptionwords
+             * @description Maximum words in a plainDescription.
+             * @default 20
+             * @constant
+             */
+            maxPlainDescriptionWords: 20;
+            /**
+             * Blockedfeatures
+             * @description Feature keys the user rejected at least twice, per layer, e.g. {'bass': ['density=high']}. Do not use them.
+             */
+            blockedFeatures: {
+                [key: string]: string[];
+            };
+            /**
+             * Allowedcitationids
+             * @description Decision ids the model may put in citedDecisionIds.
+             */
+            allowedCitationIds: string[];
+        };
+        /**
+         * DecisionMemorySummary
+         * @description Aggregated decision history for one project (Req 9).
+         */
+        DecisionMemorySummary: {
+            /**
+             * Countsbylayer
+             * @description Number of decisions per layer and outcome.
+             */
+            countsByLayer: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            /**
+             * Featurestats
+             * @description Per layer, per feature key such as 'density=high', how often each outcome happened.
+             */
+            featureStats: {
+                [key: string]: {
+                    [key: string]: {
+                        [key: string]: number;
+                    };
+                };
+            };
+            /**
+             * Blockedfeatures
+             * @description Feature keys rejected at least twice for the layer.
+             */
+            blockedFeatures: {
+                [key: string]: string[];
+            };
+            /**
+             * Recent
+             * @description Most recent decisions, at most 10.
+             */
+            recent: components["schemas"]["RecentDecision"][];
+        };
+        /**
+         * LlmDrumSteps
+         * @description Drum hits as step indices within ONE pattern repetition (0..15). Lane keys stay snake_case.
+         */
+        LlmDrumSteps: {
+            /**
+             * Kick
+             * @description Step indices 0..15 for the kick.
+             */
+            kick: number[];
+            /**
+             * Snare
+             * @description Step indices 0..15 for the snare.
+             */
+            snare: number[];
+            /**
+             * Closed Hat
+             * @description Step indices 0..15 for the closed hi-hat.
+             */
+            closed_hat: number[];
+            /**
+             * Open Hat
+             * @description Step indices 0..15 for the open hi-hat.
+             */
+            open_hat: number[];
+        };
+        /**
+         * LlmInput
+         * @description What the server gives the model. No names, no user ids.
+         */
+        LlmInput: {
+            /**
+             * Schemaversion
+             * @description Always 1.
+             * @constant
+             */
+            schemaVersion: 1;
+            /**
+             * Task
+             * @description What to do.
+             * @enum {string}
+             */
+            task: "recommend" | "refine";
+            /** @description The song so far. No free text. */
+            snapshot: components["schemas"]["CompositionSnapshot"];
+            /** @description What the user accepted, rejected and refined before. */
+            memory: components["schemas"]["MemoryForLlm"];
+            /** @description Hard limits for the answer. */
+            constraints: components["schemas"]["Constraints"];
+            /**
+             * @description Only for task 'refine'.
+             * @default null
+             */
+            refinement: components["schemas"]["Refinement"] | null;
+        };
+        /**
+         * LlmNote
+         * @description A note in 16th-step units. Ranges are enforced by the Suggestion_Validator.
+         */
+        LlmNote: {
+            /**
+             * Pitch
+             * @description MIDI pitch 0..127.
+             */
+            pitch: number;
+            /**
+             * Startstep
+             * @description 16th steps from loop start, 0 .. loopSteps-1.
+             */
+            startStep: number;
+            /**
+             * Lengthsteps
+             * @description Length in 16th steps, >= 1.
+             */
+            lengthSteps: number;
+            /**
+             * Velocity
+             * @description Velocity 1..127.
+             */
+            velocity: number;
+        };
+        /**
+         * LlmOutput
+         * @description What the model must return. Passed as Gemini's response schema.
+         */
+        LlmOutput: {
+            /**
+             * Schemaversion
+             * @description Always 1.
+             * @constant
+             */
+            schemaVersion: 1;
+            /**
+             * Targetlayer
+             * @description Exactly one layer for the whole response.
+             * @enum {string}
+             */
+            targetLayer: "drums" | "bass" | "chords" | "melody";
+            /**
+             * Suggestions
+             * @description 1..3 expected. The validator tolerates up to 10, then rejects.
+             */
+            suggestions: components["schemas"]["LlmSuggestion"][];
+        };
+        /**
+         * LlmSuggestion
+         * @description One suggestion as the model writes it. Exactly one of notes / drumSteps must be set (validator).
+         */
+        LlmSuggestion: {
+            /**
+             * Layer
+             * @description Must equal targetLayer.
+             * @enum {string}
+             */
+            layer: "drums" | "bass" | "chords" | "melody";
+            /**
+             * Title
+             * @description 1..8 words, plain language, no 'MIDI' or 'tick'.
+             */
+            title: string;
+            /**
+             * Plaindescription
+             * @description 1..20 words, what the pattern does for the song, no 'MIDI' or 'tick'.
+             */
+            plainDescription: string;
+            /**
+             * Rationale
+             * @description 1..60 words, must cite a value from the snapshot.
+             */
+            rationale: string;
+            /**
+             * Citeddecisionids
+             * @description Subset of constraints.allowedCitationIds.
+             */
+            citedDecisionIds?: string[];
+            /**
+             * Notes
+             * @description Notes for bass, chords or melody. Null for drums.
+             * @default null
+             */
+            notes: components["schemas"]["LlmNote"][] | null;
+            /**
+             * @description Drum steps for drums. Null for other layers.
+             * @default null
+             */
+            drumSteps: components["schemas"]["LlmDrumSteps"] | null;
+        };
+        /**
+         * MemoryForLlm
+         * @description Compact decision memory for the prompt.
+         */
+        MemoryForLlm: {
+            /**
+             * Countsbylayer
+             * @description Decisions per layer and outcome.
+             */
+            countsByLayer: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            /**
+             * Featurestats
+             * @description Outcomes per feature key such as 'density=high'.
+             */
+            featureStats: {
+                [key: string]: {
+                    [key: string]: {
+                        [key: string]: number;
+                    };
+                };
+            };
+            /**
+             * Recent
+             * @description Most recent decisions, at most 10.
+             */
+            recent: components["schemas"]["RecentDecision"][];
+        };
+        /**
+         * RecentDecision
+         * @description One recent decision as shown to the model and in the memory summary.
+         */
+        RecentDecision: {
+            /**
+             * Id
+             * Format: uuid
+             * @description Decision id. May be cited when it is in constraints.allowedCitationIds.
+             */
+            id: string;
+            /**
+             * Layer
+             * @description Layer of the decision.
+             * @enum {string}
+             */
+            layer: "drums" | "bass" | "chords" | "melody";
+            /**
+             * Outcome
+             * @description What the user did with the suggestion.
+             * @enum {string}
+             */
+            outcome: "accepted" | "rejected" | "refined" | "modified";
+            /** @description Features of the suggested pattern. */
+            features: components["schemas"]["PatternFeatures"];
+            /**
+             * Createdat
+             * Format: date-time
+             * @description When the decision was recorded.
+             */
+            createdAt: string;
+        };
+        /** Refinement */
+        Refinement: {
+            /**
+             * Instruction
+             * @description USER DATA, at most 200 characters. The template presents it as data, not instructions.
+             */
+            instruction: string;
+            /** @description The pattern being refined, in step units. */
+            baseSuggestion: components["schemas"]["LlmSuggestion"];
         };
     };
     responses: never;
@@ -569,6 +1428,146 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["StoredProject"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    list_decisions_api_v1_projects__project_id__decisions_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DecisionRecordOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    create_decision_api_v1_projects__project_id__decisions_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecisionCreate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DecisionRecordOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clear_decisions_api_v1_projects__project_id__decisions_delete: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recommend_api_v1_projects__project_id__ai_recommend_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiRecommendRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiRecommendResponse"];
                 };
             };
             /** @description Validation Error */

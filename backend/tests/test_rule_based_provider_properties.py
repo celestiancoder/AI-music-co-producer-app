@@ -163,8 +163,11 @@ def test_property_14_output_is_valid_and_plain(inp: LlmInput) -> None:
     snap = inp.snapshot
     assert 1 <= len(out.suggestions) <= 10
     layer = out.target_layer
+    # Req 11.6 / design "Explicit request override": a feature the refinement text asks for is not blocked.
+    instruction = inp.refinement.instruction if inp.refinement else ""
+    blocked = blocked_set(inp, layer) - requested_features(instruction)
     verdicts = validate_suggestions(
-        out, snap, inp.constraints, memory_blocked={layer: blocked_set(inp, layer)},
+        out, snap, inp.constraints, memory_blocked={layer: blocked},
         features_fn=suggestion_feature_keys,
     )
     assert all(v.accepted for v in verdicts), [v for v in verdicts if not v.accepted]

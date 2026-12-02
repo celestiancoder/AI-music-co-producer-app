@@ -6,7 +6,8 @@
 import * as Tone from 'tone';
 import { PPQ, barTicks } from '../domain/ticks';
 import { selectLoopBars, selectLoopEnabled, type DocState } from '../store/selectors';
-import type { TrackType } from '../domain/types';
+import type { Suggestion, TrackType } from '../domain/types';
+import type { PreviewLayer } from './preview';
 import type { PreviewVoices } from './voices';
 
 /** Longest a click preview can sound (Req 3.10). */
@@ -37,6 +38,8 @@ export interface AudioEngineOptions {
   scheduler?: SchedulerHook;
   /** Held-note voices for click previews (from createVoices()). Without it, previews are silent. */
   preview?: PreviewVoices;
+  /** Suggestion preview layer (audio/preview.ts). Without it, startPreview does nothing. */
+  suggestionPreview?: PreviewLayer;
 }
 
 export interface AudioEngine {
@@ -58,11 +61,21 @@ export interface AudioEngine {
   previewNote(pitch: number, trackType: TrackType, maxMs?: number): void;
   /** Ends the current preview note (pointer release). Safe to call when nothing sounds. */
   releasePreview(): void;
+  /**
+   * Plays the Suggestion's pattern together with the Tracks, in time with the loop. Replaces any
+   * current Suggestion preview and starts the Transport if it is stopped. Never touches the
+   * Project_Store (Req 8.4). Does nothing before a successful start().
+   */
+  startPreview(suggestion: Suggestion): void;
+  /** Stops the Suggestion preview. Stops the Transport only if the preview started it. */
+  stopPreview(): void;
 }
 
 export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
-  const { getState, scheduler, preview } = options;
+  const { getState, scheduler, preview, suggestionPreview } = options;
   let started = false;
+  /** True when startPreview() (not the user) started the Transport. */
+  let previewStartedTransport = false;
   let active: { trackType: Exclude<TrackType, 'drums'>; pitch: number; timerId: number } | null = null;
 
   function endPreview(): void {
@@ -121,7 +134,7 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
     });
   }
 
-  return {
+  const self: AudioEngine = {
     start() {
       if (started && Tone.getContext().state === 'running') return Promise.resolve({ ok: true });
       if (!startPromise) {
@@ -134,28 +147,51 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
 
     play() {
       if (!started) return; // nothing plays before a successful start()
+      previewStartedTransport = false; // a user Play takes over from a preview-started Transport
       applyLoop();
       const t = transport();
       if (t.state === 'started') return;
       t.start();
       scheduler?.onPlay();
+      suggestionPreview?.onPlay();
       notifyPlayState();
     },
 
     pause() {
+      previewStartedTransport = false; // the user now controls the Transport
       const t = transport();
       if (t.state !== 'started') return;
       t.pause(); // keeps the position
       scheduler?.onHalt();
+      suggestionPreview?.onHalt(); // the candidate is kept and resumes on play
       notifyPlayState();
     },
 
     stop() {
+      previewStartedTransport = false;
+      suggestionPreview?.stop(); // design: preview ends when playback stops
       const t = transport();
       t.stop();
       t.ticks = 0; // Loop_Region starts at tick 0
       scheduler?.onHalt();
       notifyPlayState();
+    },
+
+    startPreview(suggestion) {
+      if (!suggestionPreview || !started) return;
+      const wasStopped = transport().state !== 'started';
+      suggestionPreview.start(suggestion); // replaces the previous preview
+      if (wasStopped) {
+        self.play(); // schedules the Tracks and the preview (play() clears the flag, so set it after)
+        previewStartedTransport = transport().state === 'started';
+      }
+    },
+
+    stopPreview() {
+      if (!suggestionPreview) return;
+      suggestionPreview.stop();
+      if (previewStartedTransport) self.stop();
+      previewStartedTransport = false;
     },
 
     getPositionTicks() {
@@ -196,4 +232,5 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
 
     releasePreview: endPreview,
   };
+  return self;
 }

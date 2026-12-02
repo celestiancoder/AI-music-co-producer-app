@@ -1,0 +1,9 @@
+.coproducer-panel { display: flex; flex-direction: column; gap: 0.5rem; }
+.coproducer-failure, .coproducer-error { color: #b00020; }
+.coproducer-notice { font-size: 0.9em; }
+.suggestion-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.suggestion-item { border: 1px solid #8884; border-radius: 6px; padding: 0.5rem; }
+.suggestion-item[data-selected] { border-color: currentColor; }
+.suggestion-item h3 { margin: 0 0 0.25rem; font-size: 1em; }
+.suggestion-rationale { font-size: 0.9em; opacity: 0.85; }
+.suggestion-actions { display: flex; gap: 0.5rem; }
