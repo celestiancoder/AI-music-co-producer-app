@@ -147,16 +147,16 @@ Conventions used in this plan:
 ### Phase 4 (Day 4): Drum grid, playhead, mixer
 
 - [ ] 10. Drum sequencer, playhead and mixer
-  - [~] 10.1 Implement `audio/mixer.ts` and store subscribers
+  - [x] 10.1 Implement `audio/mixer.ts` and store subscribers
     - Per-Track `Tone.Channel`, volume 0..1 with a 10 ms ramp, mute, solo, master limiter, `store.subscribe` for BPM (`rampTo` within 100 ms), loop length, mixer changes
     - _Requirements: 1.3, 5.8, 5.9, 5.10, 14.7_
-  - [~] 10.2 Implement `audio/clock.ts` and the playhead rAF loop
+  - [x] 10.2 Implement `audio/clock.ts` and the playhead rAF loop
     - Imperative playhead and step highlight (not React state), subtract output latency, 1-second watchdog that resyncs when the offset exceeds 50 ms for 500 ms
     - _Requirements: 2.3, 16.2, 16.8_
-  - [~] 10.3 Build `features/drums/DrumGrid.tsx`
+  - [x] 10.3 Build `features/drums/DrumGrid.tsx`
     - 16 steps by 4 lanes (Kick, Snare, Closed_Hi_Hat, Open_Hi_Hat), toggle through `toggleStep`, revert and show an error if the action returns `ok: false`, current step highlight from the rAF loop
     - _Requirements: 2.1, 2.2, 2.3, 2.8_
-  - [~] 10.4 Build the mixer strip in the Track list
+  - [x] 10.4 Build the mixer strip in the Track list
     - Volume, mute and solo controls per Track
     - _Requirements: 5.8, 5.9, 5.10, 15.1_
   - [ ]* 10.5 Write tests for mixer and BPM wiring
@@ -279,30 +279,30 @@ Conventions used in this plan:
 
 ### Phase 8 (Day 8): TypeScript music theory and generation
 
-- [ ] 20. TypeScript Music_Theory_Library and generation UI
+- [x] 20. TypeScript Music_Theory_Library and generation UI
   - [x] 20.1 Implement `theory/prng.ts` (mulberry32) and `theory/chords.ts`
     - Seeded PRNG with `Math.imul` and `>>> 0`, diatonic triad construction by scale degree, pure functions only
     - _Requirements: 6.1, 6.7, 14.10_
   - [x] 20.2 Implement `theory/progression.ts` and `theory/bass.ts`
     - Degree pattern library, one chord per Bar, tiled or truncated to any Bar count (tested to 32), chord blocks at octave 4; bassline following chord roots on beat 1 or root and fifth without chords; `regenerate` with a new seed and a different variant index
     - _Requirements: 6.2, 6.3, 6.4, 6.8, 6.9_
-  - [~] 20.3 Add `insertGenerated` and the generation UI
+  - [x] 20.3 Add `insertGenerated` and the generation UI
     - `insertGenerated(trackId, notes, mode)` as one named action, replace, add or cancel choice for non-empty Tracks, error message and unchanged Track on failure or zero-length loop, regenerate button
     - _Requirements: 6.2, 6.5, 6.6, 6.9, 6.12_
-  - [~] 20.4 Write property test for chord generation
+  - [x] 20.4 Write property test for chord generation
     - **Property 7: Generated chords are diatonic, in scale and cover the loop**
     - Run for all 12 Keys, both Scales, 1 to 32 Bars; check completion within 500 ms for 32 Bars
     - **Validates: Requirements 6.1, 6.2, 6.7**
   - [ ]* 20.5 Write property test for bassline generation
     - **Property 8: Bassline follows chord roots, or root and fifth without chords**
     - **Validates: Requirements 6.3, 6.4**
-  - [~] 20.6 Write property test for determinism
+  - [x] 20.6 Write property test for determinism
     - **Property 9: Generators are deterministic and regenerate changes the result**
     - **Validates: Requirements 6.8, 6.9, 18.1**
   - [ ]* 20.7 Write unit tests for theory
     - Scale membership, chord construction examples, generator determinism across 2 consecutive runs
     - _Requirements: 18.1, 18.13_
-  - [~] 20.8 Create shared test vectors and the TypeScript parity test
+  - [x] 20.8 Create shared test vectors and the TypeScript parity test
     - Vectors for PRNG sequences (first 20 outputs for several seeds), `isInScale` for all key, scale and pitch combinations, chord construction for all degrees
     - Vitest test loading the vectors
     - **Property 28: TypeScript and Python agree on shared test vectors** (TypeScript side)
@@ -314,7 +314,7 @@ Conventions used in this plan:
 ### Phase 9 (Day 9): Snapshot and Python theory
 
 - [ ] 22. Composition_Snapshot
-  - [~] 22.1 Implement `domain/snapshot.ts` and `theory/detect.ts`
+  - [x] 22.1 Implement `domain/snapshot.ts` and `theory/detect.ts`
     - `buildSnapshot(state)` with BPM, key, scale, loop bars, per-Track statistics (null values for empty Tracks, average velocity rounded, notes per Bar to 2 decimals), `chordsPerBar` via chord detection, drum steps expanded across the loop, missing layers, no names or free text
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.10_
   - [~] 22.2 Add snapshot schema validation

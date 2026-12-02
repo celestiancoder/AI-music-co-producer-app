@@ -9,7 +9,20 @@ const engine = vi.hoisted(() => ({
   isPlaying: vi.fn(() => false),
   getPositionTicks: vi.fn(() => 0),
 }));
-vi.mock('../../audio/audioRuntime', () => ({ getAudioRuntime: () => ({ engine }) }));
+const clock = vi.hoisted(() => {
+  const listeners = new Set<(ticks: number, playing: boolean) => void>();
+  return {
+    listeners,
+    subscribe: vi.fn((l: (ticks: number, playing: boolean) => void) => {
+      listeners.add(l);
+      return () => {
+        listeners.delete(l);
+      };
+    }),
+    emit: (ticks: number, playing: boolean) => listeners.forEach((l) => l(ticks, playing)),
+  };
+});
+vi.mock('../../audio/audioRuntime', () => ({ getAudioRuntime: () => ({ engine, clock }) }));
 
 import { EditorPanel } from '../../app/EditorPanel';
 import { addNote, newProject } from '../../store/actions';
@@ -95,34 +108,28 @@ describe('PianoRoll', () => {
     expect(track('bass').notes[0]!.velocity).toBe(64);
   });
 
-  it('cancels the requestAnimationFrame loop on unmount (Req 16.2)', () => {
-    engine.isPlaying.mockReturnValue(true);
-    const raf = vi.fn(() => 42);
-    const caf = vi.fn();
-    vi.stubGlobal('requestAnimationFrame', raf);
-    vi.stubGlobal('cancelAnimationFrame', caf);
+  it('subscribes to the shared clock instead of running its own rAF loop, and unsubscribes on unmount (Req 16.2)', () => {
     uiStore.getState().selectTrack(track('bass').id);
     const { unmount } = render(<PianoRoll />);
-    expect(raf).toHaveBeenCalled();
+    expect(clock.listeners.size).toBe(1);
+    act(() => clock.emit(480, true));
     unmount();
-    expect(caf).toHaveBeenCalledWith(42);
-  });
-
-  it('does not import store actions; edits go through interactions', () => {
+    expect(clock.listeners.size).toBe(0);
+  });  it('does not import store actions; edits go through interactions', () => {
     expect(source).not.toMatch(/store\/actions/);
     expect(source).toMatch(/createInteractions/);
   });
 });
 
 describe('EditorPanel', () => {
-  it('shows the drum placeholder for a drums Track and the piano roll for others', () => {
+  it('shows the drum grid for a drums Track and the piano roll for others', () => {
     uiStore.getState().selectTrack(track('drums').id);
     render(<EditorPanel />);
-    expect(screen.getByText('Drum grid (task 10.3)')).toBeTruthy();
+    expect(screen.getByTestId('drum-grid')).toBeTruthy();
     expect(screen.queryByTestId('pianoroll-surface')).toBeNull();
 
     act(() => uiStore.getState().selectTrack(track('bass').id));
     expect(screen.getByTestId('pianoroll-surface')).toBeTruthy();
-    expect(screen.queryByText('Drum grid (task 10.3)')).toBeNull();
+    expect(screen.queryByTestId('drum-grid')).toBeNull();
   });
 });

@@ -1,12 +1,14 @@
 // Track list: add, rename, delete (with confirmation) and select Tracks (Req 4.1 to 4.9).
 // Every change goes through a named store action. Selection lives in uiStore (not persisted).
-// Each row has a `track-row-extras` area where the mixer controls will go (task 10.4).
+// Each row's `track-row-extras` area holds the MixerStrip (volume, mute, solo).
 import { useEffect, useId, useState, type KeyboardEvent } from 'react';
 import type { ActionResult, Track, TrackType } from '../../domain/types';
 import { TRACK_NAME_MAX } from '../../domain/validation';
 import { addTrack, deleteTrack, renameTrack } from '../../store/actions';
 import { getState, useProjectStore } from '../../store/projectStore';
 import { uiStore, useUiStore } from '../../store/uiStore';
+import { Modal } from '../../ui/Modal';
+import { MixerStrip } from './MixerStrip';
 import './tracks.css';
 
 const TYPE_OPTIONS: ReadonlyArray<{ value: TrackType; label: string }> = [
@@ -55,26 +57,19 @@ function TrackName({ track, onError, error }: { track: Track; error: string | nu
 function ConfirmDelete({ track, onConfirm, onCancel }: { track: Track; onConfirm: () => void; onCancel: () => void }) {
   const titleId = useId();
   return (
-    <div className="dialog-backdrop">
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={titleId}
-        onKeyDown={(e) => e.key === 'Escape' && onCancel()}
-      >
-        <p id={titleId}>
-          Delete track “{track.name}” and all of its notes? You can undo this.
-        </p>
-        <div className="dialog-actions">
-          <button type="button" onClick={onCancel} autoFocus>
-            Cancel
-          </button>
-          <button type="button" onClick={onConfirm}>
-            Delete
-          </button>
-        </div>
+    <Modal labelledBy={titleId} onEscape={onCancel}>
+      <p id={titleId}>
+        Delete track “{track.name}” and all of its notes? You can undo this.
+      </p>
+      <div className="dialog-actions">
+        <button type="button" onClick={onCancel} autoFocus>
+          Cancel
+        </button>
+        <button type="button" onClick={onConfirm}>
+          Delete
+        </button>
       </div>
-    </div>
+    </Modal>
   );
 }
 
@@ -171,7 +166,9 @@ export function TrackList() {
                 Delete
               </button>
             </div>
-            <div className="track-row-extras" data-track-id={track.id} />
+            <div className="track-row-extras" data-track-id={track.id}>
+              <MixerStrip track={track} />
+            </div>
           </li>
         ))}
       </ul>

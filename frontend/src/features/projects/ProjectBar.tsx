@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { StorageAdapter } from '../../api/storageAdapter';
+import { Modal } from '../../ui/Modal';
 import { ProjectList } from './ProjectList';
 import { saveStatusText, type SaveController } from './saveController';
 import { getDefaultStorage, useBeforeUnloadWarning, useDirty, useSaveUi } from './useSaveController';
@@ -40,19 +41,21 @@ export function ProjectBar({ storage }: Props) {
         </p>
       )}
       {ui.phase === 'conflict' && (
-        <div role="alertdialog" aria-modal="true" aria-label="Project changed elsewhere">
+        <Modal role="alertdialog" label="Project changed elsewhere" onEscape={controller.dismiss}>
           <p>This project was changed somewhere else. Nothing has been overwritten. What would you like to do?</p>
           {ui.message && <p role="alert">{ui.message}</p>}
-          <button type="button" onClick={() => void controller.saveAsCopy()}>
-            Save as copy
-          </button>
-          <button type="button" onClick={() => void controller.reloadServerVersion()}>
-            Reload server version
-          </button>
-          <button type="button" onClick={controller.dismiss}>
-            Decide later
-          </button>
-        </div>
+          <div className="modal-actions">
+            <button type="button" onClick={() => void controller.saveAsCopy()}>
+              Save as copy
+            </button>
+            <button type="button" onClick={() => void controller.reloadServerVersion()}>
+              Reload server version
+            </button>
+            <button type="button" onClick={controller.dismiss}>
+              Decide later
+            </button>
+          </div>
+        </Modal>
       )}
       {listOpen && <ProjectList adapter={adapter} controller={controller} onClose={() => setListOpen(false)} />}
     </div>

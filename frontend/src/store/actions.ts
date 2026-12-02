@@ -155,6 +155,30 @@ export const addNote = act('addNote', (d, trackId: string, note: NoteDraft) => {
   });
 });
 
+/**
+ * Inserts generated notes into a non-drum Track as ONE action (one undo step, Req 6.5).
+ * `replace` removes the Track's existing notes first. The whole document is validated,
+ * so one bad note rejects everything and leaves the Project unchanged.
+ */
+export const insertGenerated = act(
+  'insertGenerated',
+  (d, trackId: string, notes: readonly NoteDraft[], mode: 'replace' | 'add') => {
+    const track = findTrack(d, trackId);
+    if (track.type === 'drums') fail('invalid_track', 'Drum tracks use steps, not notes.', 'trackId');
+    if (mode !== 'replace' && mode !== 'add') fail('invalid_value', 'Mode must be replace or add.', 'mode');
+    if (mode === 'replace') track.notes = [];
+    for (const note of notes) {
+      track.notes.push({
+        id: newId('note'),
+        pitch: note.pitch,
+        startTick: note.startTick,
+        durationTick: note.durationTick,
+        velocity: note.velocity,
+      });
+    }
+  },
+);
+
 /** Moves notes by a tick and pitch offset. Rejects the whole move if any note leaves its valid range. */
 export const moveNotes = act(
   'moveNotes',

@@ -8,7 +8,7 @@ const mocks = vi.hoisted(() => {
     state: 'stopped' as 'stopped' | 'started' | 'paused',
     ticks: 0,
     loop: false,
-    bpm: { value: 120 },
+    bpm: { value: 120, rampTo: vi.fn() },
     setLoopPoints: vi.fn(),
     start: vi.fn(),
     pause: vi.fn(),
@@ -20,15 +20,15 @@ const mocks = vi.hoisted(() => {
   transport.start.mockImplementation(() => (transport.state = 'started'));
   const context = { state: 'running', rawContext: { outputLatency: 0 } };
   const destination = { name: 'destination' };
-  const outputs = {
-    bass: { connect: vi.fn() },
-    chords: { connect: vi.fn() },
-    melody: { connect: vi.fn() },
-    lead: { connect: vi.fn() },
-    drums: { connect: vi.fn() },
+  const voices = { triggerNote: vi.fn(), triggerDrum: vi.fn(), attackNote: vi.fn(), releaseNote: vi.fn() };
+  const mixer = {
+    voicesFor: vi.fn(() => voices),
+    sync: vi.fn(),
+    preview: voices,
+    channelCount: vi.fn(() => 0),
+    dispose: vi.fn(),
   };
-  const voices = { outputs, triggerNote: vi.fn(), triggerDrum: vi.fn(), attackNote: vi.fn(), releaseNote: vi.fn() };
-  return { transport, context, destination, voices };
+  return { transport, context, destination, voices, mixer };
 });
 
 vi.mock('tone', () => ({
@@ -38,10 +38,7 @@ vi.mock('tone', () => ({
   getTransport: () => mocks.transport,
   getDestination: () => mocks.destination,
 }));
-vi.mock('./voices', async (orig) => ({
-  ...(await orig<typeof import('./voices')>()),
-  createVoices: () => mocks.voices,
-}));
+vi.mock('./mixer', () => ({ createMixer: () => mocks.mixer }));
 
 import { getAudioRuntime, initAudioRuntime, resetAudioRuntimeForTests } from './audioRuntime';
 
@@ -68,19 +65,48 @@ describe('audio runtime', () => {
     mocks.transport.scheduleRepeat.mockClear();
     mocks.voices.triggerNote.mockClear();
     mocks.voices.triggerDrum.mockClear();
+    mocks.transport.stop.mockClear();
+    mocks.transport.pause.mockClear();
+    mocks.transport.bpm.rampTo.mockClear();
+    mocks.mixer.sync.mockClear();
   });
 
   it('throws if used before initAudioRuntime', () => {
     expect(() => getAudioRuntime()).toThrow(/initAudioRuntime/);
   });
 
-  it('connects every voice output to the destination and returns one singleton', () => {
+  it('returns one singleton and syncs the mixer once on creation', () => {
     initAudioRuntime(() => makeState(), subscribe);
     const rt = getAudioRuntime();
     expect(getAudioRuntime()).toBe(rt);
-    for (const out of Object.values(mocks.voices.outputs)) {
-      expect(out.connect).toHaveBeenCalledWith(mocks.destination);
-    }
+    expect(mocks.mixer.sync).toHaveBeenCalledTimes(1);
+  });
+
+  it('ramps the Transport BPM within 100 ms and never stops it (Req 1.3)', () => {
+    initAudioRuntime(() => makeState(), subscribe);
+    getAudioRuntime();
+    const a = makeState();
+    const b = makeState();
+    b.doc.settings.bpm = 150;
+    listener?.(b, a);
+    expect(mocks.transport.bpm.rampTo).toHaveBeenCalledWith(150, 0.05);
+    expect(mocks.transport.stop).not.toHaveBeenCalled();
+    expect(mocks.transport.pause).not.toHaveBeenCalled();
+    listener?.(b, b);
+    expect(mocks.transport.bpm.rampTo).toHaveBeenCalledTimes(1);
+  });
+
+  it('syncs the mixer when tracks change (Req 5.9, 5.10)', () => {
+    initAudioRuntime(() => makeState(), subscribe);
+    getAudioRuntime();
+    mocks.mixer.sync.mockClear();
+    const a = makeState();
+    listener?.(a, a);
+    expect(mocks.mixer.sync).not.toHaveBeenCalled();
+    const b = makeState();
+    b.doc.tracks = [...b.doc.tracks];
+    listener?.(b, a);
+    expect(mocks.mixer.sync).toHaveBeenCalledWith(b);
   });
 
   it('syncs the loop only when the Loop_Region changed', () => {

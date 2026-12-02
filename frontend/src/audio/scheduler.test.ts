@@ -148,6 +148,16 @@ describe('createScheduler', () => {
     expect(voices.triggerNote).not.toHaveBeenCalled();
   });
 
+  it('uses each Track\'s own voices when given a voices function (per-Track gain stage)', () => {
+    const a = { triggerNote: vi.fn(), triggerDrum: vi.fn() };
+    const b = { triggerNote: vi.fn(), triggerDrum: vi.fn() };
+    const state = makeState([track([note('a', 0)], { id: 'a' }), track([note('b', 0)], { id: 'b' })]);
+    createScheduler({ getState: () => state, voices: (t) => (t.id === 'a' ? a : b) }).onPlay();
+    firstCallback()(1);
+    expect(a.triggerNote).toHaveBeenCalledTimes(1);
+    expect(b.triggerNote).toHaveBeenCalledTimes(1);
+  });
+
   it('triggers drum hits with the offset converted to seconds', () => {
     const voices = { triggerNote: vi.fn(), triggerDrum: vi.fn() };
     const state = makeState([drums(16, { kick: [0] })]);

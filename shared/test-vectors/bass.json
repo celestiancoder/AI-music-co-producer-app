@@ -1,0 +1,176 @@
+{
+  "description": "Informational: generateBassline output (no chords) for explicit params. required=false.",
+  "vectors": [
+    {
+      "name": "bass key 0 major bars 2 seed 1 variant 0",
+      "required": false,
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "bars": 2,
+        "seed": 1,
+        "variant": 0
+      },
+      "expected": [
+        {
+          "pitch": 36,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 100
+        },
+        {
+          "pitch": 36,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 100
+        }
+      ]
+    },
+    {
+      "name": "bass key 5 major bars 2 seed 2 variant 1",
+      "required": false,
+      "input": {
+        "key": 5,
+        "scale": "major",
+        "bars": 2,
+        "seed": 2,
+        "variant": 1
+      },
+      "expected": [
+        {
+          "pitch": 41,
+          "startTick": 0,
+          "durationTick": 960,
+          "velocity": 100
+        },
+        {
+          "pitch": 48,
+          "startTick": 960,
+          "durationTick": 960,
+          "velocity": 100
+        },
+        {
+          "pitch": 41,
+          "startTick": 1920,
+          "durationTick": 960,
+          "velocity": 100
+        },
+        {
+          "pitch": 48,
+          "startTick": 2880,
+          "durationTick": 960,
+          "velocity": 100
+        }
+      ]
+    },
+    {
+      "name": "bass key 9 natural_minor bars 2 seed 3 variant 2",
+      "required": false,
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "bars": 2,
+        "seed": 3,
+        "variant": 2
+      },
+      "expected": [
+        {
+          "pitch": 45,
+          "startTick": 0,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 240,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 480,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 720,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 960,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 1200,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 52,
+          "startTick": 1440,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 1680,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 1920,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 2160,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 2400,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 2640,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 2880,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 3120,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 52,
+          "startTick": 3360,
+          "durationTick": 240,
+          "velocity": 100
+        },
+        {
+          "pitch": 45,
+          "startTick": 3600,
+          "durationTick": 240,
+          "velocity": 100
+        }
+      ]
+    }
+  ]
+}

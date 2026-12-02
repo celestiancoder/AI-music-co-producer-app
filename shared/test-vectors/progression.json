@@ -1,0 +1,309 @@
+{
+  "description": "Informational: generateProgression output for explicit params. required=false.",
+  "vectors": [
+    {
+      "name": "progression key 0 major bars 4 seed 1 variant 0",
+      "required": false,
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "bars": 4,
+        "seed": 1,
+        "variant": 0
+      },
+      "expected": [
+        {
+          "pitch": 60,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 64,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 67,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 67,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 71,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 74,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 69,
+          "startTick": 3840,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 72,
+          "startTick": 3840,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 76,
+          "startTick": 3840,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 65,
+          "startTick": 5760,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 69,
+          "startTick": 5760,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 72,
+          "startTick": 5760,
+          "durationTick": 1920,
+          "velocity": 90
+        }
+      ]
+    },
+    {
+      "name": "progression key 7 major bars 4 seed 42 variant 4",
+      "required": false,
+      "input": {
+        "key": 7,
+        "scale": "major",
+        "bars": 4,
+        "seed": 42,
+        "variant": 4
+      },
+      "expected": [
+        {
+          "pitch": 67,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 71,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 76,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 64,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 67,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 72,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 71,
+          "startTick": 3840,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 74,
+          "startTick": 3840,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 79,
+          "startTick": 3840,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 66,
+          "startTick": 5760,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 69,
+          "startTick": 5760,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 74,
+          "startTick": 5760,
+          "durationTick": 1920,
+          "velocity": 90
+        }
+      ]
+    },
+    {
+      "name": "progression key 9 natural_minor bars 4 seed 7 variant 0",
+      "required": false,
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "bars": 4,
+        "seed": 7,
+        "variant": 0
+      },
+      "expected": [
+        {
+          "pitch": 69,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 72,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 76,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 65,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 69,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 72,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 60,
+          "startTick": 3840,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 64,
+          "startTick": 3840,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 67,
+          "startTick": 3840,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 67,
+          "startTick": 5760,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 71,
+          "startTick": 5760,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 74,
+          "startTick": 5760,
+          "durationTick": 1920,
+          "velocity": 90
+        }
+      ]
+    },
+    {
+      "name": "progression key 2 natural_minor bars 2 seed 12345 variant 5",
+      "required": false,
+      "input": {
+        "key": 2,
+        "scale": "natural_minor",
+        "bars": 2,
+        "seed": 12345,
+        "variant": 5
+      },
+      "expected": [
+        {
+          "pitch": 69,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 74,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 77,
+          "startTick": 0,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 74,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 79,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        },
+        {
+          "pitch": 82,
+          "startTick": 1920,
+          "durationTick": 1920,
+          "velocity": 90
+        }
+      ]
+    }
+  ]
+}

@@ -38,6 +38,24 @@ describe('TrackList', () => {
     expect(kept.notes).toHaveLength(1);
   });
 
+  it('renders the delete dialog in a modal portal on document.body, outside the track list', () => {
+    const first = getState().doc.tracks[0]!;
+    const { container } = render(<TrackList />);
+    fireEvent.click(screen.getByRole('button', { name: `Delete track ${first.name}` }));
+    const dialog = screen.getByRole('dialog');
+    expect(container.contains(dialog)).toBe(false);
+    expect(dialog.closest('.modal-backdrop')?.parentElement).toBe(document.body);
+  });
+
+  it('closes the delete dialog on Escape and focuses Cancel', () => {
+    const first = getState().doc.tracks[0]!;
+    render(<TrackList />);
+    fireEvent.click(screen.getByRole('button', { name: `Delete track ${first.name}` }));
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('confirming removes the track and selects another (Req 4.8)', () => {
     render(<TrackList />);
     const [first, second] = getState().doc.tracks;

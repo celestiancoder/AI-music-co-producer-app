@@ -15,8 +15,8 @@ export const DRUM_LANES: readonly DrumLane[] = ['kick', 'snare', 'closed_hat', '
 export type VoiceKey = TrackType;
 
 export interface Voices {
-  /** One output node per voice key. The mixer connects each to a per-Track Tone.Channel. */
-  outputs: Record<VoiceKey, Tone.Gain>;
+  /** One output node per built voice key (all keys unless only was given). */
+  outputs: Partial<Record<VoiceKey, Tone.Gain>>;
   triggerNote(
     trackType: Exclude<TrackType, 'drums'>,
     pitch: number,
@@ -66,68 +66,82 @@ const PITCHED_PRESETS: Record<PitchedType, PitchedPreset> = {
 };
 
 /**
- * Builds all voices. `destinationFor(key)` may return a node to connect the voice output to
- * (for example a per-Track Tone.Channel). When it is omitted or returns undefined, the
- * output stays unconnected so the mixer can attach it later with `outputs[key].connect(...)`.
+ * Builds voices for the track types in `only` (all types by default). `destinationFor(key)` may
+ * return a node to connect the voice output to. When it is omitted or returns undefined, the
+ * output stays unconnected so the caller can attach it later with `outputs[key]?.connect(...)`.
+ * The mixer builds one small set per Track (`only: [track.type]`) so each Track has its own gain stage.
  */
 export function createVoices(
   destinationFor?: (key: VoiceKey) => Tone.InputNode | undefined,
+  only: readonly TrackType[] = TRACK_TYPES,
 ): Voices & PreviewVoices {
-  const outputs = {} as Record<VoiceKey, Tone.Gain>;
-  for (const key of TRACK_TYPES) {
+  const outputs: Partial<Record<VoiceKey, Tone.Gain>> = {};
+  for (const key of only) {
     const out = new Tone.Gain(1);
     outputs[key] = out;
     const dest = destinationFor?.(key);
     if (dest) out.connect(dest);
   }
 
-  const pitched = {} as Record<PitchedType, Tone.PolySynth>;
+  const pitched: Partial<Record<PitchedType, Tone.PolySynth>> = {};
   (Object.keys(PITCHED_PRESETS) as PitchedType[]).forEach((type) => {
+    const out = outputs[type];
+    if (!out) return;
     const synth = new Tone.PolySynth(Tone.Synth, PITCHED_PRESETS[type]);
-    synth.connect(outputs[type]);
+    synth.connect(out);
     pitched[type] = synth;
   });
 
-  const kick = new Tone.MembraneSynth({
-    pitchDecay: 0.05,
-    octaves: 6,
-    envelope: { attack: 0.001, decay: 0.3, sustain: 0, release: 0.1 },
-  });
-  const snare = new Tone.NoiseSynth({
-    noise: { type: 'white' },
-    envelope: { attack: 0.001, decay: 0.15, sustain: 0, release: 0.05 },
-  });
-  const hatFilter = new Tone.Filter(7000, 'highpass');
-  const closedHat = new Tone.NoiseSynth({
-    noise: { type: 'white' },
-    envelope: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.01 },
-  });
-  // Dedicated mono voice: one synth means only one open hat can sound at a time.
-  // Sustain above 0 so triggerRelease(t) has something to cut short.
-  const openHat = new Tone.NoiseSynth({
-    noise: { type: 'white' },
-    envelope: { attack: 0.001, decay: 0.3, sustain: 0.3, release: OPEN_HAT_RELEASE_SECONDS },
-  });
-  kick.connect(outputs.drums);
-  snare.connect(outputs.drums);
-  closedHat.connect(hatFilter);
-  openHat.connect(hatFilter);
-  hatFilter.connect(outputs.drums);
+  const drumNodes: Tone.ToneAudioNode[] = [];
+  let kick: Tone.MembraneSynth | undefined;
+  let snare: Tone.NoiseSynth | undefined;
+  let closedHat: Tone.NoiseSynth | undefined;
+  let openHat: Tone.NoiseSynth | undefined;
+  const drumsOut = outputs.drums;
+  if (drumsOut) {
+    kick = new Tone.MembraneSynth({
+      pitchDecay: 0.05,
+      octaves: 6,
+      envelope: { attack: 0.001, decay: 0.3, sustain: 0, release: 0.1 },
+    });
+    snare = new Tone.NoiseSynth({
+      noise: { type: 'white' },
+      envelope: { attack: 0.001, decay: 0.15, sustain: 0, release: 0.05 },
+    });
+    const hatFilter = new Tone.Filter(7000, 'highpass');
+    closedHat = new Tone.NoiseSynth({
+      noise: { type: 'white' },
+      envelope: { attack: 0.001, decay: 0.05, sustain: 0, release: 0.01 },
+    });
+    // Dedicated mono voice: one synth means only one open hat can sound at a time.
+    // Sustain above 0 so triggerRelease(t) has something to cut short.
+    openHat = new Tone.NoiseSynth({
+      noise: { type: 'white' },
+      envelope: { attack: 0.001, decay: 0.3, sustain: 0.3, release: OPEN_HAT_RELEASE_SECONDS },
+    });
+    kick.connect(drumsOut);
+    snare.connect(drumsOut);
+    closedHat.connect(hatFilter);
+    openHat.connect(hatFilter);
+    hatFilter.connect(drumsOut);
+    drumNodes.push(kick, snare, closedHat, openHat, hatFilter);
+  }
 
   const OPEN_HAT_LENGTH_SECONDS = 0.3;
 
   return {
     outputs,
     triggerNote(trackType, pitch, durationSeconds, time, velocity) {
-      pitched[trackType].triggerAttackRelease(midiToHz(pitch), durationSeconds, time, toGain(velocity));
+      pitched[trackType]?.triggerAttackRelease(midiToHz(pitch), durationSeconds, time, toGain(velocity));
     },
     attackNote(trackType, pitch, time, velocity) {
-      pitched[trackType].triggerAttack(midiToHz(pitch), time, toGain(velocity));
+      pitched[trackType]?.triggerAttack(midiToHz(pitch), time, toGain(velocity));
     },
     releaseNote(trackType, pitch, time) {
-      pitched[trackType].triggerRelease(midiToHz(pitch), time);
+      pitched[trackType]?.triggerRelease(midiToHz(pitch), time);
     },
     triggerDrum(lane, time, velocity) {
+      if (!kick || !snare || !closedHat || !openHat) return;
       const v = toGain(velocity);
       switch (lane) {
         case 'kick':
@@ -148,7 +162,7 @@ export function createVoices(
     },
     disposeAll() {
       Object.values(pitched).forEach((s) => s.dispose());
-      [kick, snare, closedHat, openHat, hatFilter].forEach((n) => n.dispose());
+      drumNodes.forEach((n) => n.dispose());
       Object.values(outputs).forEach((o) => o.dispose());
     },
   };

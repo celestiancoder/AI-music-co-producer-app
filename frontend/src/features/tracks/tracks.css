@@ -34,25 +34,40 @@
   padding: 0.2rem 0.4rem;
 }
 .track-row-extras {
-  /* Mixer controls are added here in task 10.4. */
   min-height: 0;
 }
-.dialog-backdrop {
-  position: fixed;
-  inset: 0;
+.mixer-strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.35);
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
 }
-.dialog-backdrop [role='dialog'] {
-  background: #fff;
-  padding: 1rem;
-  border-radius: 6px;
-  max-width: 24rem;
+.mixer-volume {
+  flex: 1;
+  min-width: 4rem;
+  max-width: 100%;
 }
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.5rem;
+.mixer-toggle {
+  min-width: 1.6rem;
+  padding: 0.1rem 0.3rem;
+  font: inherit;
+  font-weight: 600;
+}
+.mixer-mute[aria-pressed='true'] {
+  background: #ffe3e3;
+  border-color: #c92a2a;
+}
+.mixer-solo[aria-pressed='true'] {
+  background: #fff3bf;
+  border-color: #e67700;
+}
+.mixer-strip.silenced {
+  opacity: 0.55;
+}
+.mixer-hint {
+  flex-basis: 100%;
+  font-style: italic;
+  color: #5c6070;
 }

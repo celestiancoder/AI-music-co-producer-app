@@ -84,12 +84,13 @@ export function hitsInWindow(track: Track, startTick: number, endTick: number, l
 export interface SchedulerOptions {
   /** Read-only access to the Project state (e.g. `useProjectStore.getState`). */
   getState: () => DocState;
-  voices: Pick<Voices, 'triggerNote' | 'triggerDrum'>;
+  /** One shared voice set, or a function that picks the voices (and so the gain stage) of each Track. */
+  voices: Pick<Voices, 'triggerNote' | 'triggerDrum'> | ((track: Track) => Pick<Voices, 'triggerNote' | 'triggerDrum'>);
 }
 
 /** Scheduler that plugs into the engine's SchedulerHook. */
 export function createScheduler(options: SchedulerOptions): SchedulerHook {
-  const { getState, voices } = options;
+  const { getState, voices: voicesOpt } = options;
   let eventId: number | null = null;
 
   function onStep(time: number): void {
@@ -101,6 +102,7 @@ export function createScheduler(options: SchedulerOptions): SchedulerHook {
     const bpm = selectBpm(state);
     for (const track of state.doc.tracks) {
       if (!audible.has(track.id)) continue;
+      const voices = typeof voicesOpt === 'function' ? voicesOpt(track) : voicesOpt;
       for (const hit of hitsInWindow(track, windowStart, windowStart + stepTicks, loopTicks)) {
         const t = time + ticksToSeconds(hit.offsetTicks, bpm); // ticks -> seconds, audio boundary
         if (hit.kind === 'drum') {

@@ -12,12 +12,58 @@ body {
   overflow: hidden;
 }
 
+/* The app is a flex column: account bar, optional guest banner, then the studio fills the rest. */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 1280px;
+  min-height: 720px;
+  box-sizing: border-box;
+}
+.account-bar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #d9dce5;
+  font-size: 0.85rem;
+}
+.account-bar button {
+  font: inherit;
+  padding: 0.2rem 0.7rem;
+}
+.project-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+.project-bar [data-testid='save-status'] {
+  min-width: 8rem;
+}
+.project-notice {
+  margin: 0;
+  color: #c0262d;
+}
+.guest-banner {
+  flex: none;
+  padding: 0.25rem 1rem;
+  background: #fff6d6;
+  border-bottom: 1px solid #e6d58a;
+  font-size: 0.85rem;
+}
+
 .studio {
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
-  height: 100vh;
+  flex: 1 1 0;
+  min-height: 0;
   min-width: 1280px;
-  min-height: 720px;
   box-sizing: border-box;
 }
 
@@ -92,6 +138,26 @@ body {
   margin: 0;
   color: #6b7285;
   font-size: 0.9rem;
+}
+
+.generate-panel {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #d9dce5;
+  font-size: 0.85rem;
+}
+.generate-panel h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+.generate-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.generate-buttons button {
+  font: inherit;
+  padding: 0.3rem 0.6rem;
 }
 
 .transport-bar {

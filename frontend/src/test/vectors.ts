@@ -1,6 +1,8 @@
 // Loader for shared/test-vectors/*.json (Requirement 9.11). Test-only code.
 export interface Vector<I = unknown, E = unknown> {
   name: string;
+  /** `false` marks an informational vector that another language need not match. Default true. */
+  required?: boolean;
   input: I;
   expected: E;
 }

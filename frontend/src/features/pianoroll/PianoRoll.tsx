@@ -2,7 +2,7 @@
 // Three stacked canvases: grid (in-scale shading), notes, overlay (playhead + drag preview).
 // It shows only the selected Track's notes. Edits never call store actions here:
 // pointer and key events go to createInteractions, which owns the gesture to action mapping.
-// The playhead is drawn imperatively from requestAnimationFrame, with no React state (Req 16.2).
+// The playhead is drawn imperatively from the shared playhead clock (requestAnimationFrame), with no React state (Req 16.2).
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { getAudioRuntime } from '../../audio/audioRuntime';
@@ -28,8 +28,6 @@ const PX_PER_TICK = 0.1;
 /** Row 43 is pitch 84, so the first view sits around middle C. */
 const INITIAL_SCROLL_ROW = 43;
 const DEFAULT_SIZE = { width: 800, height: 420 };
-/** Frames to wait for playback to begin after a click or key press (start() is asynchronous). */
-const PLAY_START_GRACE_FRAMES = 60;
 
 const EMPTY_NOTES: readonly Note[] = [];
 
@@ -100,7 +98,6 @@ export function PianoRoll() {
     scale: 'major',
   });
   const playheadRef = useRef<number | null>(null);
-  const rafRef = useRef<number | null>(null);
   const interactionsRef = useRef<Interactions | null>(null);
 
   const paintGrid = useCallback(() => {
@@ -214,42 +211,17 @@ export function PianoRoll() {
     return () => el.removeEventListener('wheel', onWheel);
   }, [paintAll]);
 
-  // Playhead: a requestAnimationFrame loop that runs only while playing (Req 16.2).
-  // Play starts asynchronously, so a click or key press (re)starts the loop and it waits a short grace period.
+  // Playhead: follows the shared playhead clock, which runs one rAF loop only while playing (Req 16.2).
   useEffect(() => {
-    const paintPlayhead = (tick: number | null) => {
-      playheadRef.current = tick;
-      paintOverlay();
-    };
-    const startLoop = () => {
-      if (rafRef.current !== null) return;
-      let idleFrames = 0;
-      let wasPlaying = false;
-      function frame() {
-        const { engine } = getAudioRuntime();
-        if (engine.isPlaying()) {
-          idleFrames = 0;
-          wasPlaying = true;
-          paintPlayhead(engine.getPositionTicks());
-        } else if (wasPlaying || ++idleFrames > PLAY_START_GRACE_FRAMES) {
-          const tick = engine.getPositionTicks();
-          paintPlayhead(tick > 0 ? tick : null); // paused keeps the line, stopped clears it
-          rafRef.current = null;
-          return;
-        }
-        rafRef.current = requestAnimationFrame(frame);
-      }
-      rafRef.current = requestAnimationFrame(frame);
-    };
-    startLoop();
-    document.addEventListener('click', startLoop, true);
-    document.addEventListener('keydown', startLoop, true);
-    return () => {
-      document.removeEventListener('click', startLoop, true);
-      document.removeEventListener('keydown', startLoop, true);
-      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
-      rafRef.current = null;
-    };
+    try {
+      return getAudioRuntime().clock.subscribe((tick, playing) => {
+        // Paused keeps the line, stopped (position 0) clears it.
+        playheadRef.current = playing || tick > 0 ? tick : null;
+        paintOverlay();
+      });
+    } catch {
+      return undefined; // audio runtime not ready yet
+    }
   }, [paintOverlay]);
 
   const localPoint = (e: ReactPointerEvent<HTMLElement>) => {
@@ -295,7 +267,7 @@ export function PianoRoll() {
         data-testid="pianoroll-surface"
         tabIndex={0}
         aria-label="Piano roll"
-        style={{ position: 'relative', width: '100%', height: DEFAULT_SIZE.height, overflow: 'hidden' }}
+        style={{ position: 'relative', isolation: 'isolate', zIndex: 0, width: '100%', height: DEFAULT_SIZE.height, overflow: 'hidden' }}
         onKeyDown={(e) => {
           if (e.target instanceof HTMLInputElement) return;
           if (interactionsRef.current?.keyDown(e.key)) e.preventDefault();

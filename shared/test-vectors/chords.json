@@ -1,0 +1,3029 @@
+{
+  "description": "Diatonic triad per degree 0..6: root, quality, tones and name.",
+  "vectors": [
+    {
+      "name": "triad key 0 major degree 0",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 0,
+        "quality": "major",
+        "tones": [
+          0,
+          4,
+          7
+        ],
+        "name": "C"
+      }
+    },
+    {
+      "name": "triad key 0 major degree 1",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 2,
+        "quality": "minor",
+        "tones": [
+          2,
+          5,
+          9
+        ],
+        "name": "Dm"
+      }
+    },
+    {
+      "name": "triad key 0 major degree 2",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 4,
+        "quality": "minor",
+        "tones": [
+          4,
+          7,
+          11
+        ],
+        "name": "Em"
+      }
+    },
+    {
+      "name": "triad key 0 major degree 3",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 5,
+        "quality": "major",
+        "tones": [
+          5,
+          9,
+          0
+        ],
+        "name": "F"
+      }
+    },
+    {
+      "name": "triad key 0 major degree 4",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 7,
+        "quality": "major",
+        "tones": [
+          7,
+          11,
+          2
+        ],
+        "name": "G"
+      }
+    },
+    {
+      "name": "triad key 0 major degree 5",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 9,
+        "quality": "minor",
+        "tones": [
+          9,
+          0,
+          4
+        ],
+        "name": "Am"
+      }
+    },
+    {
+      "name": "triad key 0 major degree 6",
+      "input": {
+        "key": 0,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 11,
+        "quality": "diminished",
+        "tones": [
+          11,
+          2,
+          5
+        ],
+        "name": "Bdim"
+      }
+    },
+    {
+      "name": "triad key 1 major degree 0",
+      "input": {
+        "key": 1,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 1,
+        "quality": "major",
+        "tones": [
+          1,
+          5,
+          8
+        ],
+        "name": "C#"
+      }
+    },
+    {
+      "name": "triad key 1 major degree 1",
+      "input": {
+        "key": 1,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 3,
+        "quality": "minor",
+        "tones": [
+          3,
+          6,
+          10
+        ],
+        "name": "D#m"
+      }
+    },
+    {
+      "name": "triad key 1 major degree 2",
+      "input": {
+        "key": 1,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 5,
+        "quality": "minor",
+        "tones": [
+          5,
+          8,
+          0
+        ],
+        "name": "Fm"
+      }
+    },
+    {
+      "name": "triad key 1 major degree 3",
+      "input": {
+        "key": 1,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 6,
+        "quality": "major",
+        "tones": [
+          6,
+          10,
+          1
+        ],
+        "name": "F#"
+      }
+    },
+    {
+      "name": "triad key 1 major degree 4",
+      "input": {
+        "key": 1,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 8,
+        "quality": "major",
+        "tones": [
+          8,
+          0,
+          3
+        ],
+        "name": "G#"
+      }
+    },
+    {
+      "name": "triad key 1 major degree 5",
+      "input": {
+        "key": 1,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 10,
+        "quality": "minor",
+        "tones": [
+          10,
+          1,
+          5
+        ],
+        "name": "A#m"
+      }
+    },
+    {
+      "name": "triad key 1 major degree 6",
+      "input": {
+        "key": 1,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 0,
+        "quality": "diminished",
+        "tones": [
+          0,
+          3,
+          6
+        ],
+        "name": "Cdim"
+      }
+    },
+    {
+      "name": "triad key 2 major degree 0",
+      "input": {
+        "key": 2,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 2,
+        "quality": "major",
+        "tones": [
+          2,
+          6,
+          9
+        ],
+        "name": "D"
+      }
+    },
+    {
+      "name": "triad key 2 major degree 1",
+      "input": {
+        "key": 2,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 4,
+        "quality": "minor",
+        "tones": [
+          4,
+          7,
+          11
+        ],
+        "name": "Em"
+      }
+    },
+    {
+      "name": "triad key 2 major degree 2",
+      "input": {
+        "key": 2,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 6,
+        "quality": "minor",
+        "tones": [
+          6,
+          9,
+          1
+        ],
+        "name": "F#m"
+      }
+    },
+    {
+      "name": "triad key 2 major degree 3",
+      "input": {
+        "key": 2,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 7,
+        "quality": "major",
+        "tones": [
+          7,
+          11,
+          2
+        ],
+        "name": "G"
+      }
+    },
+    {
+      "name": "triad key 2 major degree 4",
+      "input": {
+        "key": 2,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 9,
+        "quality": "major",
+        "tones": [
+          9,
+          1,
+          4
+        ],
+        "name": "A"
+      }
+    },
+    {
+      "name": "triad key 2 major degree 5",
+      "input": {
+        "key": 2,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 11,
+        "quality": "minor",
+        "tones": [
+          11,
+          2,
+          6
+        ],
+        "name": "Bm"
+      }
+    },
+    {
+      "name": "triad key 2 major degree 6",
+      "input": {
+        "key": 2,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 1,
+        "quality": "diminished",
+        "tones": [
+          1,
+          4,
+          7
+        ],
+        "name": "C#dim"
+      }
+    },
+    {
+      "name": "triad key 3 major degree 0",
+      "input": {
+        "key": 3,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 3,
+        "quality": "major",
+        "tones": [
+          3,
+          7,
+          10
+        ],
+        "name": "D#"
+      }
+    },
+    {
+      "name": "triad key 3 major degree 1",
+      "input": {
+        "key": 3,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 5,
+        "quality": "minor",
+        "tones": [
+          5,
+          8,
+          0
+        ],
+        "name": "Fm"
+      }
+    },
+    {
+      "name": "triad key 3 major degree 2",
+      "input": {
+        "key": 3,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 7,
+        "quality": "minor",
+        "tones": [
+          7,
+          10,
+          2
+        ],
+        "name": "Gm"
+      }
+    },
+    {
+      "name": "triad key 3 major degree 3",
+      "input": {
+        "key": 3,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 8,
+        "quality": "major",
+        "tones": [
+          8,
+          0,
+          3
+        ],
+        "name": "G#"
+      }
+    },
+    {
+      "name": "triad key 3 major degree 4",
+      "input": {
+        "key": 3,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 10,
+        "quality": "major",
+        "tones": [
+          10,
+          2,
+          5
+        ],
+        "name": "A#"
+      }
+    },
+    {
+      "name": "triad key 3 major degree 5",
+      "input": {
+        "key": 3,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 0,
+        "quality": "minor",
+        "tones": [
+          0,
+          3,
+          7
+        ],
+        "name": "Cm"
+      }
+    },
+    {
+      "name": "triad key 3 major degree 6",
+      "input": {
+        "key": 3,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 2,
+        "quality": "diminished",
+        "tones": [
+          2,
+          5,
+          8
+        ],
+        "name": "Ddim"
+      }
+    },
+    {
+      "name": "triad key 4 major degree 0",
+      "input": {
+        "key": 4,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 4,
+        "quality": "major",
+        "tones": [
+          4,
+          8,
+          11
+        ],
+        "name": "E"
+      }
+    },
+    {
+      "name": "triad key 4 major degree 1",
+      "input": {
+        "key": 4,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 6,
+        "quality": "minor",
+        "tones": [
+          6,
+          9,
+          1
+        ],
+        "name": "F#m"
+      }
+    },
+    {
+      "name": "triad key 4 major degree 2",
+      "input": {
+        "key": 4,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 8,
+        "quality": "minor",
+        "tones": [
+          8,
+          11,
+          3
+        ],
+        "name": "G#m"
+      }
+    },
+    {
+      "name": "triad key 4 major degree 3",
+      "input": {
+        "key": 4,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 9,
+        "quality": "major",
+        "tones": [
+          9,
+          1,
+          4
+        ],
+        "name": "A"
+      }
+    },
+    {
+      "name": "triad key 4 major degree 4",
+      "input": {
+        "key": 4,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 11,
+        "quality": "major",
+        "tones": [
+          11,
+          3,
+          6
+        ],
+        "name": "B"
+      }
+    },
+    {
+      "name": "triad key 4 major degree 5",
+      "input": {
+        "key": 4,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 1,
+        "quality": "minor",
+        "tones": [
+          1,
+          4,
+          8
+        ],
+        "name": "C#m"
+      }
+    },
+    {
+      "name": "triad key 4 major degree 6",
+      "input": {
+        "key": 4,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 3,
+        "quality": "diminished",
+        "tones": [
+          3,
+          6,
+          9
+        ],
+        "name": "D#dim"
+      }
+    },
+    {
+      "name": "triad key 5 major degree 0",
+      "input": {
+        "key": 5,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 5,
+        "quality": "major",
+        "tones": [
+          5,
+          9,
+          0
+        ],
+        "name": "F"
+      }
+    },
+    {
+      "name": "triad key 5 major degree 1",
+      "input": {
+        "key": 5,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 7,
+        "quality": "minor",
+        "tones": [
+          7,
+          10,
+          2
+        ],
+        "name": "Gm"
+      }
+    },
+    {
+      "name": "triad key 5 major degree 2",
+      "input": {
+        "key": 5,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 9,
+        "quality": "minor",
+        "tones": [
+          9,
+          0,
+          4
+        ],
+        "name": "Am"
+      }
+    },
+    {
+      "name": "triad key 5 major degree 3",
+      "input": {
+        "key": 5,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 10,
+        "quality": "major",
+        "tones": [
+          10,
+          2,
+          5
+        ],
+        "name": "A#"
+      }
+    },
+    {
+      "name": "triad key 5 major degree 4",
+      "input": {
+        "key": 5,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 0,
+        "quality": "major",
+        "tones": [
+          0,
+          4,
+          7
+        ],
+        "name": "C"
+      }
+    },
+    {
+      "name": "triad key 5 major degree 5",
+      "input": {
+        "key": 5,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 2,
+        "quality": "minor",
+        "tones": [
+          2,
+          5,
+          9
+        ],
+        "name": "Dm"
+      }
+    },
+    {
+      "name": "triad key 5 major degree 6",
+      "input": {
+        "key": 5,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 4,
+        "quality": "diminished",
+        "tones": [
+          4,
+          7,
+          10
+        ],
+        "name": "Edim"
+      }
+    },
+    {
+      "name": "triad key 6 major degree 0",
+      "input": {
+        "key": 6,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 6,
+        "quality": "major",
+        "tones": [
+          6,
+          10,
+          1
+        ],
+        "name": "F#"
+      }
+    },
+    {
+      "name": "triad key 6 major degree 1",
+      "input": {
+        "key": 6,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 8,
+        "quality": "minor",
+        "tones": [
+          8,
+          11,
+          3
+        ],
+        "name": "G#m"
+      }
+    },
+    {
+      "name": "triad key 6 major degree 2",
+      "input": {
+        "key": 6,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 10,
+        "quality": "minor",
+        "tones": [
+          10,
+          1,
+          5
+        ],
+        "name": "A#m"
+      }
+    },
+    {
+      "name": "triad key 6 major degree 3",
+      "input": {
+        "key": 6,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 11,
+        "quality": "major",
+        "tones": [
+          11,
+          3,
+          6
+        ],
+        "name": "B"
+      }
+    },
+    {
+      "name": "triad key 6 major degree 4",
+      "input": {
+        "key": 6,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 1,
+        "quality": "major",
+        "tones": [
+          1,
+          5,
+          8
+        ],
+        "name": "C#"
+      }
+    },
+    {
+      "name": "triad key 6 major degree 5",
+      "input": {
+        "key": 6,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 3,
+        "quality": "minor",
+        "tones": [
+          3,
+          6,
+          10
+        ],
+        "name": "D#m"
+      }
+    },
+    {
+      "name": "triad key 6 major degree 6",
+      "input": {
+        "key": 6,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 5,
+        "quality": "diminished",
+        "tones": [
+          5,
+          8,
+          11
+        ],
+        "name": "Fdim"
+      }
+    },
+    {
+      "name": "triad key 7 major degree 0",
+      "input": {
+        "key": 7,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 7,
+        "quality": "major",
+        "tones": [
+          7,
+          11,
+          2
+        ],
+        "name": "G"
+      }
+    },
+    {
+      "name": "triad key 7 major degree 1",
+      "input": {
+        "key": 7,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 9,
+        "quality": "minor",
+        "tones": [
+          9,
+          0,
+          4
+        ],
+        "name": "Am"
+      }
+    },
+    {
+      "name": "triad key 7 major degree 2",
+      "input": {
+        "key": 7,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 11,
+        "quality": "minor",
+        "tones": [
+          11,
+          2,
+          6
+        ],
+        "name": "Bm"
+      }
+    },
+    {
+      "name": "triad key 7 major degree 3",
+      "input": {
+        "key": 7,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 0,
+        "quality": "major",
+        "tones": [
+          0,
+          4,
+          7
+        ],
+        "name": "C"
+      }
+    },
+    {
+      "name": "triad key 7 major degree 4",
+      "input": {
+        "key": 7,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 2,
+        "quality": "major",
+        "tones": [
+          2,
+          6,
+          9
+        ],
+        "name": "D"
+      }
+    },
+    {
+      "name": "triad key 7 major degree 5",
+      "input": {
+        "key": 7,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 4,
+        "quality": "minor",
+        "tones": [
+          4,
+          7,
+          11
+        ],
+        "name": "Em"
+      }
+    },
+    {
+      "name": "triad key 7 major degree 6",
+      "input": {
+        "key": 7,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 6,
+        "quality": "diminished",
+        "tones": [
+          6,
+          9,
+          0
+        ],
+        "name": "F#dim"
+      }
+    },
+    {
+      "name": "triad key 8 major degree 0",
+      "input": {
+        "key": 8,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 8,
+        "quality": "major",
+        "tones": [
+          8,
+          0,
+          3
+        ],
+        "name": "G#"
+      }
+    },
+    {
+      "name": "triad key 8 major degree 1",
+      "input": {
+        "key": 8,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 10,
+        "quality": "minor",
+        "tones": [
+          10,
+          1,
+          5
+        ],
+        "name": "A#m"
+      }
+    },
+    {
+      "name": "triad key 8 major degree 2",
+      "input": {
+        "key": 8,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 0,
+        "quality": "minor",
+        "tones": [
+          0,
+          3,
+          7
+        ],
+        "name": "Cm"
+      }
+    },
+    {
+      "name": "triad key 8 major degree 3",
+      "input": {
+        "key": 8,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 1,
+        "quality": "major",
+        "tones": [
+          1,
+          5,
+          8
+        ],
+        "name": "C#"
+      }
+    },
+    {
+      "name": "triad key 8 major degree 4",
+      "input": {
+        "key": 8,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 3,
+        "quality": "major",
+        "tones": [
+          3,
+          7,
+          10
+        ],
+        "name": "D#"
+      }
+    },
+    {
+      "name": "triad key 8 major degree 5",
+      "input": {
+        "key": 8,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 5,
+        "quality": "minor",
+        "tones": [
+          5,
+          8,
+          0
+        ],
+        "name": "Fm"
+      }
+    },
+    {
+      "name": "triad key 8 major degree 6",
+      "input": {
+        "key": 8,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 7,
+        "quality": "diminished",
+        "tones": [
+          7,
+          10,
+          1
+        ],
+        "name": "Gdim"
+      }
+    },
+    {
+      "name": "triad key 9 major degree 0",
+      "input": {
+        "key": 9,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 9,
+        "quality": "major",
+        "tones": [
+          9,
+          1,
+          4
+        ],
+        "name": "A"
+      }
+    },
+    {
+      "name": "triad key 9 major degree 1",
+      "input": {
+        "key": 9,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 11,
+        "quality": "minor",
+        "tones": [
+          11,
+          2,
+          6
+        ],
+        "name": "Bm"
+      }
+    },
+    {
+      "name": "triad key 9 major degree 2",
+      "input": {
+        "key": 9,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 1,
+        "quality": "minor",
+        "tones": [
+          1,
+          4,
+          8
+        ],
+        "name": "C#m"
+      }
+    },
+    {
+      "name": "triad key 9 major degree 3",
+      "input": {
+        "key": 9,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 2,
+        "quality": "major",
+        "tones": [
+          2,
+          6,
+          9
+        ],
+        "name": "D"
+      }
+    },
+    {
+      "name": "triad key 9 major degree 4",
+      "input": {
+        "key": 9,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 4,
+        "quality": "major",
+        "tones": [
+          4,
+          8,
+          11
+        ],
+        "name": "E"
+      }
+    },
+    {
+      "name": "triad key 9 major degree 5",
+      "input": {
+        "key": 9,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 6,
+        "quality": "minor",
+        "tones": [
+          6,
+          9,
+          1
+        ],
+        "name": "F#m"
+      }
+    },
+    {
+      "name": "triad key 9 major degree 6",
+      "input": {
+        "key": 9,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 8,
+        "quality": "diminished",
+        "tones": [
+          8,
+          11,
+          2
+        ],
+        "name": "G#dim"
+      }
+    },
+    {
+      "name": "triad key 10 major degree 0",
+      "input": {
+        "key": 10,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 10,
+        "quality": "major",
+        "tones": [
+          10,
+          2,
+          5
+        ],
+        "name": "A#"
+      }
+    },
+    {
+      "name": "triad key 10 major degree 1",
+      "input": {
+        "key": 10,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 0,
+        "quality": "minor",
+        "tones": [
+          0,
+          3,
+          7
+        ],
+        "name": "Cm"
+      }
+    },
+    {
+      "name": "triad key 10 major degree 2",
+      "input": {
+        "key": 10,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 2,
+        "quality": "minor",
+        "tones": [
+          2,
+          5,
+          9
+        ],
+        "name": "Dm"
+      }
+    },
+    {
+      "name": "triad key 10 major degree 3",
+      "input": {
+        "key": 10,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 3,
+        "quality": "major",
+        "tones": [
+          3,
+          7,
+          10
+        ],
+        "name": "D#"
+      }
+    },
+    {
+      "name": "triad key 10 major degree 4",
+      "input": {
+        "key": 10,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 5,
+        "quality": "major",
+        "tones": [
+          5,
+          9,
+          0
+        ],
+        "name": "F"
+      }
+    },
+    {
+      "name": "triad key 10 major degree 5",
+      "input": {
+        "key": 10,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 7,
+        "quality": "minor",
+        "tones": [
+          7,
+          10,
+          2
+        ],
+        "name": "Gm"
+      }
+    },
+    {
+      "name": "triad key 10 major degree 6",
+      "input": {
+        "key": 10,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 9,
+        "quality": "diminished",
+        "tones": [
+          9,
+          0,
+          3
+        ],
+        "name": "Adim"
+      }
+    },
+    {
+      "name": "triad key 11 major degree 0",
+      "input": {
+        "key": 11,
+        "scale": "major",
+        "degree": 0
+      },
+      "expected": {
+        "root": 11,
+        "quality": "major",
+        "tones": [
+          11,
+          3,
+          6
+        ],
+        "name": "B"
+      }
+    },
+    {
+      "name": "triad key 11 major degree 1",
+      "input": {
+        "key": 11,
+        "scale": "major",
+        "degree": 1
+      },
+      "expected": {
+        "root": 1,
+        "quality": "minor",
+        "tones": [
+          1,
+          4,
+          8
+        ],
+        "name": "C#m"
+      }
+    },
+    {
+      "name": "triad key 11 major degree 2",
+      "input": {
+        "key": 11,
+        "scale": "major",
+        "degree": 2
+      },
+      "expected": {
+        "root": 3,
+        "quality": "minor",
+        "tones": [
+          3,
+          6,
+          10
+        ],
+        "name": "D#m"
+      }
+    },
+    {
+      "name": "triad key 11 major degree 3",
+      "input": {
+        "key": 11,
+        "scale": "major",
+        "degree": 3
+      },
+      "expected": {
+        "root": 4,
+        "quality": "major",
+        "tones": [
+          4,
+          8,
+          11
+        ],
+        "name": "E"
+      }
+    },
+    {
+      "name": "triad key 11 major degree 4",
+      "input": {
+        "key": 11,
+        "scale": "major",
+        "degree": 4
+      },
+      "expected": {
+        "root": 6,
+        "quality": "major",
+        "tones": [
+          6,
+          10,
+          1
+        ],
+        "name": "F#"
+      }
+    },
+    {
+      "name": "triad key 11 major degree 5",
+      "input": {
+        "key": 11,
+        "scale": "major",
+        "degree": 5
+      },
+      "expected": {
+        "root": 8,
+        "quality": "minor",
+        "tones": [
+          8,
+          11,
+          3
+        ],
+        "name": "G#m"
+      }
+    },
+    {
+      "name": "triad key 11 major degree 6",
+      "input": {
+        "key": 11,
+        "scale": "major",
+        "degree": 6
+      },
+      "expected": {
+        "root": 10,
+        "quality": "diminished",
+        "tones": [
+          10,
+          1,
+          4
+        ],
+        "name": "A#dim"
+      }
+    },
+    {
+      "name": "triad key 0 natural_minor degree 0",
+      "input": {
+        "key": 0,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 0,
+        "quality": "minor",
+        "tones": [
+          0,
+          3,
+          7
+        ],
+        "name": "Cm"
+      }
+    },
+    {
+      "name": "triad key 0 natural_minor degree 1",
+      "input": {
+        "key": 0,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 2,
+        "quality": "diminished",
+        "tones": [
+          2,
+          5,
+          8
+        ],
+        "name": "Ddim"
+      }
+    },
+    {
+      "name": "triad key 0 natural_minor degree 2",
+      "input": {
+        "key": 0,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 3,
+        "quality": "major",
+        "tones": [
+          3,
+          7,
+          10
+        ],
+        "name": "D#"
+      }
+    },
+    {
+      "name": "triad key 0 natural_minor degree 3",
+      "input": {
+        "key": 0,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 5,
+        "quality": "minor",
+        "tones": [
+          5,
+          8,
+          0
+        ],
+        "name": "Fm"
+      }
+    },
+    {
+      "name": "triad key 0 natural_minor degree 4",
+      "input": {
+        "key": 0,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 7,
+        "quality": "minor",
+        "tones": [
+          7,
+          10,
+          2
+        ],
+        "name": "Gm"
+      }
+    },
+    {
+      "name": "triad key 0 natural_minor degree 5",
+      "input": {
+        "key": 0,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 8,
+        "quality": "major",
+        "tones": [
+          8,
+          0,
+          3
+        ],
+        "name": "G#"
+      }
+    },
+    {
+      "name": "triad key 0 natural_minor degree 6",
+      "input": {
+        "key": 0,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 10,
+        "quality": "major",
+        "tones": [
+          10,
+          2,
+          5
+        ],
+        "name": "A#"
+      }
+    },
+    {
+      "name": "triad key 1 natural_minor degree 0",
+      "input": {
+        "key": 1,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 1,
+        "quality": "minor",
+        "tones": [
+          1,
+          4,
+          8
+        ],
+        "name": "C#m"
+      }
+    },
+    {
+      "name": "triad key 1 natural_minor degree 1",
+      "input": {
+        "key": 1,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 3,
+        "quality": "diminished",
+        "tones": [
+          3,
+          6,
+          9
+        ],
+        "name": "D#dim"
+      }
+    },
+    {
+      "name": "triad key 1 natural_minor degree 2",
+      "input": {
+        "key": 1,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 4,
+        "quality": "major",
+        "tones": [
+          4,
+          8,
+          11
+        ],
+        "name": "E"
+      }
+    },
+    {
+      "name": "triad key 1 natural_minor degree 3",
+      "input": {
+        "key": 1,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 6,
+        "quality": "minor",
+        "tones": [
+          6,
+          9,
+          1
+        ],
+        "name": "F#m"
+      }
+    },
+    {
+      "name": "triad key 1 natural_minor degree 4",
+      "input": {
+        "key": 1,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 8,
+        "quality": "minor",
+        "tones": [
+          8,
+          11,
+          3
+        ],
+        "name": "G#m"
+      }
+    },
+    {
+      "name": "triad key 1 natural_minor degree 5",
+      "input": {
+        "key": 1,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 9,
+        "quality": "major",
+        "tones": [
+          9,
+          1,
+          4
+        ],
+        "name": "A"
+      }
+    },
+    {
+      "name": "triad key 1 natural_minor degree 6",
+      "input": {
+        "key": 1,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 11,
+        "quality": "major",
+        "tones": [
+          11,
+          3,
+          6
+        ],
+        "name": "B"
+      }
+    },
+    {
+      "name": "triad key 2 natural_minor degree 0",
+      "input": {
+        "key": 2,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 2,
+        "quality": "minor",
+        "tones": [
+          2,
+          5,
+          9
+        ],
+        "name": "Dm"
+      }
+    },
+    {
+      "name": "triad key 2 natural_minor degree 1",
+      "input": {
+        "key": 2,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 4,
+        "quality": "diminished",
+        "tones": [
+          4,
+          7,
+          10
+        ],
+        "name": "Edim"
+      }
+    },
+    {
+      "name": "triad key 2 natural_minor degree 2",
+      "input": {
+        "key": 2,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 5,
+        "quality": "major",
+        "tones": [
+          5,
+          9,
+          0
+        ],
+        "name": "F"
+      }
+    },
+    {
+      "name": "triad key 2 natural_minor degree 3",
+      "input": {
+        "key": 2,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 7,
+        "quality": "minor",
+        "tones": [
+          7,
+          10,
+          2
+        ],
+        "name": "Gm"
+      }
+    },
+    {
+      "name": "triad key 2 natural_minor degree 4",
+      "input": {
+        "key": 2,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 9,
+        "quality": "minor",
+        "tones": [
+          9,
+          0,
+          4
+        ],
+        "name": "Am"
+      }
+    },
+    {
+      "name": "triad key 2 natural_minor degree 5",
+      "input": {
+        "key": 2,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 10,
+        "quality": "major",
+        "tones": [
+          10,
+          2,
+          5
+        ],
+        "name": "A#"
+      }
+    },
+    {
+      "name": "triad key 2 natural_minor degree 6",
+      "input": {
+        "key": 2,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 0,
+        "quality": "major",
+        "tones": [
+          0,
+          4,
+          7
+        ],
+        "name": "C"
+      }
+    },
+    {
+      "name": "triad key 3 natural_minor degree 0",
+      "input": {
+        "key": 3,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 3,
+        "quality": "minor",
+        "tones": [
+          3,
+          6,
+          10
+        ],
+        "name": "D#m"
+      }
+    },
+    {
+      "name": "triad key 3 natural_minor degree 1",
+      "input": {
+        "key": 3,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 5,
+        "quality": "diminished",
+        "tones": [
+          5,
+          8,
+          11
+        ],
+        "name": "Fdim"
+      }
+    },
+    {
+      "name": "triad key 3 natural_minor degree 2",
+      "input": {
+        "key": 3,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 6,
+        "quality": "major",
+        "tones": [
+          6,
+          10,
+          1
+        ],
+        "name": "F#"
+      }
+    },
+    {
+      "name": "triad key 3 natural_minor degree 3",
+      "input": {
+        "key": 3,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 8,
+        "quality": "minor",
+        "tones": [
+          8,
+          11,
+          3
+        ],
+        "name": "G#m"
+      }
+    },
+    {
+      "name": "triad key 3 natural_minor degree 4",
+      "input": {
+        "key": 3,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 10,
+        "quality": "minor",
+        "tones": [
+          10,
+          1,
+          5
+        ],
+        "name": "A#m"
+      }
+    },
+    {
+      "name": "triad key 3 natural_minor degree 5",
+      "input": {
+        "key": 3,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 11,
+        "quality": "major",
+        "tones": [
+          11,
+          3,
+          6
+        ],
+        "name": "B"
+      }
+    },
+    {
+      "name": "triad key 3 natural_minor degree 6",
+      "input": {
+        "key": 3,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 1,
+        "quality": "major",
+        "tones": [
+          1,
+          5,
+          8
+        ],
+        "name": "C#"
+      }
+    },
+    {
+      "name": "triad key 4 natural_minor degree 0",
+      "input": {
+        "key": 4,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 4,
+        "quality": "minor",
+        "tones": [
+          4,
+          7,
+          11
+        ],
+        "name": "Em"
+      }
+    },
+    {
+      "name": "triad key 4 natural_minor degree 1",
+      "input": {
+        "key": 4,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 6,
+        "quality": "diminished",
+        "tones": [
+          6,
+          9,
+          0
+        ],
+        "name": "F#dim"
+      }
+    },
+    {
+      "name": "triad key 4 natural_minor degree 2",
+      "input": {
+        "key": 4,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 7,
+        "quality": "major",
+        "tones": [
+          7,
+          11,
+          2
+        ],
+        "name": "G"
+      }
+    },
+    {
+      "name": "triad key 4 natural_minor degree 3",
+      "input": {
+        "key": 4,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 9,
+        "quality": "minor",
+        "tones": [
+          9,
+          0,
+          4
+        ],
+        "name": "Am"
+      }
+    },
+    {
+      "name": "triad key 4 natural_minor degree 4",
+      "input": {
+        "key": 4,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 11,
+        "quality": "minor",
+        "tones": [
+          11,
+          2,
+          6
+        ],
+        "name": "Bm"
+      }
+    },
+    {
+      "name": "triad key 4 natural_minor degree 5",
+      "input": {
+        "key": 4,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 0,
+        "quality": "major",
+        "tones": [
+          0,
+          4,
+          7
+        ],
+        "name": "C"
+      }
+    },
+    {
+      "name": "triad key 4 natural_minor degree 6",
+      "input": {
+        "key": 4,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 2,
+        "quality": "major",
+        "tones": [
+          2,
+          6,
+          9
+        ],
+        "name": "D"
+      }
+    },
+    {
+      "name": "triad key 5 natural_minor degree 0",
+      "input": {
+        "key": 5,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 5,
+        "quality": "minor",
+        "tones": [
+          5,
+          8,
+          0
+        ],
+        "name": "Fm"
+      }
+    },
+    {
+      "name": "triad key 5 natural_minor degree 1",
+      "input": {
+        "key": 5,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 7,
+        "quality": "diminished",
+        "tones": [
+          7,
+          10,
+          1
+        ],
+        "name": "Gdim"
+      }
+    },
+    {
+      "name": "triad key 5 natural_minor degree 2",
+      "input": {
+        "key": 5,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 8,
+        "quality": "major",
+        "tones": [
+          8,
+          0,
+          3
+        ],
+        "name": "G#"
+      }
+    },
+    {
+      "name": "triad key 5 natural_minor degree 3",
+      "input": {
+        "key": 5,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 10,
+        "quality": "minor",
+        "tones": [
+          10,
+          1,
+          5
+        ],
+        "name": "A#m"
+      }
+    },
+    {
+      "name": "triad key 5 natural_minor degree 4",
+      "input": {
+        "key": 5,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 0,
+        "quality": "minor",
+        "tones": [
+          0,
+          3,
+          7
+        ],
+        "name": "Cm"
+      }
+    },
+    {
+      "name": "triad key 5 natural_minor degree 5",
+      "input": {
+        "key": 5,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 1,
+        "quality": "major",
+        "tones": [
+          1,
+          5,
+          8
+        ],
+        "name": "C#"
+      }
+    },
+    {
+      "name": "triad key 5 natural_minor degree 6",
+      "input": {
+        "key": 5,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 3,
+        "quality": "major",
+        "tones": [
+          3,
+          7,
+          10
+        ],
+        "name": "D#"
+      }
+    },
+    {
+      "name": "triad key 6 natural_minor degree 0",
+      "input": {
+        "key": 6,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 6,
+        "quality": "minor",
+        "tones": [
+          6,
+          9,
+          1
+        ],
+        "name": "F#m"
+      }
+    },
+    {
+      "name": "triad key 6 natural_minor degree 1",
+      "input": {
+        "key": 6,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 8,
+        "quality": "diminished",
+        "tones": [
+          8,
+          11,
+          2
+        ],
+        "name": "G#dim"
+      }
+    },
+    {
+      "name": "triad key 6 natural_minor degree 2",
+      "input": {
+        "key": 6,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 9,
+        "quality": "major",
+        "tones": [
+          9,
+          1,
+          4
+        ],
+        "name": "A"
+      }
+    },
+    {
+      "name": "triad key 6 natural_minor degree 3",
+      "input": {
+        "key": 6,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 11,
+        "quality": "minor",
+        "tones": [
+          11,
+          2,
+          6
+        ],
+        "name": "Bm"
+      }
+    },
+    {
+      "name": "triad key 6 natural_minor degree 4",
+      "input": {
+        "key": 6,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 1,
+        "quality": "minor",
+        "tones": [
+          1,
+          4,
+          8
+        ],
+        "name": "C#m"
+      }
+    },
+    {
+      "name": "triad key 6 natural_minor degree 5",
+      "input": {
+        "key": 6,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 2,
+        "quality": "major",
+        "tones": [
+          2,
+          6,
+          9
+        ],
+        "name": "D"
+      }
+    },
+    {
+      "name": "triad key 6 natural_minor degree 6",
+      "input": {
+        "key": 6,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 4,
+        "quality": "major",
+        "tones": [
+          4,
+          8,
+          11
+        ],
+        "name": "E"
+      }
+    },
+    {
+      "name": "triad key 7 natural_minor degree 0",
+      "input": {
+        "key": 7,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 7,
+        "quality": "minor",
+        "tones": [
+          7,
+          10,
+          2
+        ],
+        "name": "Gm"
+      }
+    },
+    {
+      "name": "triad key 7 natural_minor degree 1",
+      "input": {
+        "key": 7,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 9,
+        "quality": "diminished",
+        "tones": [
+          9,
+          0,
+          3
+        ],
+        "name": "Adim"
+      }
+    },
+    {
+      "name": "triad key 7 natural_minor degree 2",
+      "input": {
+        "key": 7,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 10,
+        "quality": "major",
+        "tones": [
+          10,
+          2,
+          5
+        ],
+        "name": "A#"
+      }
+    },
+    {
+      "name": "triad key 7 natural_minor degree 3",
+      "input": {
+        "key": 7,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 0,
+        "quality": "minor",
+        "tones": [
+          0,
+          3,
+          7
+        ],
+        "name": "Cm"
+      }
+    },
+    {
+      "name": "triad key 7 natural_minor degree 4",
+      "input": {
+        "key": 7,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 2,
+        "quality": "minor",
+        "tones": [
+          2,
+          5,
+          9
+        ],
+        "name": "Dm"
+      }
+    },
+    {
+      "name": "triad key 7 natural_minor degree 5",
+      "input": {
+        "key": 7,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 3,
+        "quality": "major",
+        "tones": [
+          3,
+          7,
+          10
+        ],
+        "name": "D#"
+      }
+    },
+    {
+      "name": "triad key 7 natural_minor degree 6",
+      "input": {
+        "key": 7,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 5,
+        "quality": "major",
+        "tones": [
+          5,
+          9,
+          0
+        ],
+        "name": "F"
+      }
+    },
+    {
+      "name": "triad key 8 natural_minor degree 0",
+      "input": {
+        "key": 8,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 8,
+        "quality": "minor",
+        "tones": [
+          8,
+          11,
+          3
+        ],
+        "name": "G#m"
+      }
+    },
+    {
+      "name": "triad key 8 natural_minor degree 1",
+      "input": {
+        "key": 8,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 10,
+        "quality": "diminished",
+        "tones": [
+          10,
+          1,
+          4
+        ],
+        "name": "A#dim"
+      }
+    },
+    {
+      "name": "triad key 8 natural_minor degree 2",
+      "input": {
+        "key": 8,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 11,
+        "quality": "major",
+        "tones": [
+          11,
+          3,
+          6
+        ],
+        "name": "B"
+      }
+    },
+    {
+      "name": "triad key 8 natural_minor degree 3",
+      "input": {
+        "key": 8,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 1,
+        "quality": "minor",
+        "tones": [
+          1,
+          4,
+          8
+        ],
+        "name": "C#m"
+      }
+    },
+    {
+      "name": "triad key 8 natural_minor degree 4",
+      "input": {
+        "key": 8,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 3,
+        "quality": "minor",
+        "tones": [
+          3,
+          6,
+          10
+        ],
+        "name": "D#m"
+      }
+    },
+    {
+      "name": "triad key 8 natural_minor degree 5",
+      "input": {
+        "key": 8,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 4,
+        "quality": "major",
+        "tones": [
+          4,
+          8,
+          11
+        ],
+        "name": "E"
+      }
+    },
+    {
+      "name": "triad key 8 natural_minor degree 6",
+      "input": {
+        "key": 8,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 6,
+        "quality": "major",
+        "tones": [
+          6,
+          10,
+          1
+        ],
+        "name": "F#"
+      }
+    },
+    {
+      "name": "triad key 9 natural_minor degree 0",
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 9,
+        "quality": "minor",
+        "tones": [
+          9,
+          0,
+          4
+        ],
+        "name": "Am"
+      }
+    },
+    {
+      "name": "triad key 9 natural_minor degree 1",
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 11,
+        "quality": "diminished",
+        "tones": [
+          11,
+          2,
+          5
+        ],
+        "name": "Bdim"
+      }
+    },
+    {
+      "name": "triad key 9 natural_minor degree 2",
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 0,
+        "quality": "major",
+        "tones": [
+          0,
+          4,
+          7
+        ],
+        "name": "C"
+      }
+    },
+    {
+      "name": "triad key 9 natural_minor degree 3",
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 2,
+        "quality": "minor",
+        "tones": [
+          2,
+          5,
+          9
+        ],
+        "name": "Dm"
+      }
+    },
+    {
+      "name": "triad key 9 natural_minor degree 4",
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 4,
+        "quality": "minor",
+        "tones": [
+          4,
+          7,
+          11
+        ],
+        "name": "Em"
+      }
+    },
+    {
+      "name": "triad key 9 natural_minor degree 5",
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 5,
+        "quality": "major",
+        "tones": [
+          5,
+          9,
+          0
+        ],
+        "name": "F"
+      }
+    },
+    {
+      "name": "triad key 9 natural_minor degree 6",
+      "input": {
+        "key": 9,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 7,
+        "quality": "major",
+        "tones": [
+          7,
+          11,
+          2
+        ],
+        "name": "G"
+      }
+    },
+    {
+      "name": "triad key 10 natural_minor degree 0",
+      "input": {
+        "key": 10,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 10,
+        "quality": "minor",
+        "tones": [
+          10,
+          1,
+          5
+        ],
+        "name": "A#m"
+      }
+    },
+    {
+      "name": "triad key 10 natural_minor degree 1",
+      "input": {
+        "key": 10,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 0,
+        "quality": "diminished",
+        "tones": [
+          0,
+          3,
+          6
+        ],
+        "name": "Cdim"
+      }
+    },
+    {
+      "name": "triad key 10 natural_minor degree 2",
+      "input": {
+        "key": 10,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 1,
+        "quality": "major",
+        "tones": [
+          1,
+          5,
+          8
+        ],
+        "name": "C#"
+      }
+    },
+    {
+      "name": "triad key 10 natural_minor degree 3",
+      "input": {
+        "key": 10,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 3,
+        "quality": "minor",
+        "tones": [
+          3,
+          6,
+          10
+        ],
+        "name": "D#m"
+      }
+    },
+    {
+      "name": "triad key 10 natural_minor degree 4",
+      "input": {
+        "key": 10,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 5,
+        "quality": "minor",
+        "tones": [
+          5,
+          8,
+          0
+        ],
+        "name": "Fm"
+      }
+    },
+    {
+      "name": "triad key 10 natural_minor degree 5",
+      "input": {
+        "key": 10,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 6,
+        "quality": "major",
+        "tones": [
+          6,
+          10,
+          1
+        ],
+        "name": "F#"
+      }
+    },
+    {
+      "name": "triad key 10 natural_minor degree 6",
+      "input": {
+        "key": 10,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 8,
+        "quality": "major",
+        "tones": [
+          8,
+          0,
+          3
+        ],
+        "name": "G#"
+      }
+    },
+    {
+      "name": "triad key 11 natural_minor degree 0",
+      "input": {
+        "key": 11,
+        "scale": "natural_minor",
+        "degree": 0
+      },
+      "expected": {
+        "root": 11,
+        "quality": "minor",
+        "tones": [
+          11,
+          2,
+          6
+        ],
+        "name": "Bm"
+      }
+    },
+    {
+      "name": "triad key 11 natural_minor degree 1",
+      "input": {
+        "key": 11,
+        "scale": "natural_minor",
+        "degree": 1
+      },
+      "expected": {
+        "root": 1,
+        "quality": "diminished",
+        "tones": [
+          1,
+          4,
+          7
+        ],
+        "name": "C#dim"
+      }
+    },
+    {
+      "name": "triad key 11 natural_minor degree 2",
+      "input": {
+        "key": 11,
+        "scale": "natural_minor",
+        "degree": 2
+      },
+      "expected": {
+        "root": 2,
+        "quality": "major",
+        "tones": [
+          2,
+          6,
+          9
+        ],
+        "name": "D"
+      }
+    },
+    {
+      "name": "triad key 11 natural_minor degree 3",
+      "input": {
+        "key": 11,
+        "scale": "natural_minor",
+        "degree": 3
+      },
+      "expected": {
+        "root": 4,
+        "quality": "minor",
+        "tones": [
+          4,
+          7,
+          11
+        ],
+        "name": "Em"
+      }
+    },
+    {
+      "name": "triad key 11 natural_minor degree 4",
+      "input": {
+        "key": 11,
+        "scale": "natural_minor",
+        "degree": 4
+      },
+      "expected": {
+        "root": 6,
+        "quality": "minor",
+        "tones": [
+          6,
+          9,
+          1
+        ],
+        "name": "F#m"
+      }
+    },
+    {
+      "name": "triad key 11 natural_minor degree 5",
+      "input": {
+        "key": 11,
+        "scale": "natural_minor",
+        "degree": 5
+      },
+      "expected": {
+        "root": 7,
+        "quality": "major",
+        "tones": [
+          7,
+          11,
+          2
+        ],
+        "name": "G"
+      }
+    },
+    {
+      "name": "triad key 11 natural_minor degree 6",
+      "input": {
+        "key": 11,
+        "scale": "natural_minor",
+        "degree": 6
+      },
+      "expected": {
+        "root": 9,
+        "quality": "major",
+        "tones": [
+          9,
+          1,
+          4
+        ],
+        "name": "A"
+      }
+    }
+  ]
+}

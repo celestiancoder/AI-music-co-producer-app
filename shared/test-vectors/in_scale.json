@@ -1,0 +1,527 @@
+{
+  "description": "Scale membership. Vectors with only key+scale list the in-scale pitch classes (must match isInScale for every pitch 0..127, via pitch mod 12). Vectors with pitch are single checks.",
+  "vectors": [
+    {
+      "name": "in-scale pitch classes, key 0 major",
+      "input": {
+        "key": 0,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 1 major",
+      "input": {
+        "key": 1,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          1,
+          3,
+          5,
+          6,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 2 major",
+      "input": {
+        "key": 2,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 3 major",
+      "input": {
+        "key": 3,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 4 major",
+      "input": {
+        "key": 4,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 5 major",
+      "input": {
+        "key": 5,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 6 major",
+      "input": {
+        "key": 6,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 7 major",
+      "input": {
+        "key": 7,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 8 major",
+      "input": {
+        "key": 8,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 9 major",
+      "input": {
+        "key": 9,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 10 major",
+      "input": {
+        "key": 10,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 11 major",
+      "input": {
+        "key": 11,
+        "scale": "major"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 0 natural_minor",
+      "input": {
+        "key": 0,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 1 natural_minor",
+      "input": {
+        "key": 1,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 2 natural_minor",
+      "input": {
+        "key": 2,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 3 natural_minor",
+      "input": {
+        "key": 3,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          3,
+          5,
+          6,
+          8,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 4 natural_minor",
+      "input": {
+        "key": 4,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 5 natural_minor",
+      "input": {
+        "key": 5,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 6 natural_minor",
+      "input": {
+        "key": 6,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 7 natural_minor",
+      "input": {
+        "key": 7,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 8 natural_minor",
+      "input": {
+        "key": 8,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          3,
+          4,
+          6,
+          8,
+          10,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 9 natural_minor",
+      "input": {
+        "key": 9,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 10 natural_minor",
+      "input": {
+        "key": 10,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          0,
+          1,
+          3,
+          5,
+          6,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "in-scale pitch classes, key 11 natural_minor",
+      "input": {
+        "key": 11,
+        "scale": "natural_minor"
+      },
+      "expected": {
+        "pitchClasses": [
+          1,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11
+        ]
+      }
+    },
+    {
+      "name": "isInScale pitch 60 key 0 major",
+      "input": {
+        "pitch": 60,
+        "key": 0,
+        "scale": "major"
+      },
+      "expected": true
+    },
+    {
+      "name": "isInScale pitch 61 key 0 major",
+      "input": {
+        "pitch": 61,
+        "key": 0,
+        "scale": "major"
+      },
+      "expected": false
+    },
+    {
+      "name": "isInScale pitch 0 key 0 major",
+      "input": {
+        "pitch": 0,
+        "key": 0,
+        "scale": "major"
+      },
+      "expected": true
+    },
+    {
+      "name": "isInScale pitch 127 key 0 major",
+      "input": {
+        "pitch": 127,
+        "key": 0,
+        "scale": "major"
+      },
+      "expected": true
+    },
+    {
+      "name": "isInScale pitch 69 key 9 natural_minor",
+      "input": {
+        "pitch": 69,
+        "key": 9,
+        "scale": "natural_minor"
+      },
+      "expected": true
+    },
+    {
+      "name": "isInScale pitch 70 key 9 natural_minor",
+      "input": {
+        "pitch": 70,
+        "key": 9,
+        "scale": "natural_minor"
+      },
+      "expected": false
+    },
+    {
+      "name": "isInScale pitch 66 key 6 major",
+      "input": {
+        "pitch": 66,
+        "key": 6,
+        "scale": "major"
+      },
+      "expected": true
+    },
+    {
+      "name": "isInScale pitch 67 key 6 major",
+      "input": {
+        "pitch": 67,
+        "key": 6,
+        "scale": "major"
+      },
+      "expected": false
+    },
+    {
+      "name": "isInScale pitch 11 key 11 natural_minor",
+      "input": {
+        "pitch": 11,
+        "key": 11,
+        "scale": "natural_minor"
+      },
+      "expected": true
+    },
+    {
+      "name": "isInScale pitch 127 key 7 natural_minor",
+      "input": {
+        "pitch": 127,
+        "key": 7,
+        "scale": "natural_minor"
+      },
+      "expected": true
+    }
+  ]
+}

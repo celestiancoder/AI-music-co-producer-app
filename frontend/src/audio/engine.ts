@@ -49,6 +49,8 @@ export interface AudioEngine {
   /** Re-apply loop points from the Project (call when the Loop_Region changes). */
   syncLoop(): void;
   isPlaying(): boolean;
+  /** Called after play, pause or stop changes isPlaying(). Returns an unsubscribe function. */
+  onPlayStateChange(listener: (playing: boolean) => void): () => void;
   /**
    * Starts a note now (no Transport needed) and holds it until releasePreview() or maxMs.
    * Does nothing before a successful start() or for drums. Never touches the Project_Store.
@@ -74,6 +76,15 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
   let startPromise: Promise<StartResult> | null = null;
 
   const transport = () => Tone.getTransport();
+
+  const playListeners = new Set<(playing: boolean) => void>();
+  let lastPlaying = false;
+  function notifyPlayState(): void {
+    const playing = transport().state === 'started';
+    if (playing === lastPlaying) return;
+    lastPlaying = playing;
+    for (const l of [...playListeners]) l(playing);
+  }
 
   function applyLoop(): void {
     const t = transport();
@@ -128,6 +139,7 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
       if (t.state === 'started') return;
       t.start();
       scheduler?.onPlay();
+      notifyPlayState();
     },
 
     pause() {
@@ -135,6 +147,7 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
       if (t.state !== 'started') return;
       t.pause(); // keeps the position
       scheduler?.onHalt();
+      notifyPlayState();
     },
 
     stop() {
@@ -142,6 +155,7 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
       t.stop();
       t.ticks = 0; // Loop_Region starts at tick 0
       scheduler?.onHalt();
+      notifyPlayState();
     },
 
     getPositionTicks() {
@@ -162,6 +176,13 @@ export function createAudioEngine(options: AudioEngineOptions): AudioEngine {
 
     isPlaying() {
       return transport().state === 'started';
+    },
+
+    onPlayStateChange(listener) {
+      playListeners.add(listener);
+      return () => {
+        playListeners.delete(listener);
+      };
     },
 
     previewNote(pitch, trackType, maxMs = PREVIEW_MAX_MS) {

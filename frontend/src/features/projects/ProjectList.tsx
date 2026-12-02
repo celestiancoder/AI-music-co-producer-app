@@ -3,6 +3,7 @@ import type { Page, ProjectSummary, StorageAdapter } from '../../api/storageAdap
 import { validateProjectName } from '../../domain/validation';
 import { loadProject } from '../../store/actions';
 import { getState, isDirty } from '../../store/projectStore';
+import { Modal } from '../../ui/Modal';
 import { describeError, type SaveController } from './saveController';
 
 const PAGE_SIZE = 20;
@@ -97,7 +98,7 @@ export function ProjectList({ adapter, controller, onClose }: Props) {
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Your projects" className="project-list">
+    <Modal label="Your projects" onEscape={onClose}>
       <h2>Your projects</h2>
       {error && <p role="alert">{error}</p>}
       {data && data.items.length === 0 && <p>You have no saved projects yet.</p>}
@@ -156,23 +157,25 @@ export function ProjectList({ adapter, controller, onClose }: Props) {
         Close
       </button>
       {confirm && (
-        <div role="alertdialog" aria-modal="true" aria-label="Please confirm">
+        <Modal role="alertdialog" label="Please confirm" onEscape={() => setConfirm(null)}>
           {confirm.kind === 'delete' ? (
             <p>Delete "{confirm.project.name}"? This cannot be undone.</p>
           ) : (
             <p>You have unsaved changes. Open "{confirm.project.name}" and lose them?</p>
           )}
-          <button
-            type="button"
-            onClick={() => (confirm.kind === 'delete' ? void doDelete(confirm.project) : void doOpen(confirm.project))}
-          >
-            {confirm.kind === 'delete' ? 'Delete project' : 'Open anyway'}
-          </button>
-          <button type="button" onClick={() => setConfirm(null)}>
-            Keep it
-          </button>
-        </div>
+          <div className="modal-actions">
+            <button type="button" onClick={() => setConfirm(null)} autoFocus>
+              Keep it
+            </button>
+            <button
+              type="button"
+              onClick={() => (confirm.kind === 'delete' ? void doDelete(confirm.project) : void doOpen(confirm.project))}
+            >
+              {confirm.kind === 'delete' ? 'Delete project' : 'Open anyway'}
+            </button>
+          </div>
+        </Modal>
       )}
-    </div>
+    </Modal>
   );
 }

@@ -1,0 +1,72 @@
+.drum-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  max-width: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+.drum-grid__error {
+  margin: 0;
+  color: #ffb4b4;
+  font-size: 0.85rem;
+}
+
+.drum-lane {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drum-lane__label {
+  flex: 0 0 96px;
+  font-size: 0.85rem;
+}
+
+.drum-lane__cells {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+  row-gap: 3px;
+}
+
+.drum-cell {
+  min-width: 24px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: #2a2a33;
+  cursor: pointer;
+}
+
+/* Group steps in 4s (beats); a stronger divider marks each bar. */
+.drum-cell--beat {
+  margin-left: 6px;
+}
+.drum-cell--bar {
+  margin-left: 0;
+  border-left: 3px solid #aaa;
+}
+
+.drum-cell--active.drum-cell--kick {
+  background: #e05555;
+}
+.drum-cell--active.drum-cell--snare {
+  background: #e0a030;
+}
+.drum-cell--active.drum-cell--closed_hat {
+  background: #40b070;
+}
+.drum-cell--active.drum-cell--open_hat {
+  background: #4090e0;
+}
+
+.drum-cell--playing {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  filter: brightness(1.4);
+}

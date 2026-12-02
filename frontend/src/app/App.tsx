@@ -8,6 +8,7 @@ import { isSupabaseConfigured } from '../auth/supabaseClient';
 import { UNAVAILABLE_MESSAGE } from '../auth/authMessages';
 import { useSession } from '../auth/useSession';
 import { ProjectBar } from '../features/projects/ProjectBar';
+import { GeneratePanel } from '../features/studio/GeneratePanel';
 import { StudioLayout } from '../features/studio/StudioLayout';
 import { TrackList } from '../features/tracks/TrackList';
 import { TransportBar } from '../features/studio/TransportBar';
@@ -25,15 +26,24 @@ function GatedApp() {
     return <SignIn unavailableNotice={status === 'unavailable' ? UNAVAILABLE_MESSAGE : undefined} />;
   }
   return (
-    <>
+    <div className="app-shell">
       <div className="account-bar">
         <SignOutButton />
         <PrivacyNotice />
         <ProjectBar />
       </div>
       {isAnonymous && <GuestBanner />}
-      <StudioLayout transport={<TransportBar />} trackList={<TrackList />} editor={<EditorPanel />} />
-    </>
+      <StudioLayout
+        transport={<TransportBar />}
+        trackList={
+          <>
+            <TrackList />
+            <GeneratePanel />
+          </>
+        }
+        editor={<EditorPanel />}
+      />
+    </div>
   );
 }
 
