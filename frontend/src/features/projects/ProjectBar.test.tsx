@@ -8,6 +8,7 @@ import {
   NetworkError,
   type StorageAdapter,
 } from '../../api/storageAdapter';
+import { createDemoDocument, DEMO_PROJECT_NAME } from '../../domain/demoProject';
 import type { ProjectDocument, StoredProject } from '../../domain/types';
 import { addTrack, newProject } from '../../store/actions';
 import { createDefaultDocument, getState } from '../../store/projectStore';
@@ -175,6 +176,40 @@ describe('ProjectBar', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('cannot be opened');
     expect(getState()).toBe(before);
     expect(adapter.save).not.toHaveBeenCalled();
+  });
+
+  it('Open demo copies the bundled demo through create and opens it (Req 15.7)', async () => {
+    const create = vi.fn().mockImplementation(async (name: string, document: ProjectDocument) =>
+      stored({ id: 'demo1', name, document }),
+    );
+    const { adapter } = setup({ create });
+    fireEvent.click(screen.getByRole('button', { name: 'Open demo' }));
+    await waitFor(() => expect(getState().meta.projectId).toBe('demo1'));
+    expect(adapter.create).toHaveBeenCalledWith(DEMO_PROJECT_NAME, createDemoDocument());
+    expect(getState().doc.tracks.map((t) => t.type)).toEqual(['drums', 'chords']);
+    expect(status()).toHaveTextContent('saved');
+  });
+
+  it('Open demo picks a free name when the user already has one', async () => {
+    const create = vi
+      .fn()
+      .mockRejectedValueOnce(new NameConflictError())
+      .mockImplementation(async (name: string, document: ProjectDocument) => stored({ id: 'demo2', name, document }));
+    setup({ create });
+    fireEvent.click(screen.getByRole('button', { name: 'Open demo' }));
+    await waitFor(() => expect(getState().meta.projectId).toBe('demo2'));
+    expect(getState().meta.name).toMatch(/\(copy\)$/);
+  });
+
+  it('Open demo asks before replacing unsaved changes', async () => {
+    const { adapter } = setup();
+    act(() => {
+      addTrack('lead');
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Open demo' }));
+    expect(adapter.create).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Open anyway' }));
+    await waitFor(() => expect(adapter.create).toHaveBeenCalledTimes(1));
   });
 
   it('warns on beforeunload only while dirty (Req 12.9)', () => {

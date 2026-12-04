@@ -36,6 +36,9 @@ export class ApiRequestError extends StorageError {
   }
 }
 
+/** Saving must report "unavailable" within 2 seconds when the API cannot be reached (Req 17.6). */
+export const STORAGE_TIMEOUT_MS = 2000;
+
 export function isRecord(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null;
 }
@@ -71,15 +74,31 @@ export interface HttpFailure {
  * generic ApiRequestError apply.
  */
 export async function call<T>(
-  run: () => Promise<Result<T>>,
+  run: (signal?: AbortSignal) => Promise<Result<T>>,
   onFailure?: (failure: HttpFailure) => Error | undefined,
+  timeoutMs?: number,
 ): Promise<T | undefined> {
   let res: Result<T>;
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    res = await run();
+    if (timeoutMs === undefined) {
+      res = await run();
+    } else {
+      // Give up after timeoutMs: abort the request and report the server as unreachable.
+      const timeout = new Promise<never>((_, reject) => {
+        timer = setTimeout(() => {
+          controller.abort();
+          reject(new NetworkError());
+        }, timeoutMs);
+      });
+      res = await Promise.race([run(controller.signal), timeout]);
+    }
   } catch (e) {
     if (e instanceof AuthExpiredError) throw e;
     throw new NetworkError();
+  } finally {
+    clearTimeout(timer);
   }
   const { status } = res.response;
   if (status >= 200 && status < 300) return res.data;

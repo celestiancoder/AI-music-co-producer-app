@@ -10,7 +10,7 @@ interface Props {
   onStopPreview(): void;
   onAccept(s: Suggestion): void;
   onReject(s: Suggestion): void;
-  onRefine?: (s: Suggestion) => void;
+  onRefine?: (s: Suggestion, instruction: string) => Promise<string | null>;
   /** The project's loaded decision records, used to resolve each card's citations. */
   decisions?: DecisionRecord[];
 }

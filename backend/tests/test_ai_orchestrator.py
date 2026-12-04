@@ -200,6 +200,16 @@ def test_retry_is_skipped_when_first_call_was_slow(session):
     assert mock.call_count == 1 and res.provider == "rule_based"
 
 
+def test_retry_only_gets_the_remaining_time_budget(session):
+    ticks = iter([0.0, 0.0])  # pipeline start, first call start; every later reading is 3 s
+    mock = MockProvider(lambda inp: break_titles(rule_output(inp)))
+    orch = AiOrchestrator(
+        session, Settings(ai_timeout_seconds=25), mock, RuleBasedProvider(), timer=lambda: next(ticks, 3.0)
+    )
+    orch.recommend(AuthUser(uuid4(), False), uuid4(), recommend_request())
+    assert [t for _, t in mock.calls] == [25.0, 22.0]  # both calls together stay within 25 s
+
+
 @pytest.mark.parametrize(
     ("cause", "calls"),
     [
@@ -231,6 +241,27 @@ def test_unparseable_json_is_treated_as_a_failed_request(session):
     res = Harness(session, mock).recommend()
     assert mock.call_count == 2 and res.provider == "rule_based"
     assert [n.cause for n in res.notices if n.code == "fallback"] == [FallbackCause.schema_invalid]
+
+
+def test_schema_error_details_are_stored_in_the_request_log(session):
+    from app.ai.providers.base import ProviderError
+
+    details = ["finish_reason: MAX_TOKENS", "(root): json_invalid"]
+    mock = MockProvider([ProviderError(FallbackCause.schema_invalid, "cut off", details)])
+    h = Harness(session, mock)
+    h.recommend()
+    reasons = h.logs()[0].rejection_reasons
+    assert reasons[0] == {"attempt": 1, "provider": "mock", "error": "schema_invalid", "details": details}
+
+
+def test_raw_validation_error_details_are_stored_in_the_request_log(session):
+    def fn(inp):
+        return LlmOutput.model_validate({"schemaVersion": 1, "targetLayer": "bass", "suggestions": [{"layer": "bass"}]})
+
+    h = Harness(session, MockProvider(fn))
+    h.recommend()
+    first = h.logs()[0].rejection_reasons[0]
+    assert first["error"] == "schema_invalid" and "suggestions.0.title: missing" in first["details"]
 
 
 def test_some_invalid_suggestions_are_dropped_with_a_notice(session):

@@ -93,15 +93,21 @@ def oldest_in_window(
 
 
 def set_feedback(
-    session: Session, owner_id: uuid.UUID, request_id: uuid.UUID, rating: str
+    session: Session,
+    owner_id: uuid.UUID,
+    request_id: uuid.UUID,
+    rating: str,
+    project_id: uuid.UUID | None = None,
 ) -> bool:
-    """Set `user_feedback` on the owner's row. Returns False if no such row (callers map to 404)."""
+    """Set `user_feedback` on the owner's row (last rating wins). When `project_id` is given the
+    row must belong to that project too. Returns False if no such row (callers map to 404)."""
+    stmt = update(AiRequestLog).where(
+        AiRequestLog.id == request_id, AiRequestLog.owner_id == owner_id
+    )
+    if project_id is not None:
+        stmt = stmt.where(AiRequestLog.project_id == project_id)
     try:
-        result = session.execute(
-            update(AiRequestLog)
-            .where(AiRequestLog.id == request_id, AiRequestLog.owner_id == owner_id)
-            .values(user_feedback=rating)
-        )
+        result = session.execute(stmt.values(user_feedback=rating))
         session.commit()
     except Exception:
         session.rollback()

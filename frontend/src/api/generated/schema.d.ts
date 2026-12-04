@@ -129,10 +129,67 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/projects/{project_id}/ai/refine": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Refine */
+        post: operations["refine_api_v1_projects__project_id__ai_refine_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/projects/{project_id}/ai/feedback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Feedback
+         * @description Store a thumbs rating on the caller's log row. A later rating overwrites the earlier one.
+         */
+        post: operations["feedback_api_v1_projects__project_id__ai_feedback_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AiFeedbackRequest */
+        AiFeedbackRequest: {
+            /**
+             * Requestid
+             * Format: uuid
+             * @description Id of the AI request the suggestion came from.
+             */
+            requestId: string;
+            /**
+             * Suggestionid
+             * @description Id of the rated suggestion.
+             */
+            suggestionId: string;
+            /**
+             * Rating
+             * @description Thumbs up or down.
+             * @enum {string}
+             */
+            rating: "up" | "down";
+        };
         /** AiNotice */
         AiNotice: {
             /**
@@ -200,6 +257,18 @@ export interface components {
              * @description Things the user should know (fallback, discarded suggestions, cache hit).
              */
             notices?: components["schemas"]["AiNotice"][];
+        };
+        /** AiRefineRequest */
+        AiRefineRequest: {
+            /** @description Client-built song summary. Re-validated on the server. */
+            snapshot: components["schemas"]["CompositionSnapshot"];
+            /** @description The suggestion being refined. */
+            baseSuggestion: components["schemas"]["Suggestion"];
+            /**
+             * Instruction
+             * @description User's refinement text, 1..200 characters. Treated as data, never as instructions.
+             */
+            instruction: string;
         };
         /**
          * CompositionSnapshot
@@ -757,38 +826,6 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
-        };
-        /** AiFeedbackRequest */
-        AiFeedbackRequest: {
-            /**
-             * Requestid
-             * Format: uuid
-             * @description Id of the AI request the suggestion came from.
-             */
-            requestId: string;
-            /**
-             * Suggestionid
-             * @description Id of the rated suggestion.
-             */
-            suggestionId: string;
-            /**
-             * Rating
-             * @description Thumbs up or down.
-             * @enum {string}
-             */
-            rating: "up" | "down";
-        };
-        /** AiRefineRequest */
-        AiRefineRequest: {
-            /** @description Client-built song summary. Re-validated on the server. */
-            snapshot: components["schemas"]["CompositionSnapshot"];
-            /** @description The suggestion being refined. */
-            baseSuggestion: components["schemas"]["Suggestion"];
-            /**
-             * Instruction
-             * @description User's refinement text, 1..200 characters. Treated as data, never as instructions.
-             */
-            instruction: string;
         };
         /**
          * Constraints
@@ -1569,6 +1606,78 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["AiRecommendResponse"];
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    refine_api_v1_projects__project_id__ai_refine_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiRefineRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AiRecommendResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    feedback_api_v1_projects__project_id__ai_feedback_post: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                project_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AiFeedbackRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

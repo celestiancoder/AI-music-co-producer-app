@@ -9,6 +9,7 @@ import {
   NetworkError,
   NotFoundError,
   StorageError,
+  STORAGE_TIMEOUT_MS,
   call as sharedCall,
   isRecord,
   need,
@@ -124,8 +125,8 @@ function storageFailure(f: HttpFailure): Error | undefined {
   return undefined;
 }
 
-function call<T>(run: () => Promise<Result<T>>): Promise<T | undefined> {
-  return sharedCall(run, storageFailure);
+function call<T>(run: (signal?: AbortSignal) => Promise<Result<T>>): Promise<T | undefined> {
+  return sharedCall(run, storageFailure, STORAGE_TIMEOUT_MS);
 }
 
 // ---- Adapter ----------------------------------------------------------------------------------
@@ -139,7 +140,7 @@ export class ApiStorageAdapter implements StorageAdapter {
 
   async list(page: number, pageSize: number): Promise<Page<ProjectSummary>> {
     const api = this.getClient();
-    const data = need(await call(() => api.GET('/api/v1/projects', { params: { query: { page, pageSize } } })));
+    const data = need(await call((signal) => api.GET('/api/v1/projects', { params: { query: { page, pageSize } }, signal })));
     return {
       items: data.items.map((p) => ({ id: p.id, name: p.name, revision: p.revision, updatedAt: p.updatedAt })),
       total: data.total,
@@ -150,14 +151,14 @@ export class ApiStorageAdapter implements StorageAdapter {
 
   async get(id: string): Promise<StoredProject> {
     const api = this.getClient();
-    const data = need(await call(() => api.GET('/api/v1/projects/{project_id}', { params: { path: { project_id: id } } })));
+    const data = need(await call((signal) => api.GET('/api/v1/projects/{project_id}', { params: { path: { project_id: id } }, signal })));
     return toStoredProject(data);
   }
 
   async create(name: string, doc: ProjectDocument): Promise<StoredProject> {
     const api = this.getClient();
     const data = need(
-      await call(() => api.POST('/api/v1/projects', { body: { name, document: doc as WireProject['document'] } })),
+      await call((signal) => api.POST('/api/v1/projects', { body: { name, document: doc as WireProject['document'] }, signal })),
     );
     return toStoredProject(data);
   }
@@ -165,10 +166,11 @@ export class ApiStorageAdapter implements StorageAdapter {
   async save(id: string, doc: ProjectDocument, expectedRevision: number): Promise<StoredProject> {
     const api = this.getClient();
     const data = need(
-      await call(() =>
+      await call((signal) =>
         api.PUT('/api/v1/projects/{project_id}', {
           params: { path: { project_id: id } },
           body: { document: doc as WireProject['document'], expectedRevision },
+          signal,
         }),
       ),
     );
@@ -178,10 +180,11 @@ export class ApiStorageAdapter implements StorageAdapter {
   async rename(id: string, name: string, expectedRevision: number): Promise<StoredProject> {
     const api = this.getClient();
     const data = need(
-      await call(() =>
+      await call((signal) =>
         api.PATCH('/api/v1/projects/{project_id}', {
           params: { path: { project_id: id } },
           body: { name, expectedRevision },
+          signal,
         }),
       ),
     );
@@ -191,13 +194,13 @@ export class ApiStorageAdapter implements StorageAdapter {
   async duplicate(id: string): Promise<StoredProject> {
     const api = this.getClient();
     const data = need(
-      await call(() => api.POST('/api/v1/projects/{project_id}/duplicate', { params: { path: { project_id: id } } })),
+      await call((signal) => api.POST('/api/v1/projects/{project_id}/duplicate', { params: { path: { project_id: id } }, signal })),
     );
     return toStoredProject(data);
   }
 
   async remove(id: string): Promise<void> {
     const api = this.getClient();
-    await call(() => api.DELETE('/api/v1/projects/{project_id}', { params: { path: { project_id: id } } }));
+    await call((signal) => api.DELETE('/api/v1/projects/{project_id}', { params: { path: { project_id: id } }, signal }));
   }
 }

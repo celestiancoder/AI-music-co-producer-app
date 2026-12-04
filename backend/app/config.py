@@ -35,8 +35,14 @@ class Settings(BaseSettings):
     ai_provider: str = "gemini"  # "gemini" or "rule_based"
     gemini_model: str | None = None
     gemini_api_key: str | None = None
-    ai_timeout_seconds: int = 20
+    # Thinking effort for Gemini: minimal, low, medium, high, a token number, or off/default.
+    gemini_thinking: str = "low"
+    # Total budget for the Gemini call(s). The browser gives up 10 s later (AI_TIMEOUT_MS = this + 10 s in
+    # frontend/src/api/aiClient.ts), so keep this 10 s or more below that. Testing value: 1000 s.
+    ai_timeout_seconds: int = 1000
     prompt_version: str = "v1"
+    # Optional override of the folder that holds prompts/<version>/. Default: backend/prompts.
+    prompts_dir: str | None = None
     ai_cache_ttl_seconds: int = 3600
     # Quotas per verified user id.
     ai_quota_per_minute: int = 10

@@ -1,0 +1,52 @@
+{
+  "name": "Demo: Moonlight Loop",
+  "document": {
+    "schemaVersion": 1,
+    "settings": {
+      "bpm": 95,
+      "key": 9,
+      "scale": "natural_minor",
+      "loop": { "bars": 4, "enabled": true }
+    },
+    "tracks": [
+      {
+        "id": "demo-drums",
+        "name": "Drums",
+        "type": "drums",
+        "voicePreset": "default",
+        "mixer": { "volume": 0.8, "mute": false, "solo": false },
+        "notes": [],
+        "drumPattern": {
+          "stepCount": 16,
+          "steps": {
+            "kick": [true, false, false, false, false, false, true, false, false, false, true, false, false, false, false, false],
+            "snare": [false, false, false, false, true, false, false, false, false, false, false, false, true, false, false, false],
+            "closed_hat": [true, false, true, false, true, false, true, false, true, false, true, false, true, false, false, false],
+            "open_hat": [false, false, false, false, false, false, false, false, false, false, false, false, false, false, true, false]
+          }
+        }
+      },
+      {
+        "id": "demo-chords",
+        "name": "Chords",
+        "type": "chords",
+        "voicePreset": "default",
+        "mixer": { "volume": 0.7, "mute": false, "solo": false },
+        "notes": [
+          { "id": "demo-c1-a", "pitch": 57, "startTick": 0, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c1-b", "pitch": 60, "startTick": 0, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c1-c", "pitch": 64, "startTick": 0, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c2-a", "pitch": 53, "startTick": 1920, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c2-b", "pitch": 57, "startTick": 1920, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c2-c", "pitch": 60, "startTick": 1920, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c3-a", "pitch": 60, "startTick": 3840, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c3-b", "pitch": 64, "startTick": 3840, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c3-c", "pitch": 67, "startTick": 3840, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c4-a", "pitch": 55, "startTick": 5760, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c4-b", "pitch": 59, "startTick": 5760, "durationTick": 1920, "velocity": 80 },
+          { "id": "demo-c4-c", "pitch": 62, "startTick": 5760, "durationTick": 1920, "velocity": 80 }
+        ]
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { runAuth } from './authMessages';
 import { PrivacyNotice } from './PrivacyNotice';
 import { getSupabase } from './supabaseClient';
+import { SupportedBrowsersNote } from '../ui/BrowserNotes';
 
 type Mode = 'sign-in' | 'sign-up' | 'reset';
 
@@ -121,6 +122,7 @@ export function SignIn({ unavailableNotice }: { unavailableNotice?: string }) {
         Try as guest
       </button>
       <PrivacyNotice />
+      <SupportedBrowsersNote />
     </main>
   );
 }

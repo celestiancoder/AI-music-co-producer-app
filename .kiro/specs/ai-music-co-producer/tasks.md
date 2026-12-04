@@ -117,7 +117,7 @@ Conventions used in this plan:
     - Cover the 16-Track limit, delete confirm and cancel, key and scale change leaving notes unchanged, new Project defaults
     - _Requirements: 1.6, 1.7, 4.2, 4.8, 4.9_
 
-- [~] 7. Checkpoint - Day 2 complete
+- [ ] 7. Checkpoint - Day 2 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 3 (Day 3): Audio_Engine spike
@@ -141,7 +141,7 @@ Conventions used in this plan:
     - **Property 6: Each hit is scheduled exactly once per loop pass**
     - **Validates: Requirements 2.4, 2.5, 5.5, 5.12**
 
-- [~] 9. Checkpoint - Day 3 complete
+- [ ] 9. Checkpoint - Day 3 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 4 (Day 4): Drum grid, playhead, mixer
@@ -163,7 +163,7 @@ Conventions used in this plan:
     - Mock Tone to assert `rampTo` on BPM change, channel mute on solo, stored volume unchanged on mute
     - _Requirements: 1.3, 5.9, 5.10_
 
-- [~] 11. Checkpoint - Day 4 complete
+- [ ] 11. Checkpoint - Day 4 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 5 (Day 5): Piano roll
@@ -186,7 +186,7 @@ Conventions used in this plan:
     - Coordinate conversion, hit testing (resize handle), gesture-to-action mapping using a recording fake canvas context
     - _Requirements: 3.2, 3.3, 3.5_
 
-- [~] 13. Checkpoint - Day 5 complete
+- [ ] 13. Checkpoint - Day 5 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 6 (Day 6): Backend foundation and authentication
@@ -228,7 +228,7 @@ Conventions used in this plan:
     - This task is done by the user, not the agent
     - _Requirements: 21.8, 21.15, 20.3_
 
-- [~] 16. Checkpoint - Day 6 complete
+- [ ] 16. Checkpoint - Day 6 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 7 (Day 7): Project persistence
@@ -274,7 +274,7 @@ Conventions used in this plan:
     - Mock fetch for success, 409, network failure and auth failure; assert the Project is unchanged on failure
     - _Requirements: 12.2, 12.18, 12.19, 18.13_
 
-- [~] 19. Checkpoint - Day 7 complete
+- [ ] 19. Checkpoint - Day 7 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 8 (Day 8): TypeScript music theory and generation
@@ -308,7 +308,7 @@ Conventions used in this plan:
     - **Property 28: TypeScript and Python agree on shared test vectors** (TypeScript side)
     - **Validates: Requirements 9.11**
 
-- [~] 21. Checkpoint - Day 8 complete
+- [ ] 21. Checkpoint - Day 8 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 9 (Day 9): Snapshot and Python theory
@@ -340,7 +340,7 @@ Conventions used in this plan:
     - Scale membership, chord construction and generator determinism (identical output on 2 consecutive runs), at least one unit test per behavior
     - _Requirements: 18.1, 18.8_
 
-- [~] 24. Checkpoint - Day 9 complete
+- [ ] 24. Checkpoint - Day 9 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 10 (Day 10): Server-side AI core with the Rule_Based_Provider
@@ -390,7 +390,7 @@ Conventions used in this plan:
     - **Property 25: Quota limits depend on the anonymous flag**
     - **Validates: Requirements 22.1, 22.2, 17.9, 18.19**
 
-- [~] 26. Checkpoint - Day 10 complete
+- [ ] 26. Checkpoint - Day 10 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 11 (Day 11): Full demo loop with the Rule_Based_Provider
@@ -493,65 +493,65 @@ Conventions used in this plan:
 
 ### Phase 13 (Day 13): Gemini provider, prompts, cache
 
-- [ ] 33. Gemini integration
-  - [~] 33.1 [USER] Write the prompt templates and tune parameters in `backend/prompts/v1/`
+- [x] 33. Gemini integration
+  - [x] 33.1 [USER] Write the prompt templates and tune parameters in `backend/prompts/v1/`
     - Fill in `system.md`, `recommend.md`, `refine.md`, `params.yaml` (temperature, top_p, max output tokens), optional `fewshot/` examples and `README.md`
     - Use the validator reason codes in the AI_Request_Log to tune the wording. Present refinement text to the model as data, not instructions
-    - This task is done by the user. The agent must not write prompt wording
+    - The user asked the agent to draft the prompt wording; the user reviews and approves it
     - _Requirements: 10.12, 22.9, 22.12_
-  - [~] 33.2 [USER] Choose the Gemini model name and set the API key
+  - [x] 33.2 [USER] Choose the Gemini model name and set the API key
     - Pick a current Gemini Flash model, set `GEMINI_MODEL` and `GEMINI_API_KEY` in the local `.env`, and re-check free-tier limits and data-use terms on the day
     - This task is done by the user, not the agent
     - _Requirements: 10.5, 17.3_
-  - [~] 33.3 Implement `ai/prompts.py`
+  - [x] 33.3 Implement `ai/prompts.py`
     - Load versioned template files from `prompts/<PROMPT_VERSION>/`, render with Jinja2 strict mode (variables `input_json`, `schema_hint`, `max_suggestions`, `loop_steps`), read `params.yaml`, expose the prompt version for logs and cache keys
     - _Requirements: 10.12, 22.9_
-  - [~] 33.4 Implement `ai/providers/gemini.py`
+  - [x] 33.4 Implement `ai/providers/gemini.py`
     - Use the `google-genai` SDK pinned in `requirements.txt`, structured output with the `LlmOutput` schema (confirm the current parameter name in the docs), timeout from config, map errors to `FallbackCause` (`network_error`, `rate_limited`, `timeout`, `schema_invalid`, `safety_block`, `empty_candidates`), key sent only as the credential
     - _Requirements: 10.2, 10.4, 10.5, 10.6, 17.2_
-  - [~] 33.5 Implement the Response_Cache and wire it into the orchestrator
+  - [x] 33.5 Implement the Response_Cache and wire it into the orchestrator
     - `cache.py` keyed by a hash of snapshot, memory summary, refinement text and prompt version (plus model), configurable TTL, hit returns without calling a provider and with a `cache_hit` notice, `bypassCache`; apply the retry-within-5-seconds rule and log prompt version, model, latency and token counts
     - _Requirements: 22.4, 22.5, 9.6_
-  - [~] 33.6 Implement structured logging with redaction
+  - [x] 33.6 Implement structured logging with redaction
     - JSON logs with request id, route, status, latency and hashed user id; never log API keys, tokens, database passwords, service-role key or full Project contents
     - _Requirements: 22.6, 10.5_
-  - [ ]* 33.7 Write tests with the mocked Gemini provider
+  - [x]* 33.7 Write tests with the mocked Gemini provider
     - **Property 26: Cache key identifies the request inputs**
     - Assert the LLM input contains only the snapshot, memory summary and refinement text (no names, user ids or emails), and that a real Gemini request fails the test
     - **Validates: Requirements 22.4, 17.1, 17.2, 22.7, 18.11**
 
-- [~] 34. Checkpoint - Day 13 complete
+- [x] 34. Checkpoint - Day 13 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 14 (Day 14): Refine, notices, error handling
 
-- [ ] 35. Refine flow and resilience
-  - [~] 35.1 Implement `POST /projects/{id}/ai/refine`
+- [x] 35. Refine flow and resilience
+  - [x] 35.1 Implement `POST /projects/{id}/ai/refine`
     - `AiRefineRequest` with instruction 1 to 200 chars (422 otherwise), `forced_layer` from the base Suggestion unless the instruction names another layer, same validation, enforcement, retry, fallback, cache and log; Rule_Based_Provider refine with simple verbs (busier, simpler, higher, lower) or a seeded variation
     - _Requirements: 8.7, 8.8, 22.8, 20.2, 10.3_
-  - [~] 35.2 Implement `POST /projects/{id}/ai/feedback`
+  - [x] 35.2 Implement `POST /projects/{id}/ai/feedback`
     - Rating `up` or `down` stored on the owner's log row, 204, 404 for rows not owned
     - _Requirements: 20.2, 20.15_
-  - [~] 35.3 Build the refine UI and request-state UX
+  - [x] 35.3 Build the refine UI and request-state UX
     - Inline refine field with 1 to 200 validation that keeps the entered text, replace the base card with the result, fallback cause notice, 429 seconds display, `request_in_progress` message
     - _Requirements: 8.7, 8.8, 8.10, 8.11, 10.7, 17.8, 17.9_
-  - [~] 35.4 Add error boundaries and unreachable-service messages
+  - [x] 35.4 Add error boundaries and unreachable-service messages
     - Boundaries around the co-producer panel and the audio module, "saving unavailable" within 2 seconds when the API is unreachable, sign-in or saving unavailable within 5 seconds when Supabase is paused, privacy notice reachable from sign-in and settings
     - _Requirements: 17.6, 17.7, 17.10, 17.11, 15.5_
-  - [ ]* 35.5 Write tests for refine and notices
+  - [x]* 35.5 Write tests for refine and notices
     - API tests for 200-character limit, forced layer, ownership; component tests for refine validation, notices and 429 display
     - _Requirements: 8.7, 8.8, 17.9, 22.8_
 
-- [~] 36. Checkpoint - Day 14 complete
+- [x] 36. Checkpoint - Day 14 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 15 (Day 15): Test consolidation
 
 - [ ] 37. Single-command test run and guards
-  - [~] 37.1 Add the single test command
+  - [x] 37.1 Add the single test command
     - One documented root command that runs backend pytest (on Docker Postgres), frontend Vitest, `lint:deps`, and the contract test, and reports pass or fail per test
     - _Requirements: 18.7_
-  - [~] 37.2 Block network access in Vitest
+  - [x] 37.2 Block network access in Vitest
     - Fail any test that calls fetch to a real Gemini or Supabase host and report which test did
     - _Requirements: 18.6, 18.20_
   - [ ]* 37.3 Fill API test gaps
@@ -564,33 +564,33 @@ Conventions used in this plan:
     - Script that fails when the gzipped production bundle exceeds 1 MB excluding Tone.js; local-Docker timing test for fetching and saving a 5,000-note Project at the 95th percentile under 200 ms
     - _Requirements: 16.7, 16.9_
 
-- [~] 38. Checkpoint - Day 15 complete
+- [x] 38. Checkpoint - Day 15 complete
   - Run the full test suite with the single command. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 16 (Day 16): Demo, documentation and polish
 
 - [ ] 39. Demo project, README and UX polish
-  - [~] 39.1 Create the demo Project and the seed command
+  - [x] 39.1 Create the demo Project and the seed command
     - Bundled demo JSON with a drum Track and a chords Track and no bass Track, `python -m app.seed` storing it for a chosen dev user, an "Open demo" button that copies the bundled demo into the signed-in user's account through `POST /projects`
     - _Requirements: 15.7, 18.15_
-  - [~] 39.2 Create the starter Project and the guided hint
+  - [x] 39.2 Create the starter Project and the guided hint
     - When no Projects exist, create and open a starter Project and show the 4-step hint, dismissible, not shown again until a new session with no Projects
     - _Requirements: 15.2, 15.3, 15.10_
-  - [~] 39.3 Finish single-screen layout and error messaging
+  - [x] 39.3 Finish single-screen layout and error messaging
     - Fit transport, controls, Track list with mixer, editor and co-producer panel on one screen at 1280 by 720, plain-language errors within 1 second that keep Project data unchanged, supported browsers noted
     - _Requirements: 15.1, 15.5, 15.8, 16.5, 16.11_
-  - [~] 39.4 Write `docs/glossary.md`
+  - [x] 39.4 Write `docs/glossary.md`
     - Include every term of the audio glossary in the design (tick, Transport, lookahead scheduling, pitch class, diatonic) and the requirements glossary terms, each with its definition
     - _Requirements: 18.5_
-  - [~] 39.5 Write the README
+  - [x] 39.5 Write the README
     - Setup steps for Docker Compose, creating and configuring the Supabase project (including enabling anonymous sign-ins and the note that CAPTCHA is P1 and the AI daily cap protects the Gemini quota), the seed command, test commands, Supabase pooler versus direct connection guidance for migrations, free-tier pause and resume note, cold-start note, architecture summary (frontend, Backend_API, Database, Supabase_Auth, AI_Orchestrator, fallback behavior), and a pointer to `.env.example`
     - _Requirements: 24.1, 24.4, 20.9, 21.24, 17.10, 23.2_
-  - [~] 39.6 [USER] Rehearse the demo and record performance
+  - [ ] 39.6 [USER] Rehearse the demo and record performance
     - Run the 3-minute demo flow with the demo Project, listen to a drum loop plus bass for sync, record a 500-note playback on your laptop to check frame rate and playhead accuracy, and wake the Supabase project before a live demo
     - This task is done by the user, not the agent
     - _Requirements: 15.7, 16.2, 16.3, 5.7_
 
-- [~] 40. Checkpoint - Day 16 complete (all P0 work done)
+- [ ] 40. Checkpoint - Day 16 complete (all P0 work done)
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 17 (Days 17 to 18): P1 items, only after every P0 item works
@@ -695,20 +695,20 @@ Conventions used in this plan:
     - Static host for the frontend, container host for the API, CORS for the deployed origin, migration steps against Supabase, RLS check after migration, demo URL placeholder, pause and resume note
     - _Requirements: 23.1, 23.2, 23.3, 23.4, 23.5_
 
-- [~] 52. Checkpoint - P1 work complete
+- [ ] 52. Checkpoint - P1 work complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Final documentation
 
 - [ ] 53. Project documentation requested by the user
-  - [~] 53.1 Write `docs/PROJECT_OVERVIEW.md`
+  - [ ] 53.1 Write `docs/PROJECT_OVERVIEW.md`
     - Cover product vision, target users, the problem, features, MVP boundaries (what is out of scope), and future direction
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.10_
-  - [~] 53.2 Write `docs/ARCHITECTURE_OVERVIEW.md`
+  - [ ] 53.2 Write `docs/ARCHITECTURE_OVERVIEW.md`
     - Concise developer reference: frontend module boundaries and dependency rules, Backend_API layers, data model and RLS, auth flow, AI pipeline and fallback, testing approach and shared vectors
     - _Requirements: 14.9, 24.4_
 
-- [~] 54. Final checkpoint - Ensure all tests pass
+- [ ] 54. Final checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

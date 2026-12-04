@@ -22,7 +22,10 @@ def _lazy(module: str, factory: str, label: str) -> Callable[[Any], AiProvider]:
         except ModuleNotFoundError as exc:
             if exc.name == module:
                 raise ProviderConfigError(f"AI provider '{label}' is not implemented yet ({module} is missing)") from exc
-            raise
+            raise ProviderConfigError(f"AI provider '{label}' needs the missing module '{exc.name}'") from exc
+        except ImportError as exc:
+            # Only the module name is reported; the original error stays in __cause__ for debugging.
+            raise ProviderConfigError(f"AI provider '{label}' could not be imported ({exc.name or module})") from exc
         return getattr(mod, factory)(settings)
 
     return build

@@ -3,7 +3,7 @@
 // playback never call it (Req 8.12). The panel talks to the Backend_API through aiClient only
 // (Req 8.13) and never waits on the network for playback or editing (Req 8.14).
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AiCancelledError, recommend } from '../../api/aiClient';
+import { AiCancelledError, RequestInProgressError, recommend, refine } from '../../api/aiClient';
 import { useSession } from '../../auth/useSession';
 import { getAudioRuntime } from '../../audio/audioRuntime';
 import { createDecision, newDecision } from '../../api/decisionsClient';
@@ -18,7 +18,15 @@ import { DataDisclosureDialog } from './DataDisclosureDialog';
 import { DecisionMemory } from './DecisionMemory';
 import { SuggestionList } from './SuggestionList';
 import { useDecisions } from './useDecisions';
-import { acceptConfirmation, describeAiFailure, layerWords, noticeText, providerLabel, rateLimitMessage } from './aiMessages';
+import {
+  REFINE_IN_PROGRESS_MESSAGE,
+  acceptConfirmation,
+  describeAiFailure,
+  layerWords,
+  noticeText,
+  providerLabel,
+  rateLimitMessage,
+} from './aiMessages';
 import { isDisclosureConfirmed, rememberDisclosureConfirmed } from './disclosure';
 import './coproducer.css';
 
@@ -54,6 +62,8 @@ export function CoProducerPanel({ onSave }: Props) {
   const [memoryKey, setMemoryKey] = useState(0);
   const decisions = useDecisions(projectId, memoryKey);
   const abortRef = useRef<AbortController | null>(null);
+  const refineAbortRef = useRef<AbortController | null>(null);
+  const [refineNotices, setRefineNotices] = useState<string[]>([]);
   const previewedRef = useRef(false);
 
   // The confirmation text disappears after a few seconds. UI text only; it schedules no audio.
@@ -87,6 +97,7 @@ export function CoProducerPanel({ onSave }: Props) {
     () => () => {
       abortRef.current?.abort();
       abortRef.current = null;
+      refineAbortRef.current?.abort();
       if (previewedRef.current) {
         previewedRef.current = false;
         try {
@@ -118,6 +129,7 @@ export function CoProducerPanel({ onSave }: Props) {
     setConfirmation(null);
     setFailure(null);
     setWait(null);
+    setRefineNotices([]);
     try {
       const response = await recommend(meta.projectId, built.snapshot, { signal: controller.signal });
       if (abortRef.current !== controller) return;
@@ -194,7 +206,7 @@ export function CoProducerPanel({ onSave }: Props) {
     if (unsaved) await saveDecision(unsaved.projectId, unsaved.decision);
   };
 
-  const record = (s: Suggestion, outcome: 'accepted' | 'rejected') => {
+  const record = (s: Suggestion, outcome: 'accepted' | 'rejected' | 'refined') => {
     const pid = getState().meta.projectId;
     if (pid === null) return;
     const decision = newDecision({
@@ -212,6 +224,32 @@ export function CoProducerPanel({ onSave }: Props) {
   const removeSuggestion = (id: string) => {
     const store = suggestionsStore.getState();
     store.setSuggestions(store.suggestions.filter((x) => x.id !== id));
+  };
+
+  // Refine one card. Resolves to null on success (the card is replaced) or to a plain error message.
+  const refineSuggestion = async (s: Suggestion, instruction: string): Promise<string | null> => {
+    const pid = getState().meta.projectId;
+    if (pid === null) return 'Save the project first.';
+    const built = buildValidatedSnapshot(getState().doc);
+    if (!built.ok) return built.error.message; // nothing is sent
+    const controller = new AbortController();
+    refineAbortRef.current = controller;
+    try {
+      const response = await refine(pid, built.snapshot, s, instruction, { signal: controller.signal });
+      if (response.suggestions.length === 0) return 'The co-producer had no new idea. Try different words.';
+      stopPreview();
+      const store = suggestionsStore.getState();
+      store.setSuggestions(store.suggestions.flatMap((x) => (x.id === s.id ? response.suggestions : [x])));
+      setRefineNotices(response.notices.map(noticeText));
+      record(s, 'refined'); // base suggestion; a failed save only shows the retry notice (Req 9.1)
+      return null;
+    } catch (e) {
+      if (e instanceof AiCancelledError || controller.signal.aborted) return null;
+      if (e instanceof RequestInProgressError) return REFINE_IN_PROGRESS_MESSAGE;
+      return describeAiFailure(e).message;
+    } finally {
+      if (refineAbortRef.current === controller) refineAbortRef.current = null;
+    }
   };
 
   const accept = (s: Suggestion) => {
@@ -267,7 +305,7 @@ export function CoProducerPanel({ onSave }: Props) {
           </button>
           {loading && (
             <span role="status" className="coproducer-loading">
-              Thinking about your song...{' '}
+              Thinking about your song... This can take a minute or two.{' '}
               <button type="button" onClick={cancel}>
                 Cancel
               </button>
@@ -303,6 +341,12 @@ export function CoProducerPanel({ onSave }: Props) {
         </div>
       )}
 
+      {refineNotices.map((t) => (
+        <p key={`-${t}`} role="status" className="coproducer-notice">
+          {t}
+        </p>
+      ))}
+
       {confirmation && (
         <p role="status" aria-live="polite">
           {confirmation}
@@ -325,6 +369,7 @@ export function CoProducerPanel({ onSave }: Props) {
         onStopPreview={stopPreview}
         onAccept={accept}
         onReject={reject}
+        onRefine={refineSuggestion}
         decisions={decisions.records ?? []}
       />
 

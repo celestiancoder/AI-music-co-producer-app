@@ -22,8 +22,6 @@ API keys, tokens, or project contents.
 from __future__ import annotations
 
 import datetime as dt
-import hashlib
-import json
 import logging
 import time
 import uuid
@@ -36,13 +34,14 @@ from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from app.ai import inflight
+from app.ai.cache import ResponseCache, build_cache_key
 from app.ai.mapping import (
     draft_to_llm_note,
     llm_drums_to_pattern,
     llm_notes_to_drafts,
     new_suggestion_id,
 )
-from app.ai.providers.base import AiProvider, ProviderError, ProviderResult
+from app.ai.providers.base import AiProvider, ProviderError, ProviderResult, validation_details
 from app.ai import memory_rules
 from app.ai.providers.rule_based import layer_from_instruction, suggestion_feature_keys
 from app.ai.quota import check_quota
@@ -75,7 +74,7 @@ from app.schemas.ai import (
 logger = logging.getLogger("app.ai.orchestrator")
 
 MAX_SUGGESTIONS = 3
-# A retry is only worth taking when the first call finished this fast (design.md, 30 s budget).
+# A retry is only worth taking when the first call finished this fast (Req 22.5; design.md assumed a 30 s budget, now AI_TIMEOUT_SECONDS).
 RETRY_WINDOW_SECONDS = 5.0
 # Causes where a second call to the same provider would not help.
 NO_RETRY_CAUSES = frozenset(
@@ -155,6 +154,7 @@ class AiOrchestrator:
         self._clock = clock
         self._id_factory = id_factory
         self._timer = timer
+        self._cache = ResponseCache(session, settings.ai_cache_ttl_seconds)
 
     # ------------------------------------------------------------------ public API
 
@@ -219,7 +219,7 @@ class AiOrchestrator:
         key = self._cache_key(kind, inp, memory)
 
         if not bypass_cache:
-            cached = self._read_cache(key, now)
+            cached = self._cache.get(key, now)
             if cached is not None:
                 request_id = self._write_log(
                     user, project_id, kind, outcome="cache_hit", started=started, now=now,
@@ -227,8 +227,15 @@ class AiOrchestrator:
                     cache_hit=True,
                 )
                 notices = [*cached.notices, AiNotice(code="cache_hit", cause=None, message=CACHE_HIT_MESSAGE)]
-                self._log_event(request_id, "cache_hit", cached.provider, started)
+                self._log_event(
+                    request_id, "cache_hit", cached.provider, started, model=cached.model,
+                    prompt_version=cached.prompt_version,
+                )
                 return cached.model_copy(update={"request_id": request_id, "notices": notices})
+
+        # End the read transaction so the DB connection goes back to the pool during the long Gemini
+        # call (up to AI_TIMEOUT_SECONDS). Nothing is pending here; the session keeps working after.
+        self._session.commit()
 
         run = _Run()
         try:
@@ -259,10 +266,14 @@ class AiOrchestrator:
             prompt_version=prompt_version, target_layer=run.target_layer, suggestions=suggestions,
             notices=self._notices(run),
         )
-        self._log_event(request_id, outcome, run.provider_name, started, run.fallback_cause)
+        self._log_event(
+            request_id, outcome, run.provider_name, started, run.fallback_cause, model=run.model,
+            prompt_version=self._settings.prompt_version if run.primary_called else None,
+            input_tokens=run.input_tokens, output_tokens=run.output_tokens,
+        )
         # A fallback answer is not cached, so the next request tries the real provider again.
         if outcome == "ok":
-            self._write_cache(key, response, now)
+            self._cache.put(key, response, now)
         return response
 
     # ------------------------------------------------------------------ input and cache key
@@ -293,38 +304,10 @@ class AiOrchestrator:
         )
 
     def _cache_key(self, kind: str, inp: LlmInput, memory: DecisionMemorySummary) -> str:
-        """SHA-256 of canonical JSON. Refinement covers the instruction and the base pattern."""
-        payload = {
-            "task": kind,
-            "snapshot": inp.snapshot.model_dump(mode="json", by_alias=True),
-            "memory": memory.model_dump(mode="json", by_alias=True),
-            "refinement": inp.refinement.model_dump(mode="json", by_alias=True) if inp.refinement else None,
-            "forcedLayer": inp.constraints.forced_layer,
-            "promptVersion": self._settings.prompt_version,
-            "provider": self._primary.name,
-        }
-        text = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
-        return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-    def _read_cache(self, key: str, now: dt.datetime) -> AiRecommendResponse | None:
-        raw = ai_cache.get(self._session, key, now)
-        if raw is None:
-            return None
-        try:
-            return AiRecommendResponse.model_validate(raw)
-        except ValidationError:
-            return None  # a stale or corrupt entry is just a miss
-
-    def _write_cache(self, key: str, response: AiRecommendResponse, now: dt.datetime) -> None:
-        try:
-            ai_cache.put(
-                self._session, key, response.model_dump(mode="json", by_alias=True),
-                now=now, ttl_seconds=self._settings.ai_cache_ttl_seconds,
-            )
-        except Exception:
-            # The answer is already good. A cache write problem must not fail the request.
-            logger.warning("ai cache write failed", exc_info=True)
-
+        model = getattr(self._primary, "model", None) or self._settings.gemini_model
+        return build_cache_key(
+            kind, inp, memory, prompt_version=self._settings.prompt_version, model=f"{self._primary.name}:{model}"
+        )
     # ------------------------------------------------------------------ generation
 
     def _generate(
@@ -368,7 +351,10 @@ class AiOrchestrator:
         first_started = self._timer()
         cause: FallbackCause = FallbackCause.schema_invalid
         for attempt in (1, 2):
-            found = self._attempt(self._primary, inp, rules, run, attempt, timeout)
+            # The retry only gets what is left, so both calls together stay within AI_TIMEOUT_SECONDS
+            # and the browser's limit (AI_TIMEOUT_SECONDS + 10 s) still leaves room for the rule-based fallback.
+            budget = timeout if attempt == 1 else max(1.0, timeout - (self._timer() - first_started))
+            found = self._attempt(self._primary, inp, rules, run, attempt, budget)
             if found is None:
                 run.provider_name = self._primary.name
                 return None
@@ -387,11 +373,17 @@ class AiOrchestrator:
         try:
             result = provider.generate(inp, timeout_s=timeout)
         except ProviderError as exc:
-            run.rejections.append({"attempt": attempt, "provider": provider.name, "error": exc.cause.value})
+            entry: dict[str, Any] = {"attempt": attempt, "provider": provider.name, "error": exc.cause.value}
+            if exc.details:
+                entry["details"] = list(exc.details)
+            run.rejections.append(entry)
             return exc.cause
-        except (ValidationError, ValueError):
+        except (ValidationError, ValueError) as exc:
             # Malformed JSON or a body that does not fit LlmOutput. Nothing of it is used.
-            run.rejections.append({"attempt": attempt, "provider": provider.name, "error": "schema_invalid"})
+            entry = {"attempt": attempt, "provider": provider.name, "error": "schema_invalid"}
+            if isinstance(exc, ValidationError):
+                entry["details"] = validation_details(exc)
+            run.rejections.append(entry)
             return FallbackCause.schema_invalid
         except Exception:
             logger.exception("provider %s crashed", provider.name)
@@ -508,6 +500,11 @@ class AiOrchestrator:
     def _log_event(
         self, request_id: uuid.UUID, outcome: str, provider: str, started: float,
         cause: FallbackCause | None = None,
+        *,
+        model: str | None = None,
+        prompt_version: str | None = None,
+        input_tokens: int | None = None,
+        output_tokens: int | None = None,
     ) -> None:
         """Structured log line. Only ids, names and numbers, never content, keys or tokens."""
         logger.info(
@@ -515,6 +512,9 @@ class AiOrchestrator:
             extra={
                 "request_id": str(request_id), "outcome": outcome, "provider": provider,
                 "fallback_cause": cause.value if cause else None,
+                "model": model, "prompt_version": prompt_version,
+                # Token counts sit under a neutral name: the redactor drops any key containing "token".
+                "llm_usage": {"input": input_tokens, "output": output_tokens},
                 "latency_ms": int((self._timer() - started) * 1000),
             },
         )

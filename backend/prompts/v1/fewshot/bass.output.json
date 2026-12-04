@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "targetLayer": "bass",
+  "suggestions": [
+    {
+      "layer": "bass",
+      "title": "Simple root-note bass",
+      "plainDescription": "Two low notes per bar that follow the chord names and lock in with the kick.",
+      "rationale": "Bass is missing in your A minor loop at 90 BPM. You rejected busy bass lines before, so this keeps to two low notes per bar following Am, F, C and G.",
+      "citedDecisionIds": [
+        "3f2b8c1e-5a4d-4e7b-9c1a-0d6e2f4b7a11"
+      ],
+      "notes": [
+        {
+          "pitch": 45,
+          "startStep": 0,
+          "lengthSteps": 8,
+          "velocity": 92
+        },
+        {
+          "pitch": 45,
+          "startStep": 10,
+          "lengthSteps": 4,
+          "velocity": 92
+        },
+        {
+          "pitch": 41,
+          "startStep": 16,
+          "lengthSteps": 8,
+          "velocity": 92
+        },
+        {
+          "pitch": 41,
+          "startStep": 26,
+          "lengthSteps": 4,
+          "velocity": 92
+        },
+        {
+          "pitch": 48,
+          "startStep": 32,
+          "lengthSteps": 8,
+          "velocity": 92
+        },
+        {
+          "pitch": 48,
+          "startStep": 42,
+          "lengthSteps": 4,
+          "velocity": 92
+        },
+        {
+          "pitch": 43,
+          "startStep": 48,
+          "lengthSteps": 8,
+          "velocity": 92
+        },
+        {
+          "pitch": 43,
+          "startStep": 58,
+          "lengthSteps": 4,
+          "velocity": 92
+        }
+      ],
+      "drumSteps": null
+    },
+    {
+      "layer": "bass",
+      "title": "Slow held bass notes",
+      "plainDescription": "One long low note on each chord, giving the loop a calm foundation.",
+      "rationale": "Your chord track already moves every bar in A minor, so one long bass note per chord adds weight without adding busyness.",
+      "citedDecisionIds": [],
+      "notes": [
+        {
+          "pitch": 45,
+          "startStep": 0,
+          "lengthSteps": 16,
+          "velocity": 85
+        },
+        {
+          "pitch": 41,
+          "startStep": 16,
+          "lengthSteps": 16,
+          "velocity": 85
+        },
+        {
+          "pitch": 48,
+          "startStep": 32,
+          "lengthSteps": 16,
+          "velocity": 85
+        },
+        {
+          "pitch": 43,
+          "startStep": 48,
+          "lengthSteps": 16,
+          "velocity": 85
+        }
+      ],
+      "drumSteps": null
+    }
+  ]
+}

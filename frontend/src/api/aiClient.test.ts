@@ -2,13 +2,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CompositionSnapshot } from '../domain/types';
 import {
+  AI_TIMEOUT_MS,
   AiCancelledError,
   AiTimeoutError,
   AiUnavailableError,
   MemoryExhaustedError,
   RateLimitedError,
   RequestInProgressError,
+  feedback,
   recommend,
+  refine,
 } from './aiClient';
 import { AuthExpiredError, createApiClient, type AuthLike } from './client';
 import { clearDecisions, createDecision, listDecisions, newDecision } from './decisionsClient';
@@ -136,7 +139,7 @@ describe('recommend', () => {
     await expect(recommend(PID, snapshot, { client })).rejects.toBeInstanceOf(AuthExpiredError);
   });
 
-  it('times out after 30 seconds and aborts the fetch', async () => {
+  it('times out after AI_TIMEOUT_MS and aborts the fetch', async () => {
     vi.useFakeTimers();
     let aborted = false;
     const { client } = setup(
@@ -149,7 +152,7 @@ describe('recommend', () => {
         }),
     );
     const p = recommend(PID, snapshot, { client }).catch((e: unknown) => e);
-    await vi.advanceTimersByTimeAsync(29_999);
+    await vi.advanceTimersByTimeAsync(AI_TIMEOUT_MS - 1);
     expect(aborted).toBe(false);
     await vi.advanceTimersByTimeAsync(2);
     expect(await p).toBeInstanceOf(AiTimeoutError);
@@ -249,5 +252,47 @@ describe('decisionsClient', () => {
     const { client, spy } = setup(async () => new Response(null, { status: 204 }));
     await expect(clearDecisions(PID, client)).resolves.toBeUndefined();
     expect(spy.mock.calls[0]![0].method).toBe('DELETE');
+  });
+});
+
+describe('refine (Req 8.7, 22.8)', () => {
+  it('posts snapshot, base suggestion and instruction, then maps the response', async () => {
+    const { client, spy } = setup(async () => json(200, wireResponse));
+    const base = (await recommend(PID, snapshot, { client })).suggestions[0]!;
+    const r = await refine(PID, snapshot, base, 'make it simpler', { client });
+    expect(r.suggestions).toHaveLength(2);
+    const req = spy.mock.calls[1]![0];
+    expect(req.url).toBe(`http://x/api/v1/projects/${PID}/ai/refine`);
+    expect(await req.json()).toMatchObject({
+      instruction: 'make it simpler',
+      baseSuggestion: { id: 's1', layer: 'drums' },
+      snapshot: { bpm: 120 },
+    });
+  });
+  it('maps a 422 to an ApiRequestError and a 429 request_in_progress to its typed error', async () => {
+    const { client } = setup(async () => json(422, err('validation_error')));
+    const base = (await recommend(PID, snapshot, { client: setup(async () => json(200, wireResponse)).client }))
+      .suggestions[0]!;
+    await expect(refine(PID, snapshot, base, 'x'.repeat(201), { client })).rejects.toMatchObject({
+      name: 'ApiRequestError',
+    });
+    const busy = setup(async () => json(429, err('request_in_progress')));
+    await expect(refine(PID, snapshot, base, 'busier', { client: busy.client })).rejects.toBeInstanceOf(
+      RequestInProgressError,
+    );
+  });
+});
+
+describe('feedback (Req 20.2)', () => {
+  it('posts the rating and resolves on 204', async () => {
+    const { client, spy } = setup(async () => new Response(null, { status: 204 }));
+    await expect(feedback(PID, 'r1', 's1', 'up', { client })).resolves.toBeUndefined();
+    const req = spy.mock.calls[0]![0];
+    expect(req.url).toBe(`http://x/api/v1/projects/${PID}/ai/feedback`);
+    expect(await req.json()).toEqual({ requestId: 'r1', suggestionId: 's1', rating: 'up' });
+  });
+  it('maps a 404 to NotFoundError', async () => {
+    const { client } = setup(async () => json(404, err('not_found')));
+    await expect(feedback(PID, 'r1', 's1', 'down', { client })).rejects.toBeInstanceOf(NotFoundError);
   });
 });

@@ -9,6 +9,7 @@ interface HintStepsProps {
 export function HintSteps({ onDismiss }: HintStepsProps) {
   return (
     <section className="hint-steps" aria-label="Getting started">
+      <h2>How to get started</h2>
       <ol>
         {HINT_STEPS.map((step) => (
           <li key={step}>{step}</li>

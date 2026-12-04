@@ -16,7 +16,13 @@ export function ProjectBar({ storage }: Props) {
   const ui = useSaveUi(controller);
   const dirty = useDirty();
   const [listOpen, setListOpen] = useState(false);
+  const [demoConfirm, setDemoConfirm] = useState(false);
   useBeforeUnloadWarning(dirty);
+
+  const requestDemo = () => {
+    if (dirty) setDemoConfirm(true);
+    else void controller.openDemo();
+  };
 
   const saving = ui.phase === 'saving';
   const retry = ui.phase === 'failed' || ui.phase === 'unavailable';
@@ -32,6 +38,28 @@ export function ProjectBar({ storage }: Props) {
       <button type="button" onClick={() => setListOpen(true)}>
         Projects
       </button>
+      <button type="button" onClick={requestDemo} disabled={saving}>
+        Open demo
+      </button>
+      {demoConfirm && (
+        <Modal role="alertdialog" label="Please confirm" onEscape={() => setDemoConfirm(false)}>
+          <p>You have unsaved changes. Open the demo and lose them?</p>
+          <div className="modal-actions">
+            <button type="button" onClick={() => setDemoConfirm(false)} autoFocus>
+              Keep it
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDemoConfirm(false);
+                void controller.openDemo();
+              }}
+            >
+              Open anyway
+            </button>
+          </div>
+        </Modal>
+      )}
       {ui.message && ui.phase !== 'conflict' && (
         <p role="alert" className="project-notice">
           {ui.message}{' '}

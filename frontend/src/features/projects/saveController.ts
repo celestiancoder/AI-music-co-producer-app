@@ -11,9 +11,12 @@ import {
   NotFoundError,
   type StorageAdapter,
 } from '../../api/storageAdapter';
+import { createDemoDocument, DEMO_PROJECT_NAME } from '../../domain/demoProject';
 import { PROJECT_NAME_MAX } from '../../domain/validation';
 import { loadProject, markSaved, newProject, renameProject } from '../../store/actions';
-import { getState } from '../../store/projectStore';
+import { createDefaultDocument, getState } from '../../store/projectStore';
+
+export const STARTER_PROJECT_NAME = 'My first song';
 
 export type SavePhase = 'idle' | 'saving' | 'failed' | 'unavailable' | 'conflict';
 
@@ -69,6 +72,10 @@ export interface SaveController {
   reloadServerVersion(): Promise<void>;
   /** Loads a stored project. On any error nothing is loaded and stored data is untouched. */
   open(id: string): Promise<boolean>;
+  /** Copies the bundled demo into the user's account (POST /projects) and opens it. */
+  openDemo(): Promise<boolean>;
+  /** Creates the starter project (default document) with POST /projects and opens it (Req 15.2). */
+  openStarter(): Promise<boolean>;
   /** Starts a fresh project. */
   startNew(): void;
   dismiss(): void;
@@ -195,6 +202,57 @@ export function createSaveController(adapter: StorageAdapter): SaveController {
     }
   }
 
+  async function openDemo(): Promise<boolean> {
+    if (busy) return false;
+    busy = true;
+    set({ phase: 'saving', message: null, authExpired: false });
+    try {
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const name = attempt === 0 ? DEMO_PROJECT_NAME : copyName(DEMO_PROJECT_NAME, attempt);
+        try {
+          const stored = await adapter.create(name, createDemoDocument());
+          const result = loadProject(stored);
+          if (!result.ok) {
+            set({ ...IDLE, message: describeError(new InvalidDocumentError(result.error.message)) });
+            return false;
+          }
+          set(IDLE);
+          return true;
+        } catch (e) {
+          if (!(e instanceof NameConflictError)) throw e;
+        }
+      }
+      set({ ...IDLE, message: 'Could not open the demo. Please rename your existing demo project and try again.' });
+      return false;
+    } catch (e) {
+      set({ ...IDLE, message: describeError(e, 'open'), authExpired: e instanceof AuthExpiredError });
+      return false;
+    } finally {
+      busy = false;
+    }
+  }
+
+  async function openStarter(): Promise<boolean> {
+    if (busy) return false;
+    busy = true;
+    set({ phase: 'saving', message: null, authExpired: false });
+    try {
+      const stored = await adapter.create(STARTER_PROJECT_NAME, createDefaultDocument());
+      const result = loadProject(stored);
+      if (!result.ok) {
+        set({ ...IDLE, message: describeError(new InvalidDocumentError(result.error.message)) });
+        return false;
+      }
+      set(IDLE);
+      return true;
+    } catch (e) {
+      fail(e);
+      return false;
+    } finally {
+      busy = false;
+    }
+  }
+
   return {
     getSnapshot: () => state,
     subscribe(listener) {
@@ -205,6 +263,8 @@ export function createSaveController(adapter: StorageAdapter): SaveController {
     saveAsCopy,
     reloadServerVersion,
     open,
+    openDemo,
+    openStarter,
     startNew() {
       newProject();
       set(IDLE);

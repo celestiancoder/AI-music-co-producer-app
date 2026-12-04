@@ -6,6 +6,7 @@ The socket blocker from pytest.ini stays on, so any network call would fail thes
 """
 from __future__ import annotations
 
+import re
 import itertools
 from types import SimpleNamespace
 from typing import Any
@@ -280,7 +281,16 @@ def test_rationale_cites_a_snapshot_value() -> None:
                                    chords=[["D#m"]] * 4))
     for s in run(inp):
         assert "97 BPM" in s.rationale and "D#" in s.rationale and "minor" in s.rationale
-    assert any("your chords track" in s.rationale.lower() for s in run(inp))
+
+
+def test_rationale_does_not_name_another_track_as_the_target() -> None:
+    """Every layer: "<other layer> track" must not appear as the thing being changed."""
+    for present in SCENARIOS.values():
+        for forced in ("drums", "chords", "bass", "melody"):
+            inp = make_input(snapshot_dict(present=present, chords=[["C"]] * 4))
+            inp.constraints.forced_layer = forced  # type: ignore[assignment]
+            for s in run(inp):
+                assert not re.search(r"\b(drums?|chords?|bass|melody|lead)\s+track\b", s.rationale, re.I), s.rationale
 
 
 def test_is_deterministic_and_input_is_not_mutated() -> None:

@@ -135,11 +135,8 @@ def _scale_label(scale: str) -> str:
 
 
 def _song_phrase(snapshot: CompositionSnapshot, layer: str) -> str:
-    """'your chords track' when a track of another layer exists, otherwise 'your song'."""
-    present = {("melody" if t.type == "lead" else t.type) for t in snapshot.tracks if t.note_count > 0}
-    for kind in ("chords", "drums", "bass", "melody"):
-        if kind in present and kind != layer:
-            return f"your {kind} track"
+    """Always "your song". Naming another existing track ("your bass track") read as if that track
+    were the one being changed, e.g. "add motion to your bass track" for a chords suggestion."""
     return "your song"
 
 

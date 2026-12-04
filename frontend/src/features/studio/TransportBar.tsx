@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getAudioRuntime } from '../../audio/audioRuntime';
 
+const SOUND_PROBLEM = 'Sound could not start. Your song is safe, and you can keep editing.';
+
 type TransportState = 'stopped' | 'playing' | 'paused';
 
 /** True when the key press belongs to something the user is typing in. */
@@ -20,25 +22,37 @@ export function TransportBar() {
   }, [state]);
 
   const play = useCallback(async () => {
-    const { engine } = getAudioRuntime();
-    const result = await engine.start();
-    if (!result.ok) {
-      setError(result.message);
-      return;
+    try {
+      const { engine } = getAudioRuntime();
+      const result = await engine.start();
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+      setError(null);
+      engine.play();
+      setState('playing');
+    } catch {
+      setError(SOUND_PROBLEM);
     }
-    setError(null);
-    engine.play();
-    setState('playing');
   }, []);
 
   const pause = useCallback(() => {
-    getAudioRuntime().engine.pause();
-    setState('paused');
+    try {
+      getAudioRuntime().engine.pause();
+      setState('paused');
+    } catch {
+      setError(SOUND_PROBLEM);
+    }
   }, []);
 
   const stop = useCallback(() => {
-    getAudioRuntime().engine.stop();
-    setState('stopped');
+    try {
+      getAudioRuntime().engine.stop();
+      setState('stopped');
+    } catch {
+      setError(SOUND_PROBLEM);
+    }
   }, []);
 
   useEffect(() => {

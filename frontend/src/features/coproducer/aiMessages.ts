@@ -8,7 +8,7 @@ import {
   RateLimitedError,
   RequestInProgressError,
 } from '../../api/aiClient';
-import type { Layer, Notice, Provider } from '../../domain/types';
+import type { FallbackCause, Layer, Notice, Provider } from '../../domain/types';
 
 export const MEMORY_EXHAUSTED_MESSAGE =
   'Your past choices rule out every idea for this layer. Clear decision memory or try another layer.';
@@ -51,11 +51,23 @@ const LAYER_WORDS: Record<Layer, string> = {
 };
 export const layerWords = (l: Layer): string => LAYER_WORDS[l];
 
+const FALLBACK_CAUSE_TEXT: Record<FallbackCause, string> = {
+  network_error: 'Reason: the AI service could not be reached.',
+  rate_limited: 'Reason: the AI service is busy right now.',
+  timeout: 'Reason: the AI service took too long.',
+  schema_invalid: 'Reason: the AI answer was not in a usable form.',
+  safety_block: 'Reason: the AI service declined this request.',
+  empty_candidates: 'Reason: the AI service had no ideas to offer.',
+};
+
+export const REFINE_IN_PROGRESS_MESSAGE =
+  'The co-producer is still working on your last request. Please wait a moment, then try again.';
+
 /** Fixed wording per notice code. The server's own message text is not shown. */
 export function noticeText(n: Notice): string {
   switch (n.code) {
     case 'fallback':
-      return 'The AI helper could not answer, so these ideas came from the built-in helper.';
+      return `The AI helper could not answer, so these ideas came from the built-in helper.${n.cause ? ` ${FALLBACK_CAUSE_TEXT[n.cause]}` : ''}`;
     case 'suggestion_discarded':
       return 'Some ideas were left out because they did not fit your song.';
     case 'cache_hit':

@@ -101,11 +101,10 @@ describe('SuggestionCard', () => {
     expect(refine).toHaveTextContent('Coming soon');
   });
 
-  it('enables Refine when a handler is passed', () => {
-    const onRefine = vi.fn();
-    setup({ onRefine });
+  it('opens the inline refine field when a handler is passed', () => {
+    setup({ onRefine: vi.fn() });
     fireEvent.click(screen.getByRole('button', { name: 'Refine' }));
-    expect(onRefine).toHaveBeenCalledWith(suggestion);
+    expect(screen.getByLabelText('How should this idea change?')).toBeInTheDocument();
   });
 
   it('shows no raw pitch or tick numbers in its visible text', () => {

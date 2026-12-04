@@ -1,5 +1,5 @@
 // AI client (Req 8.1, 8.10, 8.11, 8.13). Calls the server's recommend endpoint only. The browser
-// never talks to Gemini and never sees a Gemini key. One overall 30 s timeout covers the server's
+// never talks to Gemini and never sees a Gemini key. One overall timeout (AI_TIMEOUT_MS) covers the server's
 // own retry and fallback; the UI's Cancel button aborts the HTTP request through `signal`.
 import type {
   AiRecommendResponse,
@@ -15,8 +15,12 @@ import { StorageError, call, need, type HttpFailure } from './httpCall';
 export { AuthExpiredError } from './client';
 export { ApiRequestError, NetworkError, NotFoundError } from './httpCall';
 
-/** Overall client timeout for one AI request. */
-export const AI_TIMEOUT_MS = 30_000;
+/**
+ * Overall client timeout for one AI request. It must stay above the server's AI_TIMEOUT_SECONDS
+ * (backend default 1000 s) plus the rule-based fallback, so the server answers first. Keep it at
+ * least 10 s higher than AI_TIMEOUT_SECONDS.
+ */
+export const AI_TIMEOUT_MS = 1_010_000;
 
 // ---- Typed errors ----------------------------------------------------------------------------
 
@@ -61,7 +65,7 @@ export class MemoryExhaustedError extends AiError {
   }
 }
 
-/** The request took longer than the client timeout (30 s). */
+/** The request took longer than the client timeout (AI_TIMEOUT_MS). */
 export class AiTimeoutError extends AiError {
   constructor(message = 'The AI took too long to answer. Please try again.') {
     super(message);
@@ -152,7 +156,7 @@ export interface RecommendOptions {
   client?: ApiClient;
 }
 
-/** Runs `run` with a signal that fires on the 30 s timeout or when the caller aborts. */
+/** Runs `run` with a signal that fires on the AI_TIMEOUT_MS timeout or when the caller aborts. */
 async function withAbort<T>(
   options: Pick<RecommendOptions, 'signal' | 'timeoutMs'>,
   run: (signal: AbortSignal) => Promise<T>,
@@ -206,17 +210,52 @@ export async function recommend(
 }
 
 /**
- * TODO(task 35.1): the refine route is not in the generated schema yet. Once `npm run gen:api`
- * includes `POST /api/v1/projects/{project_id}/ai/refine`, implement this like `recommend`.
+ * Asks the server to adjust one suggestion by a short instruction (1 to 200 characters).
+ * The server keeps the base suggestion's layer unless the instruction names another layer.
  */
-/* eslint-disable @typescript-eslint/no-unused-vars -- stub keeps the final signature */
-export function refine(
-  _projectId: string,
-  _snapshot: CompositionSnapshot,
-  _baseSuggestion: Suggestion,
-  _instruction: string,
-  _options: RecommendOptions = {},
+export async function refine(
+  projectId: string,
+  snapshot: CompositionSnapshot,
+  baseSuggestion: Suggestion,
+  instruction: string,
+  options: RecommendOptions = {},
 ): Promise<AiRecommendResponse> {
-  return Promise.reject(new AiError('Refine is not available yet (task 35.1).'));
+  const api = (options.client ? () => options.client as ApiClient : getApiClient)();
+  return withAbort(options, async (signal) => {
+    const data = need(
+      await call(
+        () =>
+          api.POST('/api/v1/projects/{project_id}/ai/refine', {
+            params: { path: { project_id: projectId } },
+            body: {
+              snapshot: snapshot as components['schemas']['CompositionSnapshot'],
+              baseSuggestion: baseSuggestion as components['schemas']['Suggestion'],
+              instruction,
+            },
+            signal,
+          }),
+        aiFailure,
+      ),
+    );
+    return mapResponse(data);
+  });
 }
-/* eslint-enable @typescript-eslint/no-unused-vars */
+
+/** Sends a thumbs up or down for a suggestion. Resolves when the server stores it (204). */
+export async function feedback(
+  projectId: string,
+  requestId: string,
+  suggestionId: string,
+  rating: 'up' | 'down',
+  options: { client?: ApiClient } = {},
+): Promise<void> {
+  const api = (options.client ? () => options.client as ApiClient : getApiClient)();
+  await call(
+    () =>
+      api.POST('/api/v1/projects/{project_id}/ai/feedback', {
+        params: { path: { project_id: projectId } },
+        body: { requestId, suggestionId, rating },
+      }),
+    aiFailure,
+  );
+}

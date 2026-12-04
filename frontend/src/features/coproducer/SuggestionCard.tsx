@@ -1,7 +1,7 @@
 // Suggestion_Card: one suggestion with everything visible at once (Req 8.15 to 8.17, 8.22, 8.23, 15.6, 15.11).
 // All AI text is rendered as React text nodes, never as HTML (Req 17.5).
 // Citations come from stored DecisionRecords passed in as props, never from AI text (Req 11.7).
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { DecisionRecord, Suggestion } from '../../domain/types';
 import { resolveTargetTrack } from '../../store/selectors';
 import { useProjectStore } from '../../store/projectStore';
@@ -17,9 +17,16 @@ export interface SuggestionCardProps {
   onReject(s: Suggestion): void;
   /** Stored records this suggestion cites, already resolved. */
   citations?: DecisionRecord[];
-  /** Wired in task 35.3. Until then the Refine button is disabled. */
-  onRefine?: (s: Suggestion) => void;
+  /**
+   * Sends the refine instruction. Resolves to null on success (the card is then replaced) or to a plain
+   * error message. Without it the Refine button stays disabled.
+   */
+  onRefine?: (s: Suggestion, instruction: string) => Promise<string | null>;
 }
+
+export const REFINE_MIN = 1;
+export const REFINE_MAX = 200;
+export const REFINE_LENGTH_MESSAGE = 'Your instruction must be 1 to 200 characters.';
 
 export function SuggestionCard({
   suggestion: s,
@@ -35,6 +42,25 @@ export function SuggestionCard({
   const loopBars = useProjectStore((st) => st.doc.settings.loop.bars);
   const target = useProjectStore((st) => resolveTargetTrack(st.doc, s.layer));
   const refineReady = onRefine !== undefined;
+  const fieldId = useId();
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState('');
+  const [touched, setTouched] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const length = text.trim().length;
+  const valid = length >= REFINE_MIN && length <= REFINE_MAX;
+
+  const submit = async () => {
+    if (!onRefine || !valid || busy) return;
+    setBusy(true);
+    setError(null);
+    const failure = await onRefine(s, text.trim());
+    // On success the list replaces this card, so only a failure needs to update it. The text stays.
+    setBusy(false);
+    if (failure !== null) setError(failure);
+  };
 
   return (
     <article className="suggestion-card" aria-labelledby={headingId} data-selected={selected || undefined}>
@@ -74,11 +100,43 @@ export function SuggestionCard({
           type="button"
           disabled={!refineReady}
           title={refineReady ? undefined : 'Coming soon'}
-          onClick={() => onRefine?.(s)}
+          aria-expanded={refineReady ? open : undefined}
+          onClick={() => setOpen((o) => !o)}
         >
           Refine{refineReady ? '' : ' (Coming soon)'}
         </button>
       </div>
+      {refineReady && open && (
+        <form
+          className="suggestion-refine"
+          onSubmit={(e) => {
+            e.preventDefault();
+            void submit();
+          }}
+        >
+          <label htmlFor={fieldId}>How should this idea change?</label>
+          <input
+            id={fieldId}
+            type="text"
+            value={text}
+            placeholder="For example: make it simpler"
+            aria-invalid={touched && !valid}
+            disabled={busy}
+            onChange={(e) => {
+              setText(e.target.value);
+              setTouched(true);
+            }}
+          />
+          <button type="submit" disabled={!valid || busy}>
+            Send
+          </button>
+          <p aria-live="polite" className="suggestion-refine-note">
+            {touched && !valid ? REFINE_LENGTH_MESSAGE : ''}
+          </p>
+          {busy && <p role="status">Adjusting this idea...</p>}
+          {error && <p role="alert">{error}</p>}
+        </form>
+      )}
     </article>
   );
 }

@@ -105,6 +105,7 @@ def get_token_verifier(request: Request) -> TokenVerifier:
 
 
 def get_current_user(
+    request: Request,
     authorization: str | None = Header(default=None),
     verifier: TokenVerifier = Depends(get_token_verifier),
 ) -> AuthUser:
@@ -114,4 +115,7 @@ def get_current_user(
     parts = authorization.split(" ")
     if len(parts) != 2 or parts[0].lower() != "bearer" or not parts[1]:
         raise unauthorized()
-    return verifier.verify(parts[1])
+    user = verifier.verify(parts[1])
+    # Only for the access log, which hashes it. Set after verification, from `sub` only.
+    request.scope.setdefault("state", {})["user_id"] = user.id
+    return user

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "task": "recommend",
+  "snapshot": {
+    "snapshotVersion": 1,
+    "bpm": 100,
+    "key": 0,
+    "scale": "major",
+    "loopBars": 4,
+    "tracks": [
+      {
+        "type": "chords",
+        "noteCount": 12,
+        "lowestPitch": 48,
+        "highestPitch": 67,
+        "avgVelocity": 80,
+        "notesPerBar": 3.0
+      }
+    ],
+    "chordsPerBar": [
+      [
+        "C"
+      ],
+      [
+        "Am"
+      ],
+      [
+        "F"
+      ],
+      [
+        "G"
+      ]
+    ],
+    "drumSteps": {
+      "kick": [],
+      "snare": [],
+      "closed_hat": [],
+      "open_hat": []
+    },
+    "missingLayers": [
+      "drums",
+      "bass",
+      "melody"
+    ]
+  },
+  "memory": {
+    "countsByLayer": {},
+    "featureStats": {},
+    "recent": []
+  },
+  "constraints": {
+    "loopSteps": 64,
+    "stepsPerBar": 16,
+    "pitchRange": [
+      0,
+      127
+    ],
+    "velocityRange": [
+      1,
+      127
+    ],
+    "candidateLayers": [
+      "drums",
+      "bass",
+      "melody"
+    ],
+    "forcedLayer": null,
+    "maxSuggestions": 3,
+    "maxRationaleWords": 60,
+    "maxTitleWords": 8,
+    "maxPlainDescriptionWords": 20,
+    "blockedFeatures": {},
+    "allowedCitationIds": []
+  },
+  "refinement": null
+}

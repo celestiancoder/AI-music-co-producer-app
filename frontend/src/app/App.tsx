@@ -1,3 +1,4 @@
+import { AudioErrorBoundary } from './AudioErrorBoundary';
 import { EditorPanel } from './EditorPanel';
 import { ConfigErrorScreen } from '../auth/ConfigErrorScreen';
 import { GuestBanner } from '../auth/GuestBanner';
@@ -10,10 +11,12 @@ import { useSession } from '../auth/useSession';
 import { CoProducerSlot } from '../features/coproducer/CoProducerSlot';
 import { ProjectBar } from '../features/projects/ProjectBar';
 import { getDefaultStorage } from '../features/projects/useSaveController';
+import { StarterHint } from './StarterHint';
 import { GeneratePanel } from '../features/studio/GeneratePanel';
 import { StudioLayout } from '../features/studio/StudioLayout';
 import { TrackList } from '../features/tracks/TrackList';
 import { TransportBar } from '../features/studio/TransportBar';
+import { WebAudioWarning } from '../ui/BrowserNotes';
 import { initAudioRuntime } from '../audio/audioRuntime';
 import { getState, subscribe } from '../store/projectStore';
 
@@ -35,8 +38,14 @@ function GatedApp() {
         <ProjectBar />
       </div>
       {isAnonymous && <GuestBanner />}
+      <WebAudioWarning />
+      <StarterHint userId={session.user.id} adapter={getDefaultStorage().adapter} controller={getDefaultStorage().controller} />
       <StudioLayout
-        transport={<TransportBar />}
+        transport={
+          <AudioErrorBoundary>
+            <TransportBar />
+          </AudioErrorBoundary>
+        }
         trackList={
           <>
             <TrackList />

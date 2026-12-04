@@ -16,6 +16,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 from app.api.v1 import ai, decisions, health, me, projects
 from app.config import Settings, get_settings
 from app.errors import AppError
+from app.logging_config import AccessLogMiddleware, configure_logging
 from app.schemas.ai import register_ai_components
 from app.schemas.errors import STATUS_CODES, FieldError, build_error
 from app.startup_checks import assert_no_exposed_secrets
@@ -195,6 +196,7 @@ async def _unhandled_handler(request: Request, exc: Exception) -> JSONResponse:
 def create_app(settings: Settings | None = None) -> FastAPI:
     assert_no_exposed_secrets()
     settings = settings or get_settings()
+    configure_logging(settings)
     app = FastAPI(title="AI Music Co-Producer API", version="1.0.0")
     app.state.settings = settings
 
@@ -223,6 +225,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
         expose_headers=["X-Request-ID", "Retry-After"],
     )
+    app.add_middleware(AccessLogMiddleware)  # inside RequestIdMiddleware: needs the request id
     app.add_middleware(RequestIdMiddleware)
     return app
 

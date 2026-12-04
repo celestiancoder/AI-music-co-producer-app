@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "targetLayer": "drums",
+  "suggestions": [
+    {
+      "layer": "drums",
+      "title": "Steady backbeat groove",
+      "plainDescription": "A simple kick and snare beat with steady hi-hats to drive the loop.",
+      "rationale": "Your song is at 100 BPM in C major with chords only, and drums are missing. A relaxed backbeat gives the chords a steady pulse without crowding them.",
+      "citedDecisionIds": [],
+      "notes": null,
+      "drumSteps": {
+        "kick": [
+          0,
+          8,
+          10
+        ],
+        "snare": [
+          4,
+          12
+        ],
+        "closed_hat": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14
+        ],
+        "open_hat": []
+      }
+    },
+    {
+      "layer": "drums",
+      "title": "Light four-on-the-floor",
+      "plainDescription": "A kick on every beat with off-beat open hi-hats for a dancey feel.",
+      "rationale": "At 100 BPM with only a chord track so far, a kick on every beat makes the loop feel danceable and leaves space for bass and melody later.",
+      "citedDecisionIds": [],
+      "notes": null,
+      "drumSteps": {
+        "kick": [
+          0,
+          4,
+          8,
+          12
+        ],
+        "snare": [
+          12
+        ],
+        "closed_hat": [
+          2,
+          6,
+          10,
+          14
+        ],
+        "open_hat": [
+          6,
+          14
+        ]
+      }
+    }
+  ]
+}
