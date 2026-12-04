@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetSupabaseClientForTests } from '../auth/supabaseClient';
 import { UNAVAILABLE_MESSAGE } from '../auth/authMessages';
@@ -95,7 +95,12 @@ describe('Privacy notice (Req 17.10)', () => {
       data: { session: { access_token: 't', user: { id: 'u1', is_anonymous: false } } },
     });
     render(<App />);
-    expect(await screen.findByRole('button', { name: 'Sign out' })).toBeInTheDocument();
-    expect(screen.getByText('Privacy notice')).toBeInTheDocument();
+    // Task 39.7: the privacy notice and Sign out now live in the profile menu.
+    fireEvent.click(await screen.findByRole('button', { name: 'Account menu' }));
+    expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
+    // The home page footer also has a Privacy notice, so look inside the profile menu only.
+    const panel = screen.getByRole('button', { name: 'Sign out' }).closest<HTMLElement>('.profile-panel');
+    expect(panel).not.toBeNull();
+    expect(within(panel!).getByText('Privacy notice')).toBeInTheDocument();
   });
 });

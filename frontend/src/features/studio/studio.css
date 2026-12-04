@@ -1,61 +1,94 @@
-/* Studio layout: one screen at 1280x720 or larger, no page scrolling (Req 15.1). */
-html,
-body,
-#root {
-  height: 100%;
-  margin: 0;
-}
-body {
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  color: #1f2430;
-  background: #f4f5f8;
-  overflow: hidden;
-}
+/* Studio layout: one screen at 1280x720 or larger, no page scrolling (Req 15.1).
+   Panels scroll inside. Colours, spacing and radii come from the tokens in src/ui/theme.css. */
 
-/* The app is a flex column: account bar, optional guest banner, then the studio fills the rest. */
-.app-shell {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-width: 1280px;
-  min-height: 720px;
-  box-sizing: border-box;
-}
-.account-bar {
-  flex: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.25rem 1rem;
-  background: #fff;
-  border-bottom: 1px solid #d9dce5;
-  font-size: 0.85rem;
-}
-.account-bar button {
-  font: inherit;
-  padding: 0.2rem 0.7rem;
-}
 .project-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  margin-left: auto;
+  gap: var(--space-2);
+  margin-right: auto;
 }
 .project-bar [data-testid='save-status'] {
   min-width: 8rem;
+  color: var(--color-text-muted);
+}
+.project-bar [data-testid='save-status'][data-dirty='true'] {
+  color: var(--color-warning);
+}
+.project-bar [data-testid='save-status']:is([data-phase='failed'], [data-phase='unavailable'], [data-phase='conflict']) {
+  color: var(--color-danger);
+}
+.project-bar .loading-status {
+  margin: 0;
 }
 .project-notice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0;
-  color: #c0262d;
+  padding: 0.15rem 0.2rem 0.15rem 0.6rem;
+  color: var(--color-text);
+  background: var(--color-danger-tint);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-sm);
 }
+.project-notice button {
+  min-height: 1.6rem;
+  padding: 0.15rem 0.5rem;
+}
+.sign-out {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.sign-out-error {
+  color: var(--color-danger);
+}
+
 .guest-banner {
   flex: none;
-  padding: 0.25rem 1rem;
-  background: #fff6d6;
-  border-bottom: 1px solid #e6d58a;
-  font-size: 0.85rem;
+  margin: 0;
+  padding: var(--space-1) var(--space-4);
+  color: var(--color-warning);
+  background: var(--color-warning-bg);
+  border-bottom: 1px solid var(--color-warning-border);
+  font-size: var(--font-size-sm);
+}
+
+/* First-session hint: one compact row so the studio still fits the screen. */
+.hint-steps {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-2);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+.hint-steps h2 {
+  margin: 0;
+  font-size: var(--font-size-md);
+  white-space: nowrap;
+}
+.hint-steps ol {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: decimal inside;
+}
+.hint-steps li {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+}
+.hint-steps li::marker {
+  color: var(--color-accent);
+  font-weight: 700;
 }
 
 .studio {
@@ -63,22 +96,34 @@ body {
   grid-template-rows: auto auto minmax(0, 1fr);
   flex: 1 1 0;
   min-height: 0;
-  min-width: 1280px;
-  box-sizing: border-box;
+  min-width: 1224px; /* 1280 minus the 56px sidebar rail */
 }
 
 .studio-header {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding: 0.5rem 1rem;
-  background: #1f2430;
-  color: #fff;
+  gap: var(--space-5);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-chrome);
+  border-bottom: 1px solid var(--color-border);
 }
 .studio-header h1 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--font-size-lg);
+  font-weight: 700;
   white-space: nowrap;
+}
+.studio-header h1::before {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 3px;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px var(--color-accent-glow);
 }
 .studio-header .slot {
   flex: 1;
@@ -91,100 +136,123 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 1rem;
-  padding: 0.5rem 1rem;
-  background: #fff;
-  border-bottom: 1px solid #d9dce5;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-chrome);
+  border-bottom: 1px solid var(--color-border);
 }
 .field {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
 }
-.field input,
-.field select {
-  font: inherit;
-  padding: 0.3rem 0.5rem;
-  border: 1px solid #b8bdcb;
-  border-radius: 4px;
-}
-.field input[aria-invalid='true'] {
-  border-color: #c0262d;
+.field label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
 }
 .field-error {
   margin: 0;
   max-width: 14rem;
-  color: #c0262d;
-  font-size: 0.8rem;
+  color: var(--color-danger);
+  font-size: var(--font-size-xs);
 }
 
 .browser-note {
-  font-size: 0.8rem;
-  color: #6b7285;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
 }
 
 .studio-body {
   display: grid;
   grid-template-rows: minmax(0, 1fr);
   grid-template-columns: 16rem minmax(0, 1fr) 22rem;
-  gap: 0.75rem;
-  padding: 0.75rem;
+  gap: var(--space-3);
+  padding: var(--space-3);
   min-height: 0;
 }
 .studio-body .slot {
   min-height: 0;
   overflow: auto;
-  background: #fff;
-  border: 1px solid #d9dce5;
-  border-radius: 6px;
-  padding: 0.75rem;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+}
+.studio-body .slot h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-md);
 }
 .slot-placeholder {
   margin: 0;
-  color: #6b7285;
-  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
 }
 
 .generate-panel {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid #d9dce5;
-  font-size: 0.85rem;
-}
-.generate-panel h2 {
-  margin: 0 0 0.5rem;
-  font-size: 0.95rem;
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--font-size-sm);
 }
 .generate-buttons {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--space-2);
 }
-.generate-buttons button {
-  font: inherit;
-  padding: 0.3rem 0.6rem;
+.generate-panel [role='status'] {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+.generate-panel .field-error {
+  margin-top: var(--space-2);
 }
 
+/* Transport: icon and label buttons. Play is the accent button; the active button shows a dot. */
 .transport-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
-.transport-bar button {
-  font: inherit;
-  padding: 0.3rem 0.9rem;
-  border: 1px solid #5b6178;
-  border-radius: 4px;
-  background: #2c3242;
-  color: #fff;
-  cursor: pointer;
+.transport-btn {
+  position: relative;
+  min-height: 2.25rem;
+  min-width: 5.5rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.75rem;
+  font-size: var(--font-size-md);
+  font-weight: 600;
 }
-.transport-bar button.active {
-  background: #3b82f6;
-  border-color: #93c5fd;
+.transport-btn.active::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.transport-play.active {
+  box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+.transport-play.active::after {
+  animation: pulse 0.6s ease-in-out infinite alternate;
+}
+.transport-btn.active:not(.btn-primary) {
+  color: var(--color-accent);
 }
 .transport-error {
-  color: #ffb4b8;
-  font-size: 0.85rem;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
+.audio-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
 }

@@ -10,6 +10,7 @@ Functions commit their own transaction on success and roll back on error.
 from __future__ import annotations
 
 import uuid
+from collections.abc import Callable
 from typing import Any
 
 from sqlalchemy import Row, delete, func, insert, select, update
@@ -29,6 +30,9 @@ from app.schemas.project import (
 NAME_INDEX = "projects_owner_name_uq"
 MAX_NAME_LENGTH = 100
 _DUPLICATE_RETRIES = 3
+# `revision` is a Postgres integer. Binding a value outside this range makes Postgres raise
+# "integer out of range" (a 500), so such a value is treated as a plain mismatch instead.
+_INT4_MIN, _INT4_MAX = -(2**31), 2**31 - 1
 
 
 def not_found() -> AppError:
@@ -74,6 +78,14 @@ def _fail_optimistic(session: Session, owner_id: uuid.UUID, project_id: uuid.UUI
     """After a zero-row optimistic write: 404 if the project is not this owner's, else 409."""
     session.rollback()
     return revision_conflict() if _exists(session, owner_id, project_id) else not_found()
+
+
+def _check_revision_fits(
+    session: Session, owner_id: uuid.UUID, project_id: uuid.UUID, expected_revision: int
+) -> None:
+    """A revision the column cannot hold never matches: fail as 404 or 409 without writing."""
+    if not _INT4_MIN <= expected_revision <= _INT4_MAX:
+        raise _fail_optimistic(session, owner_id, project_id)
 
 
 def list_projects(
@@ -127,9 +139,18 @@ def create_project(
 
 
 def get_project(session: Session, owner_id: uuid.UUID, project_id: uuid.UUID) -> StoredProject:
+    # Plain columns, not the ORM object: rollback expires ORM objects, and reading an expired one
+    # reloads it, which fails with a 500 if the project was deleted in between.
     row = session.execute(
-        select(Project).where(Project.id == project_id, Project.owner_id == owner_id)
-    ).scalar_one_or_none()
+        select(
+            Project.id,
+            Project.name,
+            Project.revision,
+            Project.created_at,
+            Project.updated_at,
+            Project.document,
+        ).where(Project.id == project_id, Project.owner_id == owner_id)
+    ).first()
     session.rollback()  # end the read-only transaction
     if row is None:
         raise not_found()
@@ -143,6 +164,7 @@ def update_project(
     document: ProjectDocument,
     expected_revision: int,
 ) -> StoredProject:
+    _check_revision_fits(session, owner_id, project_id, expected_revision)
     stmt = (
         update(Project)
         .where(
@@ -172,6 +194,7 @@ def rename_project(
     name: str,
     expected_revision: int,
 ) -> StoredProject:
+    _check_revision_fits(session, owner_id, project_id, expected_revision)
     stmt = (
         update(Project)
         .where(
@@ -190,6 +213,9 @@ def rename_project(
         row = session.execute(stmt).scalar_one_or_none()
         if row is None:
             raise _fail_optimistic(session, owner_id, project_id)
+        # Before commit: a stored document that fails validation (500 document_invalid) must not
+        # be renamed while the caller is told the request failed (Req 12.12).
+        stored = _to_stored(row)
         session.commit()
     except IntegrityError as exc:
         session.rollback()
@@ -197,7 +223,10 @@ def rename_project(
             # The row matched owner and revision, so this is a real name clash.
             raise name_conflict() from None
         raise
-    return _to_stored(row)
+    except AppError:
+        session.rollback()
+        raise
+    return stored
 
 
 def delete_project(session: Session, owner_id: uuid.UUID, project_id: uuid.UUID) -> None:
@@ -212,13 +241,18 @@ def delete_project(session: Session, owner_id: uuid.UUID, project_id: uuid.UUID)
     session.commit()
 
 
-def copy_name(base: str, taken_lower: set[str]) -> str:
-    """First free name among "base (copy)", "base (copy 2)", ... (case-insensitive, <= 100 chars)."""
+def copy_name(
+    base: str, taken_lower: set[str], lower: Callable[[str], str] = str.lower
+) -> str:
+    """First free name among "base (copy)", "base (copy 2)", ... (case-insensitive, <= 100 chars).
+
+    `lower` must fold case the same way `taken_lower` was folded.
+    """
     n = 1
     while True:
         suffix = " (copy)" if n == 1 else f" (copy {n})"
         candidate = base[: MAX_NAME_LENGTH - len(suffix)] + suffix
-        if candidate.lower() not in taken_lower:
+        if lower(candidate) not in taken_lower:
             return candidate
         n += 1
 
@@ -227,11 +261,17 @@ def duplicate_project(
     session: Session, owner_id: uuid.UUID, project_id: uuid.UUID
 ) -> StoredProject:
     source = get_project(session, owner_id, project_id)
+
+    def db_lower(name: str) -> str:
+        # Python's str.lower() differs from Postgres lower() for some letters (e.g. "İ"), and the
+        # unique index uses Postgres lower(), so candidates are folded by the database too.
+        return session.execute(select(func.lower(name))).scalar_one()
+
     for _ in range(_DUPLICATE_RETRIES):
         names = session.execute(
             select(func.lower(Project.name)).where(Project.owner_id == owner_id)
         ).scalars()
-        name = copy_name(source.name, set(names))
+        name = copy_name(source.name, set(names), db_lower)
         session.rollback()
         try:
             return create_project(session, owner_id, name, source.document)

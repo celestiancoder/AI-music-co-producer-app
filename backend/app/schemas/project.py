@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import Annotated, Generic, Literal, TypeVar
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from pydantic.alias_generators import to_camel
 
 CURRENT_SCHEMA_VERSION = 1
@@ -75,6 +75,15 @@ class ProjectDocument(Model):
     schema_version: int
     settings: ProjectSettings
     tracks: Annotated[list[Track], Field(min_length=1, max_length=16)]
+
+    @field_validator("schema_version")
+    @classmethod
+    def _current_version(cls, v: int) -> int:
+        # This model is the current schema, so only the current version can be written. Older
+        # stored documents are migrated to it on read (app/schemas/migrations.py) before this runs.
+        if v != CURRENT_SCHEMA_VERSION:
+            raise ValueError(f"must be {CURRENT_SCHEMA_VERSION}, the current schema version")
+        return v
 
     @model_validator(mode="after")
     def _unique_ids(self) -> "ProjectDocument":

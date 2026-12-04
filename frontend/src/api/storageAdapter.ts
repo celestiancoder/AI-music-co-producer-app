@@ -35,8 +35,13 @@ export interface Page<T> {
   pageSize: number;
 }
 
+/** Read-only list calls may wait longer than the 2 s save limit (e.g. a cold server on the home page). */
+export interface ListOptions {
+  timeoutMs?: number;
+}
+
 export interface StorageAdapter {
-  list(page: number, pageSize: number): Promise<Page<ProjectSummary>>;
+  list(page: number, pageSize: number, options?: ListOptions): Promise<Page<ProjectSummary>>;
   get(id: string): Promise<StoredProject>;
   create(name: string, doc: ProjectDocument): Promise<StoredProject>;
   /** 409 revision_conflict -> ConflictError */
@@ -125,8 +130,11 @@ function storageFailure(f: HttpFailure): Error | undefined {
   return undefined;
 }
 
-function call<T>(run: (signal?: AbortSignal) => Promise<Result<T>>): Promise<T | undefined> {
-  return sharedCall(run, storageFailure, STORAGE_TIMEOUT_MS);
+function call<T>(
+  run: (signal?: AbortSignal) => Promise<Result<T>>,
+  timeoutMs: number = STORAGE_TIMEOUT_MS,
+): Promise<T | undefined> {
+  return sharedCall(run, storageFailure, timeoutMs);
 }
 
 // ---- Adapter ----------------------------------------------------------------------------------
@@ -138,9 +146,14 @@ export class ApiStorageAdapter implements StorageAdapter {
     this.getClient = client ? () => client : getApiClient;
   }
 
-  async list(page: number, pageSize: number): Promise<Page<ProjectSummary>> {
+  async list(page: number, pageSize: number, options?: ListOptions): Promise<Page<ProjectSummary>> {
     const api = this.getClient();
-    const data = need(await call((signal) => api.GET('/api/v1/projects', { params: { query: { page, pageSize } }, signal })));
+    const data = need(
+      await call(
+        (signal) => api.GET('/api/v1/projects', { params: { query: { page, pageSize } }, signal }),
+        options?.timeoutMs,
+      ),
+    );
     return {
       items: data.items.map((p) => ({ id: p.id, name: p.name, revision: p.revision, updatedAt: p.updatedAt })),
       total: data.total,

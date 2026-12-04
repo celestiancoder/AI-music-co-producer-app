@@ -2,6 +2,7 @@
 // The first Play press starts the audio engine (browser needs a user gesture).
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { getAudioRuntime } from '../../audio/audioRuntime';
+import { PauseIcon, PlayIcon, StopIcon } from '../../ui/Icons';
 
 const SOUND_PROBLEM = 'Sound could not start. Your song is safe, and you can keep editing.';
 
@@ -74,15 +75,26 @@ export function TransportBar() {
     };
   }, [play, pause]);
 
+  // `active` marks the current state; the dot it adds in CSS means the cue is not colour alone.
+  const cls = (base: string, active: boolean) => `transport-btn ${base}${active ? ' active' : ''}`;
+
   return (
     <div className="transport-bar" role="group" aria-label="Transport controls">
-      <button type="button" className={state === 'playing' ? 'active' : ''} aria-pressed={state === 'playing'} onClick={() => void play()}>
+      <button
+        type="button"
+        className={cls('transport-play btn-primary', state === 'playing')}
+        aria-pressed={state === 'playing'}
+        onClick={() => void play()}
+      >
+        <PlayIcon />
         Play
       </button>
-      <button type="button" className={state === 'paused' ? 'active' : ''} aria-pressed={state === 'paused'} onClick={pause}>
+      <button type="button" className={cls('transport-pause', state === 'paused')} aria-pressed={state === 'paused'} onClick={pause}>
+        <PauseIcon />
         Pause
       </button>
-      <button type="button" onClick={stop}>
+      <button type="button" className={cls('transport-stop', false)} onClick={stop}>
+        <StopIcon />
         Stop
       </button>
       {error && (

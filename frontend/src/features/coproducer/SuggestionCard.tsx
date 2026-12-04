@@ -5,6 +5,8 @@ import { useId, useState } from 'react';
 import type { DecisionRecord, Suggestion } from '../../domain/types';
 import { resolveTargetTrack } from '../../store/selectors';
 import { useProjectStore } from '../../store/projectStore';
+import { Spinner } from '../../ui/Feedback';
+import { PlayIcon, StopIcon } from '../../ui/Icons';
 import { PatternThumbnail } from './PatternThumbnail';
 import { citationLine } from './citations';
 
@@ -63,7 +65,12 @@ export function SuggestionCard({
   };
 
   return (
-    <article className="suggestion-card" aria-labelledby={headingId} data-selected={selected || undefined}>
+    <article
+      className="suggestion-card"
+      aria-labelledby={headingId}
+      data-selected={selected || undefined}
+      data-layer={s.layer}
+    >
       <h3 id={headingId} className="suggestion-title">
         {s.title}
       </h3>
@@ -82,15 +89,17 @@ export function SuggestionCard({
       </p>
       <div className="suggestion-actions">
         {selected ? (
-          <button type="button" aria-label={`Stop ${s.title}`} onClick={onStopPreview}>
+          <button type="button" className="suggestion-preview" aria-label={`Stop ${s.title}`} onClick={onStopPreview}>
+            <StopIcon />
             Stop
           </button>
         ) : (
-          <button type="button" aria-label={`Play ${s.title}`} onClick={() => onAudition(s)}>
+          <button type="button" className="suggestion-preview" aria-label={`Play ${s.title}`} onClick={() => onAudition(s)}>
+            <PlayIcon />
             Play
           </button>
         )}
-        <button type="button" onClick={() => onAccept(s)}>
+        <button type="button" className="btn-primary" onClick={() => onAccept(s)}>
           Accept
         </button>
         <button type="button" onClick={() => onReject(s)}>
@@ -98,6 +107,7 @@ export function SuggestionCard({
         </button>
         <button
           type="button"
+          className="btn-ghost"
           disabled={!refineReady}
           title={refineReady ? undefined : 'Coming soon'}
           aria-expanded={refineReady ? open : undefined}
@@ -127,14 +137,23 @@ export function SuggestionCard({
               setTouched(true);
             }}
           />
-          <button type="submit" disabled={!valid || busy}>
+          <button type="submit" className="btn-primary" disabled={!valid || busy} aria-busy={busy}>
             Send
           </button>
           <p aria-live="polite" className="suggestion-refine-note">
             {touched && !valid ? REFINE_LENGTH_MESSAGE : ''}
           </p>
-          {busy && <p role="status">Adjusting this idea...</p>}
-          {error && <p role="alert">{error}</p>}
+          {busy && (
+            <p role="status" className="loading-status">
+              <Spinner />
+              Adjusting this idea...
+            </p>
+          )}
+          {error && (
+            <p role="alert" className="notice notice-error">
+              {error}
+            </p>
+          )}
         </form>
       )}
     </article>

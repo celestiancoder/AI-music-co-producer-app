@@ -1,0 +1,630 @@
+/* Home page. Calm greys and hairlines for the lists (Attio-like), a dark hero with soft glow
+   (ElevenLabs-like). Colours, spacing and radii come from the tokens in src/ui/theme.css. */
+
+.home-page {
+  position: relative;
+  /* The backdrop and the sheen must never add a horizontal scrollbar. */
+  overflow-x: clip;
+}
+.home {
+  position: relative;
+  z-index: 1;
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding: 0 var(--space-5) 4rem;
+}
+
+/* ---------- BeatBars backdrop ---------- */
+
+/* Sits behind the hero and fades out below it. The canvas is dimmed, and a dark scrim on the text
+   side keeps the hero copy at AA contrast (muted text 5.9:1 on the page background, kept above 4.5:1). */
+.home-backdrop {
+  /* Sticky as the first child of the scroller (.shell-content): it stays put while the page scrolls.
+     The negative bottom margin gives its height back, so it takes no room in the page. */
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: calc(100vh - var(--navbar-height));
+  height: calc(100dvh - var(--navbar-height));
+  margin-bottom: calc(-1 * (100vh - var(--navbar-height)));
+  margin-bottom: calc(-1 * (100dvh - var(--navbar-height)));
+  overflow: hidden;
+  pointer-events: none;
+}
+.home-backdrop .beat-bars {
+  opacity: 0.5;
+  filter: blur(1.5px);
+}
+/* Sides stay crisp, the middle is much blurrier and dimmer so it never competes with the timeline. */
+.home-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 15, 18, 0.65);
+  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+}
+/* Dark scrim over the whole picture keeps text at AA contrast. */
+.home-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 15, 18, 0.5);
+}
+/* No backdrop-filter: fade the canvas itself toward the middle instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .home-backdrop .beat-bars {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.12) 50%, #000 100%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.12) 50%, #000 100%);
+  }
+  .home-backdrop::before {
+    display: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.home-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--color-chrome);
+  border-top: 1px solid var(--color-border-subtle);
+}
+.footer-grid,
+.footer-bottom {
+  width: min(72rem, 100%);
+  margin: 0 auto;
+  padding-inline: var(--space-5);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding-block: 2.5rem var(--space-5);
+}
+.footer-brand p {
+  max-width: 18rem;
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+.footer-heading {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.home-footer ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+.home-footer kbd {
+  padding: 0.05em 0.4em;
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+.footer-link {
+  min-height: 0;
+  padding: 0.15rem 0.5rem;
+  margin-left: -0.5rem;
+  color: var(--color-text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+.footer-link:hover:not(:disabled) {
+  color: var(--color-text);
+  background: transparent;
+  border-color: transparent;
+}
+.home-footer .privacy-notice summary {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+.home-footer .privacy-notice p,
+.footer-note {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+}
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: var(--font-size-xs);
+}
+.footer-bottom p {
+  margin: 0;
+}
+@media (max-width: 56rem) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Glowing, reflective buttons (home page only) ---------- */
+
+.home-page .glow-btn {
+  position: relative;
+  overflow: hidden;
+}
+/* The sheen: a soft highlight that sweeps across once on hover. */
+.home-page .glow-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.home-page .glow-btn:hover:not(:disabled),
+.home-page .glow-btn:focus-visible {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25),
+    0 0 18px rgba(255, 140, 90, 0.55),
+    0 0 36px rgba(255, 220, 200, 0.25);
+}
+.home-page .glow-btn:hover:not(:disabled)::after {
+  animation: sheen 700ms ease-out 1 both;
+}
+@keyframes sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
+/* Footer text links glow too, but keep their transparent look. */
+.home-page .footer-link:hover:not(:disabled),
+.home-page .footer-link:focus-visible {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 0 14px rgba(255, 140, 90, 0.45),
+    0 0 28px rgba(255, 220, 200, 0.2);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 28rem;
+  margin: var(--space-4) calc(var(--space-5) * -1) 0;
+  padding: 3rem var(--space-5);
+  background: var(--gradient-hero);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+.hero-copy {
+  max-width: 40rem;
+  animation: rise 0.7s var(--ease-out) both;
+}
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 var(--space-3);
+  padding: 0.2rem 0.65rem;
+  color: var(--color-accent);
+  background: var(--color-accent-tint);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-hero);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #ffffff; /* fallback when background-clip text is unavailable */
+  background: var(--gradient-headline);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  max-width: 36rem;
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.hero-actions .btn-primary {
+  box-shadow: 0 0 24px var(--color-accent-glow);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sweep {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}
+@keyframes bar {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes breathe {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Sections ---------- */
+
+.home-section {
+  margin-top: 4rem;
+  /* The off-screen start of the slide must not create a horizontal scrollbar. */
+  overflow-x: clip;
+}
+.section-head {
+  margin: 0 auto var(--space-5);
+  text-align: center;
+}
+.section-eyebrow {
+  margin: 0 0 var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--font-size-sm, 0.75rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.section-title {
+  margin: 0;
+  /* Solid fallback first; both gradient ends are AA on the page background. */
+  color: var(--color-text);
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .section-title {
+    background: linear-gradient(100deg, var(--color-text) 35%, #ff6b57 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+.section-head.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms ease-out;
+}
+.section-head.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Recent projects */
+.project-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 4.5rem;
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    transform var(--transition-slow),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+.project-card:hover:not(:disabled) {
+  background: var(--color-surface-2);
+  border-color: var(--color-border-hover);
+  transform: translateY(-2px);
+}
+.project-card-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+.project-card-date {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+}
+
+/* Timeline (How it works, What you get): thin centre line, a glowing node per item, items
+   alternate sides. No boxes. The motion is CSS only; the hook adds .reveal / .is-revealed. */
+.tl {
+  --tl-slide: 40px;
+  position: relative;
+  margin: 0;
+  padding: var(--space-2) 0;
+  list-style: none;
+}
+.tl::before,
+.tl::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+}
+.tl::before {
+  background: linear-gradient(180deg, transparent, var(--color-accent-tint) 12%, var(--color-accent-tint) 70%, transparent);
+}
+/* Decorative fill that grows as the list scrolls past (only where scroll-driven animations exist). */
+@supports (animation-timeline: view()) {
+  .tl::after {
+    background: linear-gradient(180deg, var(--color-accent), var(--color-accent) 80%, transparent);
+    transform-origin: top;
+    animation: tl-fill linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 70%;
+  }
+}
+/* The fill glows like the buttons do on hover, with a white-hot tip at its leading (bottom) end. */
+@supports (animation-timeline: view()) {
+  .tl::after {
+    background:
+      radial-gradient(circle at 50% 100%, #fff 0, rgba(255, 255, 255, 0.9) 2px, transparent 6px),
+      linear-gradient(180deg, var(--color-accent), var(--color-accent) 80%, rgba(255, 255, 255, 0.85));
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.25),
+      0 0 18px rgba(255, 140, 90, 0.55),
+      0 0 36px rgba(255, 220, 200, 0.25);
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+  }
+}
+
+/* Nodes: dim until the item is revealed, then glow in (400 ms) with one soft pulse. */
+.tl-node {
+  transition:
+    opacity 400ms ease-out,
+    box-shadow 400ms ease-out;
+}
+.tl-item.reveal:not(.tl-lit) .tl-node {
+  opacity: 0.4;
+  box-shadow: 0 0 0 4px var(--color-bg);
+}
+.tl-item.reveal.tl-lit .tl-node {
+  box-shadow:
+    0 0 0 4px var(--color-bg),
+    0 0 0 5px rgba(255, 255, 255, 0.25),
+    0 0 18px rgba(255, 140, 90, 0.55),
+    0 0 36px rgba(255, 220, 200, 0.25);
+  animation: tl-node-pulse 900ms ease-out 400ms 1 both;
+}
+.tl-lit .tl-num,
+.tl-lit .tl-body h3 {
+  text-shadow: 0 0 12px rgba(255, 140, 90, 0.45);
+}
+@keyframes tl-node-pulse {
+  50% {
+    box-shadow:
+      0 0 0 4px var(--color-bg),
+      0 0 0 6px rgba(255, 255, 255, 0.4),
+      0 0 26px rgba(255, 140, 90, 0.8),
+      0 0 48px rgba(255, 220, 200, 0.4);
+  }
+}
+@keyframes tl-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  padding: var(--space-4) 0;
+}
+.tl-node {
+  position: absolute;
+  top: calc(var(--space-4) + 0.55rem);
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: -0.35rem;
+  background: var(--layer-colour, var(--color-accent));
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--color-bg), 0 0 14px var(--layer-colour, var(--color-accent));
+}
+.tl-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 26rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.tl-left .tl-body {
+  grid-column: 1;
+  justify-self: end;
+  padding-right: var(--space-5);
+  text-align: right;
+}
+.tl-right .tl-body {
+  grid-column: 2;
+  padding-left: var(--space-5);
+}
+.tl-art {
+  display: inline-flex;
+  margin-bottom: var(--space-2);
+}
+.tl-body h3 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-lg);
+}
+.tl-num {
+  color: var(--color-accent);
+}
+.tl-body p {
+  margin: 0;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+/* Slide in once. Only transform and opacity change, so the text stays in the accessibility tree. */
+.tl-item.reveal .tl-body {
+  opacity: 0;
+  transform: translateX(calc(var(--tl-slide) * -1));
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+}
+/* Items wait for the heading's 600 ms reveal (partly overlapping), plus a stagger if several are already in view. */
+.tl-item.reveal.is-revealed .tl-body {
+  transition-delay: calc(350ms + var(--reveal-stagger, 0ms));
+}
+.tl-item.tl-right.reveal .tl-body {
+  transform: translateX(var(--tl-slide));
+}
+.tl-item.reveal.is-revealed .tl-body {
+  opacity: 1;
+  transform: none;
+}
+
+/* Narrow screens: line on the left, all text on the right. */
+@media (max-width: 56.25rem) {
+  .tl::before,
+  .tl::after {
+    left: 0.5rem;
+  }
+  .tl-item {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: var(--space-5);
+  }
+  .tl-node {
+    left: 0.5rem;
+  }
+  .tl-left .tl-body,
+  .tl-right .tl-body {
+    grid-column: 1;
+    justify-self: start;
+    padding: 0 0 0 var(--space-3);
+    text-align: left;
+  }
+  .tl-item.reveal .tl-body,
+  .tl-item.tl-right.reveal .tl-body {
+    transform: translateX(var(--tl-slide));
+  }
+  .tl-item.reveal.is-revealed .tl-body {
+    transform: none;
+  }
+}
+@media (max-width: 56rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Nothing moves for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-visual,
+  .hero-glow,
+  .hero-sweep,
+  .hero-wave span {
+    animation: none;
+  }
+  .hero-sweep {
+    display: none;
+  }
+  .hero-glow,
+  .hero-device,
+  .project-card {
+    transition: none;
+    transform: none;
+  }
+  .project-card:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Reduced motion: the glow stays, the sweep does not. */
+@media (prefers-reduced-motion: reduce) {
+  .home-page .glow-btn::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section-head.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tl::after {
+    animation: none;
+    display: none;
+  }
+  .tl-node,
+  .tl-item.reveal.tl-lit .tl-node {
+    animation: none;
+    transition: none;
+  }
+  .tl-item.reveal .tl-body {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

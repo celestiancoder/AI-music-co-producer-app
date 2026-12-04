@@ -30,10 +30,10 @@ export function DataDisclosureDialog({ onConfirm, onDismiss }: Props) {
         helper stays off. Your song still works as normal.
       </p>
       <div className="modal-actions">
-        <button type="button" onClick={onConfirm} autoFocus>
+        <button type="button" className="btn-primary" onClick={onConfirm} autoFocus>
           I understand, turn on the AI helper
         </button>
-        <button type="button" onClick={onDismiss}>
+        <button type="button" className="btn-ghost" onClick={onDismiss}>
           Not now
         </button>
       </div>

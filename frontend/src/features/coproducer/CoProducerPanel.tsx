@@ -28,6 +28,7 @@ import {
   rateLimitMessage,
 } from './aiMessages';
 import { isDisclosureConfirmed, rememberDisclosureConfirmed } from './disclosure';
+import { Spinner } from '../../ui/Feedback';
 import './coproducer.css';
 
 interface Props {
@@ -293,20 +294,21 @@ export function CoProducerPanel({ onSave }: Props) {
         <div>
           <p>Save the project first</p>
           <p>The co-producer needs a saved project to work with.</p>
-          <button type="button" onClick={onSave}>
+          <button type="button" className="btn-primary" onClick={onSave}>
             Save
           </button>
         </div>
       ) : (
-        <div>
-          {!confirmed && <p>The AI helper is off until you read and accept the data notice.</p>}
-          <button type="button" onClick={ask} disabled={loading}>
+        <div className="coproducer-ask-area">
+          {!confirmed && <p className="coproducer-off">The AI helper is off until you read and accept the data notice.</p>}
+          <button type="button" className="btn-primary btn-lg btn-block" onClick={ask} disabled={loading} aria-busy={loading}>
             {askLabel}
           </button>
           {loading && (
             <span role="status" className="coproducer-loading">
+              <Spinner />
               Thinking about your song... This can take a minute or two.{' '}
-              <button type="button" onClick={cancel}>
+              <button type="button" className="btn-ghost" onClick={cancel}>
                 Cancel
               </button>
             </span>
@@ -315,7 +317,7 @@ export function CoProducerPanel({ onSave }: Props) {
       )}
 
       {failure && (
-        <p role="alert" className="coproducer-failure">
+        <p role="alert" className="coproducer-failure notice notice-error">
           {wait === null ? failure : waiting ? rateLimitMessage(wait) : 'You can ask again now.'}{' '}
           {!saveFirst && (
             <button type="button" onClick={ask} disabled={loading || waiting}>
@@ -325,7 +327,11 @@ export function CoProducerPanel({ onSave }: Props) {
         </p>
       )}
 
-      {audioNote && <p role="alert">{audioNote}</p>}
+      {audioNote && (
+        <p role="alert" className="notice notice-error">
+          {audioNote}
+        </p>
+      )}
 
       {result && (
         <div className="coproducer-result">
@@ -348,13 +354,17 @@ export function CoProducerPanel({ onSave }: Props) {
       ))}
 
       {confirmation && (
-        <p role="status" aria-live="polite">
+        <p role="status" aria-live="polite" className="notice coproducer-confirmation">
           {confirmation}
         </p>
       )}
-      {acceptError && <p role="alert">{acceptError}</p>}
+      {acceptError && (
+        <p role="alert" className="notice notice-error">
+          {acceptError}
+        </p>
+      )}
       {unsaved && (
-        <p role="alert" className="coproducer-notice">
+        <p role="alert" className="notice notice-error">
           Your choice could not be saved to memory.{' '}
           <button type="button" onClick={() => void retryDecision()}>
             Retry
@@ -373,7 +383,14 @@ export function CoProducerPanel({ onSave }: Props) {
         decisions={decisions.records ?? []}
       />
 
-      {!saveFirst && projectId !== null && <DecisionMemory records={decisions.records} error={decisions.error} onClear={decisions.clear} />}
+      {!saveFirst && projectId !== null && (
+        <DecisionMemory
+          records={decisions.records}
+          error={decisions.error}
+          onClear={decisions.clear}
+          onRetry={decisions.reload}
+        />
+      )}
 
       {disclosureOpen && (
         <DataDisclosureDialog onConfirm={confirmDisclosure} onDismiss={() => setDisclosureOpen(false)} />

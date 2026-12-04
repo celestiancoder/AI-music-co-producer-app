@@ -113,7 +113,7 @@ Conventions used in this plan:
     - Add Track (with limit message at 16), rename (1 to 50), delete with a confirmation naming the Track, cancel keeps the Track
     - Select Track
     - _Requirements: 4.1, 4.2, 4.3, 4.5, 4.6, 4.7, 4.8, 4.9_
-  - [ ]* 6.3 Write unit tests for the store actions and controls
+  - [x]* 6.3 Write unit tests for the store actions and controls
     - Cover the 16-Track limit, delete confirm and cancel, key and scale change leaving notes unchanged, new Project defaults
     - _Requirements: 1.6, 1.7, 4.2, 4.8, 4.9_
 
@@ -137,7 +137,7 @@ Conventions used in this plan:
   - [x] 8.4 Build the transport bar and a hard-coded drum loop check
     - Play, pause and stop controls with active states, Space bar toggle when no text field has focus, audio-could-not-start message
     - _Requirements: 5.1, 5.2, 5.11, 15.4_
-  - [ ]* 8.5 Write property test for scheduling
+  - [x]* 8.5 Write property test for scheduling
     - **Property 6: Each hit is scheduled exactly once per loop pass**
     - **Validates: Requirements 2.4, 2.5, 5.5, 5.12**
 
@@ -146,7 +146,7 @@ Conventions used in this plan:
 
 ### Phase 4 (Day 4): Drum grid, playhead, mixer
 
-- [ ] 10. Drum sequencer, playhead and mixer
+- [x] 10. Drum sequencer, playhead and mixer
   - [x] 10.1 Implement `audio/mixer.ts` and store subscribers
     - Per-Track `Tone.Channel`, volume 0..1 with a 10 ms ramp, mute, solo, master limiter, `store.subscribe` for BPM (`rampTo` within 100 ms), loop length, mixer changes
     - _Requirements: 1.3, 5.8, 5.9, 5.10, 14.7_
@@ -159,7 +159,7 @@ Conventions used in this plan:
   - [x] 10.4 Build the mixer strip in the Track list
     - Volume, mute and solo controls per Track
     - _Requirements: 5.8, 5.9, 5.10, 15.1_
-  - [ ]* 10.5 Write tests for mixer and BPM wiring
+  - [x]* 10.5 Write tests for mixer and BPM wiring
     - Mock Tone to assert `rampTo` on BPM change, channel mute on solo, stored volume unchanged on mute
     - _Requirements: 1.3, 5.9, 5.10_
 
@@ -182,7 +182,7 @@ Conventions used in this plan:
   - [x] 12.4 Build `PianoRoll.tsx` and the editor switch
     - Show only the selected Track's notes (within 100 ms), show the Drum_Sequencer for a drums Track and the Piano_Roll for others, scroll and playhead overlay
     - _Requirements: 3.1, 4.4, 16.4, 16.6_
-  - [ ]* 12.5 Write unit tests for piano roll geometry and interactions
+  - [x]* 12.5 Write unit tests for piano roll geometry and interactions
     - Coordinate conversion, hit testing (resize handle), gesture-to-action mapping using a recording fake canvas context
     - _Requirements: 3.2, 3.3, 3.5_
 
@@ -251,15 +251,15 @@ Conventions used in this plan:
     - **Property 23: Ownership isolation**
     - User B calling read, update, rename, delete and duplicate on user A's Project gets 404 and nothing changes; B's list never contains A's Projects
     - **Validates: Requirements 18.10, 20.15, 21.12**
-  - [ ]* 17.6 Write property tests for concurrency, duplication and pagination
+  - [x]* 17.6 Write property tests for concurrency, duplication and pagination
     - **Property 20: Optimistic concurrency**
     - **Property 22: Duplicate copies content with a unique name**
     - **Property 27: Errors use one envelope and pagination is consistent**
     - **Validates: Requirements 12.18, 20.12, 12.7, 20.13, 20.14, 20.16**
-  - [ ]* 17.7 Write API tests for project endpoints and errors
+  - [x]* 17.7 Write API tests for project endpoints and errors
     - Happy paths, 413 for oversized bodies, 422 field names, migration of the fake v0 document, invalid stored document returns 500 without overwriting
     - _Requirements: 18.9, 20.13, 20.18, 12.11, 12.12_
-  - [ ]* 17.8 Write the OpenAPI-to-TypeScript contract test
+  - [x]* 17.8 Write the OpenAPI-to-TypeScript contract test
     - Regenerate types from `/openapi.json` and fail if the committed `schema.d.ts` differs
     - _Requirements: 18.12_
 
@@ -270,7 +270,7 @@ Conventions used in this plan:
   - [x] 18.2 Build save status, project list and conflict dialog
     - Save status (saved, unsaved changes, saving, save failed, saving unavailable), project list with open, rename, duplicate, delete with confirmation, conflict dialog (Save as copy or Reload server version), `beforeunload` warning while dirty, load errors shown without loading the Project
     - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.9, 12.12, 12.18, 15.9, 17.6, 17.11_
-  - [ ]* 18.3 Write Vitest tests for `ApiStorageAdapter`
+  - [x]* 18.3 Write Vitest tests for `ApiStorageAdapter`
     - Mock fetch for success, 409, network failure and auth failure; assert the Project is unchanged on failure
     - _Requirements: 12.2, 12.18, 12.19, 18.13_
 
@@ -293,7 +293,7 @@ Conventions used in this plan:
     - **Property 7: Generated chords are diatonic, in scale and cover the loop**
     - Run for all 12 Keys, both Scales, 1 to 32 Bars; check completion within 500 ms for 32 Bars
     - **Validates: Requirements 6.1, 6.2, 6.7**
-  - [ ]* 20.5 Write property test for bassline generation
+  - [x]* 20.5 Write property test for bassline generation
     - **Property 8: Bassline follows chord roots, or root and fifth without chords**
     - **Validates: Requirements 6.3, 6.4**
   - [x] 20.6 Write property test for determinism
@@ -323,7 +323,7 @@ Conventions used in this plan:
   - [x] 22.3 Write property test for snapshot round trip
     - **Property 11: Snapshot serialization round trip**
     - **Validates: Requirements 7.9**
-  - [ ]* 22.4 Write property test for snapshot statistics
+  - [x]* 22.4 Write property test for snapshot statistics
     - **Property 10: Snapshot statistics are consistent with the Project**
     - Include a check that no Project or Track name appears in the serialized snapshot and that building takes under 200 ms for 8 Tracks and 4 Bars
     - **Validates: Requirements 7.1, 7.2, 7.3, 7.5, 7.6, 7.7, 7.10**
@@ -481,10 +481,10 @@ Conventions used in this plan:
     - **Property 15: Rejection avoidance is enforced after generation**
     - Use outputs from `MockProvider` that deliberately contain blocked features and refinement text that does and does not request them
     - **Validates: Requirements 11.6**
-  - [ ]* 31.6 Write property test for rule-based scoring
+  - [x]* 31.6 Write property test for rule-based scoring
     - **Property 16: Repeated rejection lowers the rule-based score**
     - **Validates: Requirements 11.5**
-  - [ ]* 31.7 Write property test for the memory summary
+  - [x]* 31.7 Write property test for the memory summary
     - **Property 17: Decision memory summary matches the records**
     - **Validates: Requirements 11.4**
 
@@ -589,6 +589,10 @@ Conventions used in this plan:
     - Run the 3-minute demo flow with the demo Project, listen to a drum loop plus bass for sync, record a 500-note playback on your laptop to check frame rate and playhead accuracy, and wake the Supabase project before a live demo
     - This task is done by the user, not the agent
     - _Requirements: 15.7, 16.2, 16.3, 5.7_
+  - [x] 39.7 Build the app shell and home page (user request)
+    - Branded home page shown after sign-in, collapsible sidebar, top navbar with profile menu, studio reachable from home
+    - Basic tests only
+    - _Requirements: 15.1, 15.2, 15.5_
 
 - [ ] 40. Checkpoint - Day 16 complete (all P0 work done)
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
@@ -602,7 +606,7 @@ Conventions used in this plan:
   - [ ]* 41.2 (P1) Implement multi-select in the piano roll
     - Select several notes, move or delete together as one history entry, preserve relative positions
     - _Requirements: 3.12_
-  - [ ]* 41.3 (P1) Write property test for undo
+  - [ ] 41.3 (P1) Write property test for undo
     - **Property 30: Undo restores the previous Project**
     - **Validates: Requirements 3.11, 3.12, 6.5, 8.9**
 
@@ -700,11 +704,11 @@ Conventions used in this plan:
 
 ### Final documentation
 
-- [ ] 53. Project documentation requested by the user
-  - [ ] 53.1 Write `docs/PROJECT_OVERVIEW.md`
+- [x] 53. Project documentation requested by the user
+  - [x] 53.1 Write `docs/PROJECT_OVERVIEW.md`
     - Cover product vision, target users, the problem, features, MVP boundaries (what is out of scope), and future direction
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.10_
-  - [ ] 53.2 Write `docs/ARCHITECTURE_OVERVIEW.md`
+  - [x] 53.2 Write `docs/ARCHITECTURE_OVERVIEW.md`
     - Concise developer reference: frontend module boundaries and dependency rules, Backend_API layers, data model and RLS, auth flow, AI pipeline and fallback, testing approach and shared vectors
     - _Requirements: 14.9, 24.4_
 

@@ -50,6 +50,17 @@ export const chordRootAt = (chords: readonly NoteDraft[], tick: number): PitchCl
   return best;
 };
 
+/**
+ * Semitones from the chord root up to its fifth: 6 for a diminished chord (the sounding
+ * pitch classes contain root+6 and not root+7), otherwise 7.
+ */
+const fifthIntervalAt = (chords: readonly NoteDraft[], tick: number, rootPc: PitchClass): number => {
+  const classes = new Set(
+    chords.filter((n) => n.startTick <= tick && tick < n.startTick + n.durationTick).map((n) => mod12(n.pitch)),
+  );
+  return classes.has(mod12(rootPc + 6)) && !classes.has(mod12(rootPc + 7)) ? 6 : 7;
+};
+
 /** Rhythm variants as [offset in ticks, duration, usesFifth]. */
 const eighth = PPQ / 2;
 const RHYTHMS: readonly (readonly (readonly [number, number, boolean])[])[] = [
@@ -80,9 +91,12 @@ export const generateBassline = (params: BasslineParams): NoteDraft[] => {
       ? (chordRootAt(params.chords as readonly NoteDraft[], start) ?? params.key)
       : params.key;
     const rootPitch = BASS_LOW + rootPc;
+    const fifthInterval = hasChords
+      ? fifthIntervalAt(params.chords as readonly NoteDraft[], start, rootPc)
+      : 7;
     for (const [offset, duration, fifth] of rhythm) {
       notes.push({
-        pitch: fifth ? rootPitch + 7 : rootPitch,
+        pitch: fifth ? rootPitch + fifthInterval : rootPitch,
         startTick: start + offset,
         durationTick: duration,
         velocity: BASS_VELOCITY,

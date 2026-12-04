@@ -3,6 +3,8 @@
 import logging
 import re
 import uuid
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -15,6 +17,7 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from app.api.v1 import ai, decisions, health, me, projects
 from app.config import Settings, get_settings
+from app.deps import start_pool_prewarm
 from app.errors import AppError
 from app.logging_config import AccessLogMiddleware, configure_logging
 from app.schemas.ai import register_ai_components
@@ -193,11 +196,21 @@ async def _unhandled_handler(request: Request, exc: Exception) -> JSONResponse:
     return _error_response(rid, 500, "internal_error", "Something went wrong on our side.")
 
 
+@asynccontextmanager
+async def _lifespan(app: FastAPI) -> AsyncIterator[None]:
+    # Open pooled DB connections in the background; startup never waits for or fails on them.
+    start_pool_prewarm(app)
+    yield
+    engine = getattr(app.state, "engine", None)
+    if engine is not None:
+        engine.dispose()  # close pooled connections cleanly so the pooler frees them at once
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     assert_no_exposed_secrets()
     settings = settings or get_settings()
     configure_logging(settings)
-    app = FastAPI(title="AI Music Co-Producer API", version="1.0.0")
+    app = FastAPI(title="AI Music Co-Producer API", version="1.0.0", lifespan=_lifespan)
     app.state.settings = settings
 
     app.add_exception_handler(AppError, _app_error_handler)

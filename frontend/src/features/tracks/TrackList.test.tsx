@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { act } from 'react';
 import { addNote, addTrack, newProject } from '../../store/actions';
 import { getState } from '../../store/projectStore';
@@ -79,6 +79,44 @@ describe('TrackList', () => {
     fireEvent.change(again, { target: { value: 'x'.repeat(51) } });
     fireEvent.blur(again);
     expect(getState().doc.tracks[0]!.name).toBe(track.name);
+  });
+
+  it('confirming deletion removes the track, its row and its notes; other tracks keep theirs (Req 4.8)', () => {
+    const melody = getState().doc.tracks.find((t) => t.type === 'melody')!;
+    const bass = getState().doc.tracks.find((t) => t.type === 'bass')!;
+    act(() => {
+      addNote(melody.id, { pitch: 60, startTick: 0, durationTick: 480, velocity: 100 });
+      addNote(melody.id, { pitch: 64, startTick: 480, durationTick: 480, velocity: 100 });
+      addNote(bass.id, { pitch: 36, startTick: 0, durationTick: 960, velocity: 90 });
+    });
+    const others = getState().doc.tracks.filter((t) => t.id !== melody.id);
+    render(<TrackList />);
+    fireEvent.click(screen.getByRole('button', { name: `Delete track ${melody.name}` }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Delete' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(getState().doc.tracks).toEqual(others);
+    expect(screen.queryByRole('button', { name: `Select track ${melody.name}` })).toBeNull();
+  });
+
+  it('Cancel and Escape both leave the project document and version unchanged (Req 4.9)', () => {
+    const melody = getState().doc.tracks.find((t) => t.type === 'melody')!;
+    act(() => {
+      addNote(melody.id, { pitch: 60, startTick: 0, durationTick: 480, velocity: 100 });
+    });
+    const before = getState();
+    render(<TrackList />);
+    const openConfirm = () => fireEvent.click(screen.getByRole('button', { name: `Delete track ${melody.name}` }));
+
+    openConfirm();
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }));
+    expect(getState().doc).toBe(before.doc);
+
+    openConfirm();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(getState().doc).toBe(before.doc);
+    expect(getState().meta.version).toBe(before.meta.version);
+    expect(screen.getByRole('button', { name: `Select track ${melody.name}` })).toBeInTheDocument();
   });
 
   it('selecting a track updates uiStore (Req 4.4)', () => {

@@ -7,6 +7,7 @@
 import { PPQ, barTicks } from '../../domain/ticks';
 import type { Note, PitchClass, ScaleId } from '../../domain/types';
 import { isInScale } from '../../theory/scales';
+import { CANVAS_COLOURS, TRACK_COLOURS } from '../../ui/theme';
 
 export const MAX_PITCH = 127;
 export const MAX_DEVICE_PIXEL_RATIO = 2;
@@ -32,17 +33,19 @@ export interface Viewport {
   scale: ScaleId;
 }
 
+/** Canvas colours from the shared theme (src/ui/theme.ts). `note` is the default note colour;
+ *  the piano roll passes the selected track's layer colour to drawNotes instead. */
 export const COLORS = {
-  background: '#1b1b22',
-  inScaleRow: '#262633',
-  rootRow: '#2f2f44',
-  beatLine: '#3a3a4a',
-  barLine: '#6a6a82',
-  note: '#4fb0ff',
-  noteSelected: '#ffd166',
-  playhead: '#ff5d73',
-  dragFill: 'rgba(79, 176, 255, 0.2)',
-  dragStroke: '#4fb0ff',
+  background: CANVAS_COLOURS.background,
+  inScaleRow: CANVAS_COLOURS.inScaleRow,
+  rootRow: CANVAS_COLOURS.rootRow,
+  beatLine: CANVAS_COLOURS.beatLine,
+  barLine: CANVAS_COLOURS.barLine,
+  note: TRACK_COLOURS.melody,
+  noteSelected: CANVAS_COLOURS.noteSelected,
+  playhead: CANVAS_COLOURS.playhead,
+  dragFill: CANVAS_COLOURS.dragFill,
+  dragStroke: CANVAS_COLOURS.dragStroke,
 } as const;
 
 export const BEAT_LINE_WIDTH = 1;
@@ -135,12 +138,13 @@ export const drawGrid = (ctx: DrawContext, vp: Viewport): void => {
   }
 };
 
-/** Layer 2: notes that overlap the viewport. */
+/** Layer 2: notes that overlap the viewport, in `noteColour` (the track's layer colour). */
 export const drawNotes = (
   ctx: DrawContext,
   vp: Viewport,
   notes: readonly Note[],
   selectedIds: ReadonlySet<string> = new Set(),
+  noteColour: string = COLORS.note,
 ): void => {
   ctx.clearRect(0, 0, vp.width, vp.height);
   const range = visibleRange(vp);
@@ -148,7 +152,7 @@ export const drawNotes = (
     const end = note.startTick + note.durationTick;
     if (end < range.tickStart || note.startTick > range.tickEnd) continue;
     if (note.pitch < range.pitchLow || note.pitch > range.pitchHigh) continue;
-    ctx.fillStyle = selectedIds.has(note.id) ? COLORS.noteSelected : COLORS.note;
+    ctx.fillStyle = selectedIds.has(note.id) ? COLORS.noteSelected : noteColour;
     ctx.fillRect(
       tickToX(note.startTick, vp),
       pitchToY(note.pitch, vp),

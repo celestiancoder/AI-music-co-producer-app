@@ -15,11 +15,19 @@ class Settings(BaseSettings):
     # Comma-separated list in the env var, e.g. "http://localhost:5173,https://app.example.com".
     allowed_origins: Annotated[list[str], NoDecode] = []
     max_body_bytes: int = 2 * 1024 * 1024  # Req 20.18 default 2 MB
-    db_connect_timeout_seconds: int = 3
-    # Pool settings (see .env.example). Used by app/db/session.py.
+    # Time allowed to open one connection. A far pooler needs about 6 round trips (TCP, SSL, TLS, auth):
+    # at 400 ms that is 2.4 s, so 3 s timed out on slow moments. /health has its own short budget.
+    db_connect_timeout_seconds: int = 10
+    # Pool settings (see .env.example and app/db/engine.py).
     db_pool_size: int = 5
     db_max_overflow: int = 5
     db_pool_timeout_seconds: int = 10
+    # Replace a pooled connection after this many seconds of age (a backstop; dead ones are caught by the ping).
+    db_pool_recycle_seconds: int = 1800
+    # Ping a pooled connection before reuse only if it sat idle at least this long. 0 = ping every reuse.
+    db_ping_after_idle_seconds: int = 30
+    # Connections opened in the background at startup, so the first request does not pay for them. 0 = off.
+    db_prewarm_connections: int = 2
     # "direct", "session" or "transaction" (transaction = Supabase pooler, no prepared statements).
     db_connection_mode: str = "direct"
     # Auth (see app/auth). Server-side only. Issuer is derived from supabase_url.

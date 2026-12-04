@@ -8,6 +8,7 @@ import {
   markSaved,
   moveNotes,
   newProject,
+  renameProject,
   renameTrack,
   resizeNote,
   setBpm,
@@ -21,9 +22,9 @@ import {
   toggleStep,
 } from './actions';
 import { getHistory } from './history';
-import { getState, isDirty } from './projectStore';
+import { DEFAULT_PROJECT_NAME, getState, isDirty } from './projectStore';
 import { applyCandidate } from './actions';
-import type { Suggestion } from '../domain/types';
+import type { PitchClass, ScaleId, Suggestion } from '../domain/types';
 
 const trackOf = (type: string) => getState().doc.tracks.find((t) => t.type === type)!;
 const note = { pitch: 60, startTick: 0, durationTick: 480, velocity: 100 };
@@ -42,6 +43,80 @@ describe('new project defaults (Req 1.1, 1.2, 1.7, 4.1)', () => {
     expect(pattern.stepCount).toBe(16);
     expect(Object.values(pattern.steps).every((row) => row.length === 16 && !row.some(Boolean))).toBe(true);
     expect(meta.version).toBe(0);
+  });
+
+  it('resets an edited project to the defaults, the default name and a clean state (Req 1.7)', () => {
+    setBpm(90);
+    setKey(5);
+    setScale('natural_minor');
+    addNote(trackOf('bass').id, note);
+    toggleStep(trackOf('drums').id, 'snare', 4);
+    addTrack('lead');
+    renameProject('Old song');
+
+    expect(newProject()).toEqual({ ok: true });
+    const { doc, meta } = getState();
+    expect(meta).toMatchObject({
+      name: DEFAULT_PROJECT_NAME,
+      projectId: null,
+      version: 0,
+      savedVersion: 0,
+      saveStatus: 'saved',
+    });
+    expect(isDirty()).toBe(false);
+    expect(doc.settings).toMatchObject({ bpm: 120, key: 0, scale: 'major' });
+    expect(doc.tracks.map((t) => t.type)).toEqual(['drums', 'bass', 'chords', 'melody']);
+    expect(doc.tracks.every((t) => t.notes.length === 0)).toBe(true);
+    expect(Object.values(trackOf('drums').drumPattern!.steps).flat().some(Boolean)).toBe(false);
+    expect(getHistory()).toHaveLength(0);
+  });
+
+  it('creates a project with a given name of 1 to 100 characters (Req 1.7)', () => {
+    expect(newProject('A').ok).toBe(true);
+    expect(getState().meta.name).toBe('A');
+    const longest = 'x'.repeat(100);
+    expect(newProject(longest).ok).toBe(true);
+    expect(getState().meta.name).toBe(longest);
+  });
+
+  it('rejects an empty or 101-character new project name and keeps the current project (Req 1.7)', () => {
+    setBpm(90);
+    const before = getState();
+    for (const bad of ['', 'x'.repeat(101)]) {
+      expect(newProject(bad)).toMatchObject({ ok: false, error: { field: 'name' } });
+    }
+    expect(getState()).toBe(before);
+  });
+
+  it('keeps the project name editable within 1 to 100 characters (Req 1.7)', () => {
+    expect(renameProject('x'.repeat(100)).ok).toBe(true);
+    expect(renameProject('My song').ok).toBe(true);
+    expect(getState().meta.name).toBe('My song');
+    const before = getState();
+    expect(renameProject('').ok).toBe(false);
+    expect(renameProject('x'.repeat(101)).ok).toBe(false);
+    expect(getState()).toBe(before);
+  });
+});
+
+describe('key and scale changes (Req 1.6)', () => {
+  it('leave pitch, start and duration of every note unchanged for all 12 keys and both scales', () => {
+    addNote(trackOf('bass').id, { pitch: 36, startTick: 0, durationTick: 960, velocity: 90 });
+    // C# and F# are outside C major, so a "snap to scale" bug would move them.
+    addNote(trackOf('chords').id, { pitch: 61, startTick: 1920, durationTick: 1920, velocity: 80 });
+    addNote(trackOf('melody').id, { pitch: 66, startTick: 240, durationTick: 120, velocity: 100 });
+    toggleStep(trackOf('drums').id, 'kick', 0);
+    const tracksBefore = getState().doc.tracks;
+
+    const scales: ScaleId[] = ['major', 'natural_minor'];
+    for (const scale of scales) {
+      for (let key = 0; key < 12; key++) {
+        expect(setKey(key as PitchClass).ok).toBe(true);
+        expect(setScale(scale).ok).toBe(true);
+        expect(getState().doc.settings).toMatchObject({ key, scale });
+        expect(getState().doc.tracks).toEqual(tracksBefore);
+      }
+    }
   });
 });
 
@@ -116,6 +191,18 @@ describe('tracks (Req 4.1, 4.2, 4.5, 4.8)', () => {
     for (const id of ids.slice(1)) expect(deleteTrack(id).ok).toBe(true);
     expect(deleteTrack(ids[0]!).ok).toBe(false);
     expect(getState().doc.tracks.length).toBe(1);
+  });
+
+  it('deleting a track removes its notes and leaves the other tracks unchanged (Req 4.8)', () => {
+    const melodyId = trackOf('melody').id;
+    addNote(melodyId, note);
+    addNote(melodyId, { ...note, pitch: 64 });
+    addNote(trackOf('bass').id, { ...note, pitch: 36 });
+    const others = getState().doc.tracks.filter((t) => t.id !== melodyId);
+
+    expect(deleteTrack(melodyId)).toEqual({ ok: true });
+    expect(getState().doc.tracks).toEqual(others);
+    expect(getState().doc.tracks.flatMap((t) => t.notes).map((n) => n.pitch)).toEqual([36]);
   });
 });
 

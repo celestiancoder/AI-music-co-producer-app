@@ -1,0 +1,61 @@
+/* Piano roll chrome around the canvases. Note colours on the canvas come from src/ui/theme.ts.
+   The wrapper has data-layer, so --layer-colour is the selected track's colour. */
+.pianoroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.pianoroll-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Grid division: a segmented control. The pressed option gets the accent outline. */
+.pianoroll-toolbar [role='group'] {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--color-input);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+.pianoroll-toolbar [role='group'] button {
+  min-height: 1.75rem;
+  min-width: 2.75rem;
+  padding: 0.2rem 0.6rem;
+  background: transparent;
+  border-color: transparent;
+}
+.pianoroll-toolbar [role='group'] button:hover:not(:disabled) {
+  background: var(--color-surface-3);
+}
+.pianoroll-toolbar [role='group'] button[aria-pressed='true'] {
+  background: var(--color-accent-tint);
+  border-color: var(--color-accent);
+}
+
+.pianoroll-velocity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+.pianoroll-velocity input {
+  width: 4rem;
+}
+.pianoroll-velocity [role='alert'] {
+  color: var(--color-danger);
+}
+
+.pianoroll-surface {
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--layer-colour, var(--color-border));
+  border-radius: var(--radius-md);
+}
+.pianoroll-surface:focus-visible {
+  outline-offset: -2px;
+}

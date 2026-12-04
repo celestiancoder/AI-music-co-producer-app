@@ -34,7 +34,9 @@ Check the migration files without connecting to a database: `docker compose run 
 ## Backend tests
 
 The pytest suite needs only Postgres: `docker compose up -d postgres`, then `cd backend; pytest`.
-From the host, the URL is `postgresql+psycopg://coproducer:coproducer_dev@localhost:5432/coproducer`.
+From the host, the URL is `postgresql+psycopg://coproducer:coproducer_dev@127.0.0.1:5432/coproducer`.
+Use `127.0.0.1`, not `localhost`: on Windows `localhost` tries IPv6 (`::1`) first, which the Compose port
+does not listen on, and every new connection then waits for the full connect timeout.
 
 ## Optional frontend dev server
 

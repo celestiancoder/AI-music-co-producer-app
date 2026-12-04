@@ -5,6 +5,9 @@ import { runAuth } from './authMessages';
 import { PrivacyNotice } from './PrivacyNotice';
 import { getSupabase } from './supabaseClient';
 import { SupportedBrowsersNote } from '../ui/BrowserNotes';
+import { Spinner } from '../ui/Feedback';
+import { BRAND_NAME, BRAND_TAGLINE, LoopmateMark } from '../ui/LoopmateLogo';
+import './auth.css';
 
 type Mode = 'sign-in' | 'sign-up' | 'reset';
 
@@ -14,13 +17,23 @@ const TITLES: Record<Mode, string> = {
   reset: 'Reset password',
 };
 
+/** What the screen says while a Supabase call is in flight. */
+const BUSY_TEXT: Record<Mode | 'guest', string> = {
+  'sign-in': 'Signing you in...',
+  'sign-up': 'Creating your account...',
+  reset: 'Sending the reset link...',
+  guest: 'Starting a guest session...',
+};
+
 export function SignIn({ unavailableNotice }: { unavailableNotice?: string }) {
   const [mode, setMode] = useState<Mode>('sign-in');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  // Which call is in flight. Both buttons stay disabled while any call runs.
+  const [pending, setPending] = useState<Mode | 'guest' | null>(null);
+  const busy = pending !== null;
 
   function switchMode(next: Mode) {
     setMode(next);
@@ -35,7 +48,7 @@ export function SignIn({ unavailableNotice }: { unavailableNotice?: string }) {
     if (email.trim() === '') return setError('Enter your email address.');
     if (mode !== 'reset' && password === '') return setError('Enter your password.');
 
-    setBusy(true);
+    setPending(mode);
     const auth = getSupabase().auth;
     let message: string | null;
     if (mode === 'sign-in') {
@@ -55,25 +68,33 @@ export function SignIn({ unavailableNotice }: { unavailableNotice?: string }) {
       );
       if (message === null) setInfo('If that email has an account, a reset link is on its way.');
     }
-    setBusy(false);
+    setPending(null);
     if (message) setError(message);
   }
 
   async function tryGuest() {
     setError(null);
     setInfo(null);
-    setBusy(true);
+    setPending('guest');
     const message = await runAuth(() => getSupabase().auth.signInAnonymously());
-    setBusy(false);
+    setPending(null);
     if (message) setError(message);
   }
 
   return (
     <main className="auth-screen">
-      <h1>AI Music Co-Producer</h1>
+      <h1>
+        <LoopmateMark size={26} />
+        {BRAND_NAME}
+      </h1>
+      <p className="auth-tagline">{BRAND_TAGLINE}</p>
       <h2>{TITLES[mode]}</h2>
-      {unavailableNotice && <p role="alert">{unavailableNotice}</p>}
-      <form onSubmit={(e) => void submit(e)} noValidate>
+      {unavailableNotice && (
+        <p role="alert" className="notice notice-error">
+          {unavailableNotice}
+        </p>
+      )}
+      <form onSubmit={(e) => void submit(e)} noValidate aria-busy={busy}>
         <label>
           Email
           <input
@@ -94,31 +115,45 @@ export function SignIn({ unavailableNotice }: { unavailableNotice?: string }) {
             />
           </label>
         )}
-        <button type="submit" disabled={busy}>
+        <button type="submit" className="btn-primary btn-lg btn-block" disabled={busy}>
+          {pending !== null && pending !== 'guest' && <Spinner />}
           {mode === 'reset' ? 'Send reset link' : TITLES[mode]}
         </button>
       </form>
-      {error && <p role="alert">{error}</p>}
-      {info && <p role="status">{info}</p>}
-      <p>
+      {/* Live line for the in-flight call. Not role="status": that role is kept for the result message below. */}
+      <p className="busy-note" aria-live="polite">
+        {pending ? BUSY_TEXT[pending] : ''}
+      </p>
+      {error && (
+        <p role="alert" className="notice notice-error">
+          {error}
+        </p>
+      )}
+      {info && (
+        <p role="status" className="notice">
+          {info}
+        </p>
+      )}
+      <p className="auth-links">
         {mode !== 'sign-in' && (
-          <button type="button" onClick={() => switchMode('sign-in')}>
+          <button type="button" className="btn-ghost" onClick={() => switchMode('sign-in')}>
             Back to sign in
           </button>
         )}
         {mode !== 'sign-up' && (
-          <button type="button" onClick={() => switchMode('sign-up')}>
+          <button type="button" className="btn-ghost" onClick={() => switchMode('sign-up')}>
             Create an account
           </button>
         )}
         {mode !== 'reset' && (
-          <button type="button" onClick={() => switchMode('reset')}>
+          <button type="button" className="btn-ghost" onClick={() => switchMode('reset')}>
             Forgot password?
           </button>
         )}
       </p>
       <hr />
-      <button type="button" disabled={busy} onClick={() => void tryGuest()}>
+      <button type="button" className="btn-lg btn-block" disabled={busy} onClick={() => void tryGuest()}>
+        {pending === 'guest' && <Spinner />}
         Try as guest
       </button>
       <PrivacyNotice />

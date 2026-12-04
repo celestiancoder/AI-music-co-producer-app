@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "lint:deps": "depcruise src --config .dependency-cruiser.cjs",
     "test": "vitest --run",
+    "test:contract": "node scripts/check-api.mjs",
     "gen:api": "node scripts/gen-api.mjs",
     "gen:vectors": "node scripts/gen-vectors.mjs"
   },

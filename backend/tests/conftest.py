@@ -62,8 +62,11 @@ from app.deps import get_token_verifier  # noqa: E402
 from app.main import create_app  # noqa: E402
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
+# 127.0.0.1, not "localhost": on Windows "localhost" resolves to ::1 first, the Compose port is bound
+# to 127.0.0.1 only, and psycopg then waits the full connect_timeout on ::1 before trying IPv4
+# (measured: 3.08 s per new connection with a 3 s timeout, 0.02 s with 127.0.0.1).
 DEFAULT_TEST_DATABASE_URL = (
-    "postgresql+psycopg://coproducer:coproducer_dev@localhost:"
+    "postgresql+psycopg://coproducer:coproducer_dev@127.0.0.1:"
     f"{os.environ.get('POSTGRES_PORT', '5432')}/coproducer"
 )
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}

@@ -1,0 +1,287 @@
+/* App shell: top bar, collapsible sidebar, content area. Colours, spacing and radii come from the
+   tokens in src/ui/theme.css. The studio keeps its 1280x720 layout inside the content area. */
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--color-bg);
+}
+/* The studio needs 1280 by 720: the sidebar rail (56px) plus a 1224px studio. Smaller windows scroll. */
+.shell[data-view='studio'] {
+  min-width: 1280px;
+  min-height: 720px;
+}
+
+.app-loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+}
+.app-loading .loading-status {
+  font-size: var(--font-size-md);
+}
+
+/* ---------- Top bar ---------- */
+
+.navbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--navbar-height);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-chrome);
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: var(--font-size-sm);
+}
+.navbar-home {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm, 6px);
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.navbar-home:hover {
+  opacity: 0.8;
+}
+.navbar-home:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.navbar-toggle {
+  min-width: 2rem;
+  padding: 0.35rem;
+  font-size: 1.1rem;
+}
+.navbar-title {
+  padding-left: var(--space-3);
+  color: var(--color-text-muted);
+  border-left: 1px solid var(--color-border);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+}
+.navbar .project-bar {
+  flex-wrap: nowrap;
+  margin-left: var(--space-3);
+}
+.navbar .project-bar [data-testid='save-status'] {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* Profile menu */
+.profile-menu {
+  position: relative;
+}
+.profile-trigger {
+  padding: 2px;
+  min-height: 0;
+  border-radius: 50%;
+  background: transparent;
+  border-color: transparent;
+}
+.profile-trigger:hover:not(:disabled) {
+  background: var(--color-surface-3);
+  border-color: transparent;
+}
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: var(--color-on-accent);
+  background: linear-gradient(135deg, var(--color-accent), var(--layer-chords));
+  border-radius: 50%;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  line-height: 1;
+}
+.avatar .icon {
+  font-size: 1.1rem;
+}
+.avatar-lg {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: var(--font-size-md);
+}
+.profile-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 20rem;
+  padding: var(--space-4);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  outline: none;
+  animation: pop 140ms var(--ease-out) both;
+}
+.profile-who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+.profile-who p {
+  margin: 0;
+}
+.profile-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.profile-type {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+.profile-panel .privacy-notice summary {
+  padding: 0.3rem 0.4rem;
+  color: var(--color-text-muted);
+}
+.profile-panel .privacy-notice summary:hover {
+  color: var(--color-text);
+}
+.profile-panel .privacy-notice p {
+  margin: var(--space-2) 0 0;
+  padding: 0 0.4rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+}
+.profile-panel .sign-out button {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Body: sidebar and content ---------- */
+
+.shell-body {
+  flex: 1 1 0;
+  display: flex;
+  min-height: 0;
+}
+
+.sidebar {
+  flex: none;
+  width: var(--sidebar-width);
+  overflow: hidden;
+  background: var(--color-sidebar);
+  border-right: 1px solid var(--color-border-subtle);
+  transition: width var(--transition-slow);
+}
+.sidebar[data-collapsed='true'] {
+  width: var(--sidebar-width-collapsed);
+}
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-2);
+}
+.sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sidebar-bottom {
+  margin-top: auto;
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.4rem 0.75rem;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+.sidebar-item .icon {
+  font-size: 1.05rem;
+}
+.sidebar-item:hover {
+  color: var(--color-text);
+  background: var(--color-nav-hover);
+}
+.sidebar-item[aria-current='page'] {
+  color: var(--color-text);
+  background: var(--color-nav-active);
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+.sidebar-label {
+  opacity: 1;
+  transition: opacity var(--transition-slow);
+}
+/* Collapsed: the rail clips the label, so fade it out. It stays in the page for screen readers. */
+.sidebar[data-collapsed='true'] .sidebar-label {
+  opacity: 0;
+}
+
+.shell-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.shell-content {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  outline: none;
+}
+/* In the studio the content is a column: the hint row, then the studio filling the rest. */
+.shell[data-view='studio'] .shell-content {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-label,
+  .sidebar-item {
+    transition: none;
+  }
+  .profile-panel {
+    animation: none;
+  }
+}

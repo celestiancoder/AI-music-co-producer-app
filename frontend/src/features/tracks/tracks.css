@@ -1,73 +1,140 @@
+/* Track list and mixer. Each row has data-layer, so --layer-colour is that track type's colour
+   (see theme.css). Colours and spacing come from the theme tokens. */
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
 .track-add {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+.track-add label {
+  flex-basis: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+.track-add select {
+  flex: 1;
+  min-width: 0;
 }
 .track-rows {
   list-style: none;
-  margin: 0.5rem 0 0;
+  margin: var(--space-1) 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: var(--space-2);
 }
 .track-row {
-  border: 1px solid #d9dce5;
-  border-radius: 4px;
-  padding: 0.4rem;
+  padding: var(--space-2);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--layer-colour, var(--color-border-strong));
+  border-radius: var(--radius-md);
 }
 .track-row.selected {
-  border-color: #3b5bdb;
-  background: #eef1ff;
+  background: var(--color-surface-3);
+  border-color: var(--color-accent);
+  border-left-color: var(--layer-colour, var(--color-accent));
+  box-shadow: 0 0 0 1px var(--color-accent);
 }
 .track-row-main {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: var(--space-1);
 }
+
+/* The type chip in the layer colour. It is also the "select this track" button. */
+.track-select {
+  flex: none;
+  min-width: 4.25rem;
+  min-height: 1.75rem;
+  padding: 0.2rem 0.55rem;
+  color: var(--color-on-layer);
+  background: var(--layer-colour, var(--color-surface-3));
+  border-color: var(--layer-colour, var(--color-border-strong));
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.track-select:hover:not(:disabled),
+.track-select[aria-pressed='true'] {
+  color: var(--color-on-layer);
+  background: var(--layer-colour, var(--color-surface-3));
+  border-color: var(--layer-colour, var(--color-border-strong));
+}
+.track-select:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+/* Selected: a ring around the chip (shape cue as well as colour). */
+.track-select[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 2px var(--color-surface-3),
+    0 0 0 4px var(--layer-colour, var(--color-accent));
+}
+
 .track-name {
   flex: 1;
   min-width: 0;
-  font: inherit;
+  min-height: 1.75rem;
   padding: 0.2rem 0.4rem;
+  font-size: var(--font-size-sm);
+}
+.track-delete {
+  min-height: 1.75rem;
+  padding: 0.2rem 0.45rem;
+  font-size: var(--font-size-xs);
 }
 .track-row-extras {
   min-height: 0;
 }
+.track-row .field-error {
+  margin-top: var(--space-1);
+}
+
 .mixer-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.3rem;
-  font-size: 0.75rem;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-xs);
 }
 .mixer-volume {
   flex: 1;
   min-width: 4rem;
   max-width: 100%;
+  accent-color: var(--layer-colour, var(--color-accent));
 }
 .mixer-toggle {
-  min-width: 1.6rem;
+  min-width: 1.75rem;
+  min-height: 1.5rem;
   padding: 0.1rem 0.3rem;
-  font: inherit;
-  font-weight: 600;
+  font-size: var(--font-size-xs);
+  font-weight: 700;
 }
 .mixer-mute[aria-pressed='true'] {
-  background: #ffe3e3;
-  border-color: #c92a2a;
+  color: var(--color-danger);
+  background: var(--color-danger-tint);
+  border-color: var(--color-danger);
 }
 .mixer-solo[aria-pressed='true'] {
-  background: #fff3bf;
-  border-color: #e67700;
+  color: var(--color-warning);
+  background: var(--color-warning-tint);
+  border-color: var(--color-warning);
 }
-.mixer-strip.silenced {
+/* Dim the controls of a track silenced by solo, but keep the hint text at full contrast. */
+.mixer-strip.silenced > :not(.mixer-hint) {
   opacity: 0.55;
 }
 .mixer-hint {
   flex-basis: 100%;
   font-style: italic;
-  color: #5c6070;
+  color: var(--color-text-muted);
 }

@@ -1,0 +1,53 @@
+/* Studio backdrop: BeatBars full-bleed behind the panels, strongly blurred and dim, only while playing.
+   The panels stay readable: their backgrounds are only slightly see-through. No z-index is used, so
+   no new stacking contexts: the backdrop comes first in the DOM and everything else paints over it. */
+
+.studio-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 1224px; /* same as .studio */
+}
+.studio-stage > :not(.studio-backdrop) {
+  position: relative;
+}
+
+.studio-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 700ms ease-out;
+}
+.studio-backdrop[data-playing='true'] {
+  opacity: 0.3;
+}
+.studio-backdrop-bars {
+  /* Scaled up a little so the blur does not fade out at the edges. */
+  transform: scale(1.12);
+  filter: blur(24px);
+}
+
+/* Panels let a hint of the backdrop through. Text stays well above AA contrast on them. */
+.studio-stage .studio-body .slot {
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-backdrop {
+    transition: none;
+  }
+}
+
+/* Studio text: a little larger than before (+0.5px), but tighter than the home page so everything fits 1280x720 without page scroll. */
+.studio-stage {
+  --font-size-xs: 0.78rem; /* 12.5px */
+  --font-size-sm: 0.84rem; /* 13.5px */
+  --font-size-md: 0.9rem; /* 14.5px */
+  --font-size-lg: 1.03rem;
+  --font-size-xl: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}

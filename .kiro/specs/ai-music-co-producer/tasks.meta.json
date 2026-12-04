@@ -47,6 +47,31 @@
     "31.5 Write property test for rejection avoidance": {
       "status": "passed",
       "lastRunTimestamp": 1796362680113
+    },
+    "8.5 Write property test for scheduling": {
+      "status": "passed",
+      "lastRunTimestamp": 1796398363569
+    },
+    "17.6 Write property tests for concurrency, duplication and pagination": {
+      "status": "passed",
+      "lastRunTimestamp": 1796402634778
+    },
+    "31.7 Write property test for the memory summary": {
+      "status": "passed",
+      "lastRunTimestamp": 1796403871258
+    },
+    "31.6 Write property test for rule-based scoring": {
+      "status": "passed",
+      "lastRunTimestamp": 1796403894234
+    },
+    "20.5 Write property test for bassline generation": {
+      "status": "failed",
+      "failingExample": "Counterexample: [[{\"degree\":1,\"inversion\":0,\"octave\":0}], seed 0, variant 10] -> key 0 (C) natural_minor, bar 0 chord is D diminished (D F Ab). generateBassline (variant 10 % 3 = 1, root and fifth) plays D (38) then {\"pitch\":45,\"startTick\":960,\"durationTick\":960,\"velocity\":100}. Pitch 45 = A, which is not in C natural minor and is not the chord's fifth (Ab). Cause: bass.ts always adds a perfect fifth (rootPitch + 7); a diminished triad's fifth is 6 semitones. The no-chords property and the beat-1 chord-root check pass.",
+      "lastRunTimestamp": 1796403911473
+    },
+    "22.4 Write property test for snapshot statistics": {
+      "status": "passed",
+      "lastRunTimestamp": 1796403927357
     }
   },
   "executionHistory": {
@@ -640,6 +665,16 @@
         "executionId": "894a7cfe-8979-407b-9888-b598d26895b1",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796196264268
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397848711
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796402690443
       }
     ],
     "14.4 Backend test infrastructure on Docker Postgres": [
@@ -1953,19 +1988,54 @@
     ],
     "39.3 Finish single-screen layout and error messaging": [
       {
-        "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
+        "executionId": "0ecc6bae-b4cb-435a-993a-8a3908e0284a",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
-        "timestamp": 1796189113349
+        "timestamp": 1796406856995
       },
       {
-        "executionId": "73254f01-a8db-4734-8519-cef6efc75e32",
+        "executionId": "0ecc6bae-b4cb-435a-993a-8a3908e0284a",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
-        "timestamp": 1796377518252
+        "timestamp": 1796407194097
       },
       {
-        "executionId": "73254f01-a8db-4734-8519-cef6efc75e32",
+        "executionId": "889748c8-c59d-476a-a19f-bfe3292943b8",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
-        "timestamp": 1796378051663
+        "timestamp": 1796407267549
+      },
+      {
+        "executionId": "889748c8-c59d-476a-a19f-bfe3292943b8",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796407520055
+      },
+      {
+        "executionId": "98c22298-188e-4861-bc22-ba80cefd28df",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796407629112
+      },
+      {
+        "executionId": "98c22298-188e-4861-bc22-ba80cefd28df",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796407861822
+      },
+      {
+        "executionId": "97888a0c-4060-4f09-afa3-cee932fb9fb9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796407954786
+      },
+      {
+        "executionId": "97888a0c-4060-4f09-afa3-cee932fb9fb9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408375313
+      },
+      {
+        "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408592825
+      },
+      {
+        "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408994449
       }
     ],
     "39.4 Write `docs/glossary.md`": [
@@ -2000,6 +2070,16 @@
         "executionId": "73254f01-a8db-4734-8519-cef6efc75e32",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796377518061
+      },
+      {
+        "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408592987
+      },
+      {
+        "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408994944
       }
     ],
     "39.6 [USER] Rehearse the demo and record performance": [
@@ -2028,6 +2108,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189114441
+      },
+      {
+        "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408593888
+      },
+      {
+        "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408996484
       }
     ],
     "53.2 Write `docs/ARCHITECTURE_OVERVIEW.md`": [
@@ -2035,6 +2125,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189114532
+      },
+      {
+        "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408594187
+      },
+      {
+        "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408997179
       }
     ],
     "54. Final checkpoint - Ensure all tests pass": [
@@ -2340,6 +2440,288 @@
         "executionId": "73254f01-a8db-4734-8519-cef6efc75e32",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796373677646
+      }
+    ],
+    "6.3 Write unit tests for the store actions and controls": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397823030
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397850714
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796402691453
+      }
+    ],
+    "8.5 Write property test for scheduling": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397823198
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397850967
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796402689711
+      }
+    ],
+    "10.5 Write tests for mixer and BPM wiring": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397823502
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796402696716
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403577038
+      }
+    ],
+    "12.5 Write unit tests for piano roll geometry and interactions": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397824097
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796402697220
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403574375
+      }
+    ],
+    "17.6 Write property tests for concurrency, duplication and pagination": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397824632
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397849599
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796402692537
+      }
+    ],
+    "17.7 Write API tests for project endpoints and errors": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397825430
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796402693451
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403575632
+      }
+    ],
+    "17.8 Write the OpenAPI-to-TypeScript contract test": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397826974
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796402694415
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403574586
+      }
+    ],
+    "18.3 Write Vitest tests for `ApiStorageAdapter`": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397828014
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796402695927
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403574764
+      }
+    ],
+    "20.5 Write property test for bassline generation": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397828937
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403577633
+      },
+      {
+        "executionId": "9d9e919b-6c2c-41c7-809b-2b5c478060ab",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796404102369
+      },
+      {
+        "executionId": "9d9e919b-6c2c-41c7-809b-2b5c478060ab",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796404742174
+      }
+    ],
+    "20.7 Write unit tests for theory": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397829843
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403579020
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403971377
+      }
+    ],
+    "22.4 Write property test for snapshot statistics": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397830736
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403579981
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403970095
+      }
+    ],
+    "27.9 Write property test for preview and accept": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397831682
+      }
+    ],
+    "29.7 Write property test for thumbnail bounds and text alternative": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397832660
+      }
+    ],
+    "29.8 Write component tests for the card and accept flow": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397833634
+      }
+    ],
+    "31.6 Write property test for rule-based scoring": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397834436
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403581012
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403970457
+      }
+    ],
+    "31.7 Write property test for the memory summary": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397835720
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403581628
+      },
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403970749
+      }
+    ],
+    "37.3 Fill API test gaps": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397836572
+      }
+    ],
+    "37.4 Fill frontend test gaps": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397837691
+      }
+    ],
+    "37.5 Add bundle size and API latency checks": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796397838214
+      }
+    ],
+    "10. Drum sequencer, playhead and mixer": [
+      {
+        "executionId": "7bb90b10-8aaf-4a86-97c5-c81a79a33f11",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796403577242
+      }
+    ],
+    "53. Project documentation requested by the user": [
+      {
+        "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796408997566
       }
     ]
   }

@@ -1,0 +1,510 @@
+/* Dark studio theme: design tokens and base element styles. Imported once, first, by main.tsx.
+   Every colour in the app comes from the tokens below. Canvas and SVG drawing cannot read CSS
+   variables cheaply, so src/ui/theme.ts holds the same hex values; theme.test.ts fails if they drift.
+   Contrast (WCAG 2.1): body text 4.5:1 or more and controls 3:1 or more on every surface below.
+   Base element rules use :where() so they have zero specificity and any component class wins. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, darkest to lightest */
+  --color-bg: #0e0f12; /* app background and the gaps between panels */
+  --color-chrome: #131418; /* top bars */
+  --color-surface: #17191e; /* panels and modals */
+  --color-surface-2: #1f2229; /* cards, rows, default buttons */
+  --color-surface-3: #282c35; /* hover */
+  --color-surface-4: #323743; /* pressed */
+  --color-input: #101216; /* text fields and thumbnails (recessed) */
+
+  --color-border: #2a2e37; /* decorative dividers */
+  --color-border-strong: #737987; /* control outlines: 3:1 or more on every surface */
+  --color-border-hover: #8a909c;
+
+  --color-text: #ecedef;
+  --color-text-muted: #a3a8b4; /* 5.9:1 or more on every surface */
+  --color-text-disabled: #6c717d;
+
+  /* The one accent colour: primary actions (Ask the co-producer, Accept, Save, Play) */
+  --color-accent: #ff6b57;
+  --color-accent-hover: #ff8270;
+  --color-accent-active: #f05a46;
+  --color-accent-tint: rgba(255, 107, 87, 0.16);
+  --color-accent-glow: rgba(255, 107, 87, 0.35);
+  --color-on-accent: #16110f; /* dark text on the accent: 6.7:1 */
+  --color-focus: #ffb4a6;
+
+  --color-danger: #ff8a8a;
+  --color-danger-tint: rgba(255, 138, 138, 0.14);
+  --color-warning: #f5d58a;
+  --color-warning-tint: rgba(245, 213, 138, 0.14);
+  --color-warning-bg: #2a2110;
+  --color-warning-border: #6b5518;
+
+  /* One colour per layer (track type). Same values as TRACK_COLOURS in theme.ts. */
+  --layer-drums: #fb923c;
+  --layer-bass: #60a5fa;
+  --layer-chords: #c084fc;
+  --layer-melody: #4ade80;
+  --layer-lead: #f472b6;
+  --color-on-layer: #111317; /* text on a layer colour: 7:1 or more */
+  --color-thumb-cell: #2a2e37; /* inactive thumbnail cells and bar lines */
+
+  --font-sans: 'Inter', 'Segoe UI Variable Text', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Inter Display', 'Inter', 'Segoe UI Variable Display', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  --font-size-xs: 0.8125rem; /* 13px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-md: 0.9375rem; /* 15px, body */
+  --font-size-lg: 1.0625rem; /* 17px */
+  --font-size-xl: 1.375rem; /* 22px */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --transition-fast: 120ms ease-out;
+
+  /* App shell and home page (Loopmate). Attio-like calm greys for the chrome, ElevenLabs-like glow for the hero. */
+  --color-sidebar: #101115; /* sidebar rail, darker than the top bar */
+  --color-border-subtle: #22252d; /* hairlines between chrome areas */
+  --color-nav-hover: #1a1c22;
+  --color-nav-active: #232730;
+  --color-glow-violet: rgba(192, 132, 252, 0.22); /* soft secondary glow, from the chords colour */
+  --color-glow-blue: rgba(96, 165, 250, 0.16); /* soft secondary glow, from the bass colour */
+  --gradient-hero:
+    radial-gradient(60% 70% at 78% 18%, var(--color-glow-violet), transparent 70%),
+    radial-gradient(50% 60% at 22% 0%, var(--color-accent-tint), transparent 70%),
+    radial-gradient(45% 55% at 90% 80%, var(--color-glow-blue), transparent 70%);
+  --gradient-headline: linear-gradient(180deg, #ffffff 0%, #ffb4a6 140%);
+  /* BeatBars visual: red at the centre line, through the accent, to yellow at the tips. Same values as BEAT_COLOURS in theme.ts. */
+  --beat-red: #e5322d;
+  --beat-orange: #ff9a3c;
+  --beat-yellow: #ffd23f;
+  --beat-star: #ffe9cf;
+  --beat-light: #ffd9c2;
+  --beat-white: #fff3ea;
+  --navbar-height: 3rem;
+  --sidebar-width: 14rem;
+  --sidebar-width-collapsed: 3.5rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-hero: clamp(2.5rem, 5vw, 4.25rem);
+  --line-body: 1.55;
+  --line-tight: 1.15;
+  --tracking-heading: -0.02em;
+  --tracking-eyebrow: 0.12em;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 240ms var(--ease-out);
+}
+
+/* Layer colour lookup: any element with data-layer gets --layer-colour. */
+[data-layer='drums'] {
+  --layer-colour: var(--layer-drums);
+}
+[data-layer='bass'] {
+  --layer-colour: var(--layer-bass);
+}
+[data-layer='chords'] {
+  --layer-colour: var(--layer-chords);
+}
+[data-layer='melody'] {
+  --layer-colour: var(--layer-melody);
+}
+[data-layer='lead'] {
+  --layer-colour: var(--layer-lead);
+}
+
+/* ---------- Base elements ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: var(--line-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+/* Numbers that change (BPM, time, counters) keep a fixed width so they do not jitter. */
+:where(input[type='number'], output, time, .tabular) {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The studio fits 1280x720 without scrolling. Smaller windows and the sign-in screen can scroll here. */
+#root {
+  overflow: auto;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-surface-4) transparent;
+}
+
+:where(h1, h2, h3) {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  line-height: var(--line-tight);
+  font-weight: 700;
+  letter-spacing: var(--tracking-heading);
+}
+
+:where(code) {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: var(--color-surface-3);
+}
+
+:where(hr) {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: var(--space-4) 0;
+}
+
+:where(summary) {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+/* Buttons: secondary style by default. Add .btn-primary, .btn-ghost or .btn-danger for the others. */
+:where(button) {
+  font: inherit;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  min-height: 2rem;
+  padding: 0.35rem 0.8rem;
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+:where(button:hover:not(:disabled)) {
+  background: var(--color-surface-3);
+  border-color: var(--color-border-hover);
+}
+:where(button:active:not(:disabled)) {
+  background: var(--color-surface-4);
+}
+:where(button[aria-pressed='true']) {
+  background: var(--color-accent-tint);
+  border-color: var(--color-accent);
+}
+:where(button:disabled) {
+  color: var(--color-text-disabled);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  font-weight: 650;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+.btn-primary:active:not(:disabled) {
+  background: var(--color-accent-active);
+  border-color: var(--color-accent-active);
+}
+.btn-primary:disabled {
+  color: var(--color-text-disabled);
+  background: var(--color-surface-3);
+  border-color: var(--color-surface-3);
+}
+
+.btn-ghost {
+  color: var(--color-text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+.btn-ghost:hover:not(:disabled) {
+  color: var(--color-text);
+  background: var(--color-surface-3);
+  border-color: transparent;
+}
+
+.btn-danger {
+  color: var(--color-danger);
+  background: transparent;
+  border-color: var(--color-danger);
+}
+.btn-danger:hover:not(:disabled) {
+  background: var(--color-danger-tint);
+  border-color: var(--color-danger);
+}
+
+.btn-block {
+  width: 100%;
+}
+.btn-lg {
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-md);
+}
+
+/* Text fields and selects */
+:where(input:not([type='range'], [type='checkbox'], [type='radio']), select, textarea) {
+  font: inherit;
+  font-size: var(--font-size-md);
+  min-height: 2rem;
+  padding: 0.3rem 0.55rem;
+  color: var(--color-text);
+  background: var(--color-input);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+}
+:where(input, select, textarea):where(:hover:not(:disabled)) {
+  border-color: var(--color-border-hover);
+}
+:where(input, select, textarea):where(:disabled) {
+  color: var(--color-text-disabled);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+:where(input[aria-invalid='true'], select[aria-invalid='true']) {
+  border-color: var(--color-danger);
+}
+::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+:where(select) {
+  cursor: pointer;
+}
+:where(input[type='range']) {
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Visible keyboard focus everywhere (3:1 or more against every background). */
+:where(:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+:where(:focus:not(:focus-visible)) {
+  outline: none;
+}
+
+/* ---------- Shared feedback pieces (src/ui/Feedback.tsx) ---------- */
+
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.spinner {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: spin 0.8s linear infinite;
+}
+
+.loading-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.skeleton-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 var(--space-3);
+}
+.skeleton-row {
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-3);
+  animation: pulse 1.1s ease-in-out infinite alternate;
+}
+.skeleton-row:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.skeleton-row:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+}
+.notice-error {
+  background: var(--color-danger-tint);
+  border-color: var(--color-danger);
+}
+
+.empty-state {
+  margin: var(--space-2) 0 var(--space-3);
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+.empty-state p {
+  margin: 0 0 var(--space-1);
+}
+.empty-state .empty-state-title {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: var(--font-size-md);
+}
+
+/* Floating status pill (starter project set-up). */
+.toast-status {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-4);
+  z-index: 950;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-modal);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* No spinning, pulsing or sliding for people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner,
+  .skeleton-row,
+  .transport-btn.active::after {
+    animation: none;
+  }
+  :where(button, input, select, textarea) {
+    transition: none;
+  }
+}
+
+/* ---------- Loopmate brand and shared shell pieces ---------- */
+
+.icon-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand-mark {
+  flex: none;
+}
+
+/* Hidden visually, still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* First tab stop in the signed-in app. */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1200;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-radius: var(--radius-sm);
+  font-weight: 650;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}

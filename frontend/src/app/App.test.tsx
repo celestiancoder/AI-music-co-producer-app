@@ -40,6 +40,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllEnvs();
+  window.location.hash = '';
 });
 
 describe('App auth gate', () => {
@@ -58,9 +59,12 @@ describe('App auth gate', () => {
   });
 
   it('shows the studio and sign-out for a registered user, without the guest banner', async () => {
+    // Task 39.7: sign-in now lands on the home page, so go to the studio address. Sign out is in the profile menu.
+    window.location.hash = '#/studio';
     auth.getSession.mockResolvedValue({ data: { session: sessionFor(false) } });
     render(<App />);
     expect(await screen.findByRole('heading', { name: 'AI Music Co-Producer' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Account menu' }));
     expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
     expect(screen.queryByText(/tied to this browser/)).not.toBeInTheDocument();
   });
@@ -74,7 +78,8 @@ describe('App auth gate', () => {
   it('signs out through Supabase', async () => {
     auth.getSession.mockResolvedValue({ data: { session: sessionFor(false) } });
     render(<App />);
-    fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Account menu' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sign out' }));
     expect(auth.signOut).toHaveBeenCalledTimes(1);
   });
 });

@@ -2,41 +2,78 @@
 // and clears them after a confirmation. All text is plain text.
 import { useState } from 'react';
 import type { DecisionRecord } from '../../domain/types';
+import { LoadingStatus, SkeletonRows, Spinner } from '../../ui/Feedback';
 import { Modal } from '../../ui/Modal';
 import { OUTCOME_WORDS, featureWords } from './decisionWords';
 
 export { featureWords };
+
+export const LOADING_CHOICES_MESSAGE = 'Loading your past choices...';
 
 interface Props {
   /** The shared loaded list, newest first. Null until loaded. */
   records: DecisionRecord[] | null;
   error: string | null;
   onClear(): Promise<void>;
+  /** Loads the list again after a failed load. Without it no Retry button is shown. */
+  onRetry?(): void;
 }
 
-export function DecisionMemory({ records, error, onClear }: Props) {
+export function DecisionMemory({ records, error, onClear, onRetry }: Props) {
   const [open, setOpen] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [clearing, setClearing] = useState(false);
 
   const clear = async () => {
-    await onClear();
-    setConfirming(false);
+    setClearing(true);
+    try {
+      await onClear();
+    } finally {
+      setClearing(false);
+      setConfirming(false);
+    }
   };
   const close = () => {
     setOpen(false);
     setConfirming(false);
   };
 
+  const loading = records === null && error === null;
+  const loadFailed = records === null && error !== null;
+
   return (
     <div className="decision-memory">
-      <button type="button" onClick={() => setOpen(true)}>
+      <button type="button" className="btn-block" onClick={() => setOpen(true)} aria-busy={loading}>
+        {loading && <Spinner />}
         Your past choices{records ? ` (${records.length})` : ''}
       </button>
       {open && (
         <Modal labelledBy="decision-memory-title" onEscape={close}>
           <h2 id="decision-memory-title">Your past choices</h2>
-          {error && <p role="alert">{error}</p>}
-          {records && <p>{records.length === 1 ? '1 record' : `${records.length} records`}</p>}
+          {loading && (
+            <>
+              <LoadingStatus>{LOADING_CHOICES_MESSAGE}</LoadingStatus>
+              <SkeletonRows count={3} />
+            </>
+          )}
+          {clearing && <LoadingStatus>Clearing memory...</LoadingStatus>}
+          {error && (
+            <p role="alert" className="notice notice-error">
+              <span>{error}</span>
+              {loadFailed && onRetry && (
+                <button type="button" onClick={onRetry}>
+                  Retry
+                </button>
+              )}
+            </p>
+          )}
+          {records && <p className="decision-count">{records.length === 1 ? '1 record' : `${records.length} records`}</p>}
+          {records && records.length === 0 && (
+            <div className="empty-state">
+              <p className="empty-state-title">No past choices yet</p>
+              <p>When you accept, reject or refine an idea, it shows up here.</p>
+            </div>
+          )}
           {records && records.length > 0 && (
             <ul className="decision-list" aria-label="Past choices">
               {records.map((r) => {
@@ -54,10 +91,10 @@ export function DecisionMemory({ records, error, onClear }: Props) {
             <div role="group" aria-label="Confirm clear memory">
               <p>Clear all past choices for this project? The co-producer will forget them.</p>
               <div className="modal-actions">
-                <button type="button" onClick={() => void clear()} autoFocus>
+                <button type="button" className="btn-danger" onClick={() => void clear()} disabled={clearing} autoFocus>
                   Yes, clear memory
                 </button>
-                <button type="button" onClick={() => setConfirming(false)}>
+                <button type="button" onClick={() => setConfirming(false)} disabled={clearing}>
                   Keep memory
                 </button>
               </div>
@@ -66,6 +103,7 @@ export function DecisionMemory({ records, error, onClear }: Props) {
             <div className="modal-actions">
               <button
                 type="button"
+                className="btn-ghost"
                 onClick={() => setConfirming(true)}
                 disabled={!records || records.length === 0}
               >

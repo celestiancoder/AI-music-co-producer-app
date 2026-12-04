@@ -1,8 +1,7 @@
 // Single test command: runs every check, keeps going after failures, prints a summary.
 // Usage: npm test   (from the repo root)
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
@@ -94,26 +93,13 @@ async function lintDeps() {
   record('frontend lint:deps', r.code === 0);
 }
 
-// Contract test (Req 18.12): regenerate types from the backend OpenAPI schema into a temp
-// file and compare with the committed schema.d.ts. The committed file is never written.
+// Contract test (Req 18.12): the same script as `npm run test:contract` in frontend/.
+// It regenerates types in a temp folder and compares them with the committed schema.d.ts.
 async function contract() {
   header('Contract: OpenAPI -> schema.d.ts');
-  if (!existsSync(py)) return record('contract (openapi types)', false, 'venv missing');
-  const dir = mkdtempSync(join(tmpdir(), 'contract-'));
-  try {
-    const spec = join(dir, 'openapi.json');
-    const out = join(dir, 'schema.d.ts');
-    const e = await run(py, ['scripts/export_openapi.py', spec], join(root, 'backend'));
-    if (e.code !== 0) return record('contract (openapi types)', false, 'OpenAPI export failed');
-    const g = await run('npx', ['openapi-typescript', spec, '-o', out], join(root, 'frontend'));
-    if (g.code !== 0) return record('contract (openapi types)', false, 'type generation failed');
-    const norm = (p) => readFileSync(p, 'utf8').replace(/\r\n/g, '\n').trimEnd();
-    const same = norm(out) === norm(join(root, 'frontend', 'src', 'api', 'generated', 'schema.d.ts'));
-    if (!same) console.log('schema.d.ts is out of date. Start the API and run: cd frontend; npm run gen:api');
-    record('contract (openapi types)', same, same ? '' : 'schema.d.ts differs');
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
+  const r = await run(process.execPath, ['scripts/check-api.mjs'], join(root, 'frontend'));
+  const note = { 0: '', 1: 'schema.d.ts differs' }[r.code] ?? 'export or generation failed';
+  record('contract (openapi types)', r.code === 0, note);
 }
 
 const dbOk = await ensurePostgres();

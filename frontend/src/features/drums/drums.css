@@ -1,28 +1,31 @@
+/* Drum grid. Active steps use the drums layer colour (--layer-drums in theme.css), the same colour
+   as the drums track chip and drum thumbnails. Lane names are always shown as text. */
 .drum-grid {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px;
+  gap: var(--space-2);
+  padding: var(--space-2);
   max-width: 100%;
   overflow: auto;
-  box-sizing: border-box;
 }
 
 .drum-grid__error {
   margin: 0;
-  color: #ffb4b4;
-  font-size: 0.85rem;
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
 }
 
 .drum-lane {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-2);
 }
 
 .drum-lane__label {
   flex: 0 0 96px;
-  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
 }
 
 .drum-lane__cells {
@@ -36,11 +39,21 @@
 .drum-cell {
   min-width: 24px;
   height: 40px;
+  min-height: 0;
   padding: 0;
-  border: 1px solid #555;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border-strong);
   border-radius: 4px;
-  background: #2a2a33;
   cursor: pointer;
+}
+.drum-cell:hover:not(:disabled) {
+  background: var(--color-surface-3);
+  border-color: var(--color-border-hover);
+}
+.drum-cell:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline-offset: 1px;
 }
 
 /* Group steps in 4s (beats); a stronger divider marks each bar. */
@@ -49,24 +62,23 @@
 }
 .drum-cell--bar {
   margin-left: 0;
-  border-left: 3px solid #aaa;
+  border-left: 3px solid var(--color-text-muted);
 }
 
-.drum-cell--active.drum-cell--kick {
-  background: #e05555;
+.drum-cell--active,
+.drum-cell--active:hover:not(:disabled) {
+  background: var(--layer-drums);
+  border-color: var(--layer-drums);
 }
-.drum-cell--active.drum-cell--snare {
-  background: #e0a030;
+.drum-cell--active:hover:not(:disabled) {
+  filter: brightness(1.12);
 }
-.drum-cell--active.drum-cell--closed_hat {
-  background: #40b070;
-}
-.drum-cell--active.drum-cell--open_hat {
-  background: #4090e0;
+.drum-cell--active.drum-cell--bar {
+  border-left-color: var(--color-text-muted);
 }
 
 .drum-cell--playing {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--color-text);
   outline-offset: -2px;
   filter: brightness(1.4);
 }

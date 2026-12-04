@@ -1,14 +1,172 @@
-.coproducer-panel { display: flex; flex-direction: column; gap: 0.5rem; }
-.coproducer-failure, .coproducer-error { color: #b00020; }
-.coproducer-notice { font-size: 0.9em; }
-.suggestion-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
-.suggestion-item { margin: 0; padding: 0; }
-.suggestion-card { display: flex; flex-direction: column; gap: 0.35rem; box-sizing: border-box; max-width: 22rem; border: 1px solid #8884; border-radius: 6px; padding: 0.5rem; }
-.suggestion-card[data-selected] { border: 2px solid #3b6fd8; background: #3b6fd818; padding: calc(0.5rem - 1px); }
-.suggestion-card p { margin: 0; overflow-wrap: anywhere; }
-.suggestion-title { margin: 0; font-size: 1em; overflow-wrap: anywhere; }
-.suggestion-rationale { font-size: 0.9em; opacity: 0.85; }
-.suggestion-target { font-size: 0.85em; font-weight: 600; }
-.suggestion-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.pattern-thumbnail { display: block; max-width: 100%; height: auto; background: #f4f4f6; border-radius: 4px; }
-.pattern-thumbnail-bg { fill: #d9d9df; }
+/* Co-producer panel and Suggestion_Cards. Each card has data-layer, so --layer-colour is that layer's
+   colour (theme.css). Colours and spacing come from the theme tokens. */
+.coproducer-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.coproducer-panel > h2 {
+  margin: 0;
+}
+.coproducer-panel p {
+  margin: 0;
+}
+.coproducer-ask-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.coproducer-off {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+.coproducer-loading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+.coproducer-loading button {
+  min-height: 1.75rem;
+  padding: 0.2rem 0.6rem;
+}
+.coproducer-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-danger-tint);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--radius-md);
+}
+.coproducer-error p {
+  margin: 0;
+}
+.coproducer-notice {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+.coproducer-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+.coproducer-result strong {
+  color: var(--color-text);
+}
+.coproducer-confirmation {
+  border-color: var(--color-accent);
+}
+
+.suggestion-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.suggestion-item {
+  margin: 0;
+  padding: 0;
+}
+.suggestion-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-3);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--layer-colour, var(--color-border-strong));
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-panel);
+}
+/* Being previewed: an accent ring, without moving the layout. */
+.suggestion-card[data-selected] {
+  border-color: var(--color-accent);
+  border-top-color: var(--layer-colour, var(--color-accent));
+  box-shadow:
+    0 0 0 1px var(--color-accent),
+    var(--shadow-panel);
+}
+.suggestion-card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.suggestion-title {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.suggestion-description {
+  font-size: var(--font-size-sm);
+}
+.suggestion-rationale {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+.suggestion-citations {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+.suggestion-target {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+.suggestion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+.suggestion-refine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+.suggestion-refine label {
+  flex-basis: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+.suggestion-refine input {
+  flex: 1;
+  min-width: 0;
+}
+.suggestion-refine > p {
+  flex-basis: 100%;
+}
+.suggestion-refine-note {
+  color: var(--color-danger);
+  font-size: var(--font-size-xs);
+}
+
+.pattern-thumbnail {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: var(--color-input);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.pattern-thumbnail-bg {
+  fill: var(--color-thumb-cell);
+}
+
+.decision-memory {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}

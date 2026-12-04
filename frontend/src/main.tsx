@@ -1,5 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+// Design tokens and base styles first, so feature stylesheets can override them.
+import './ui/theme.css';
 import { App } from './app/App';
 
 const root = document.getElementById('root');

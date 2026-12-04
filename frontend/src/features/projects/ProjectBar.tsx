@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { StorageAdapter } from '../../api/storageAdapter';
+import { LoadingStatus, Spinner } from '../../ui/Feedback';
 import { Modal } from '../../ui/Modal';
 import { ProjectList } from './ProjectList';
 import { saveStatusText, type SaveController } from './saveController';
@@ -17,11 +18,31 @@ export function ProjectBar({ storage }: Props) {
   const dirty = useDirty();
   const [listOpen, setListOpen] = useState(false);
   const [demoConfirm, setDemoConfirm] = useState(false);
+  const [demoBusy, setDemoBusy] = useState(false);
+  const [reloading, setReloading] = useState(false);
   useBeforeUnloadWarning(dirty);
+
+  const reloadServer = async () => {
+    setReloading(true);
+    try {
+      await controller.reloadServerVersion();
+    } finally {
+      setReloading(false);
+    }
+  };
+
+  const openDemo = async () => {
+    setDemoBusy(true);
+    try {
+      await controller.openDemo();
+    } finally {
+      setDemoBusy(false);
+    }
+  };
 
   const requestDemo = () => {
     if (dirty) setDemoConfirm(true);
-    else void controller.openDemo();
+    else void openDemo();
   };
 
   const saving = ui.phase === 'saving';
@@ -29,18 +50,20 @@ export function ProjectBar({ storage }: Props) {
 
   return (
     <div className="project-bar">
-      <button type="button" onClick={() => void controller.save()} disabled={saving}>
+      <button type="button" className="btn-primary" onClick={() => void controller.save()} disabled={saving} aria-busy={saving}>
+        {saving && !demoBusy && <Spinner />}
         {retry ? 'Try saving again' : 'Save'}
       </button>
-      <span role="status" aria-live="polite" data-testid="save-status">
+      <span role="status" aria-live="polite" data-testid="save-status" data-phase={ui.phase} data-dirty={dirty}>
         {saveStatusText(ui, dirty)}
       </span>
       <button type="button" onClick={() => setListOpen(true)}>
         Projects
       </button>
-      <button type="button" onClick={requestDemo} disabled={saving}>
+      <button type="button" className="btn-ghost" onClick={requestDemo} disabled={saving} aria-busy={demoBusy}>
         Open demo
       </button>
+      {demoBusy && <LoadingStatus className="busy-note">Opening the demo...</LoadingStatus>}
       {demoConfirm && (
         <Modal role="alertdialog" label="Please confirm" onEscape={() => setDemoConfirm(false)}>
           <p>You have unsaved changes. Open the demo and lose them?</p>
@@ -50,9 +73,10 @@ export function ProjectBar({ storage }: Props) {
             </button>
             <button
               type="button"
+              className="btn-danger"
               onClick={() => {
                 setDemoConfirm(false);
-                void controller.openDemo();
+                void openDemo();
               }}
             >
               Open anyway
@@ -63,7 +87,7 @@ export function ProjectBar({ storage }: Props) {
       {ui.message && ui.phase !== 'conflict' && (
         <p role="alert" className="project-notice">
           {ui.message}{' '}
-          <button type="button" onClick={controller.dismiss}>
+          <button type="button" className="btn-ghost" onClick={controller.dismiss}>
             Dismiss
           </button>
         </p>
@@ -71,15 +95,20 @@ export function ProjectBar({ storage }: Props) {
       {ui.phase === 'conflict' && (
         <Modal role="alertdialog" label="Project changed elsewhere" onEscape={controller.dismiss}>
           <p>This project was changed somewhere else. Nothing has been overwritten. What would you like to do?</p>
-          {ui.message && <p role="alert">{ui.message}</p>}
+          {reloading && <LoadingStatus>Loading the server version...</LoadingStatus>}
+          {ui.message && !reloading && (
+            <p role="alert" className="notice notice-error">
+              {ui.message}
+            </p>
+          )}
           <div className="modal-actions">
-            <button type="button" onClick={() => void controller.saveAsCopy()}>
+            <button type="button" onClick={() => void controller.saveAsCopy()} disabled={reloading}>
               Save as copy
             </button>
-            <button type="button" onClick={() => void controller.reloadServerVersion()}>
+            <button type="button" onClick={() => void reloadServer()} disabled={reloading} aria-busy={reloading}>
               Reload server version
             </button>
-            <button type="button" onClick={controller.dismiss}>
+            <button type="button" className="btn-ghost" onClick={controller.dismiss}>
               Decide later
             </button>
           </div>

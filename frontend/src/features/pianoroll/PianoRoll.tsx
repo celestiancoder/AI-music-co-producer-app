@@ -9,6 +9,7 @@ import { getAudioRuntime } from '../../audio/audioRuntime';
 import type { Note, TrackType } from '../../domain/types';
 import { useProjectStore } from '../../store/projectStore';
 import { useUiStore } from '../../store/uiStore';
+import { trackColour } from '../../ui/theme';
 import { GridSelector } from './GridSelector';
 import { createInteractions, type Interactions } from './interactions';
 import {
@@ -23,6 +24,7 @@ import {
   tickToX,
   type Viewport,
 } from './render';
+import './pianoroll.css';
 
 const ROW_HEIGHT = 14;
 const PX_PER_TICK = 0.1;
@@ -108,7 +110,7 @@ export function PianoRoll() {
   }, []);
   const paintNotes = useCallback(() => {
     const ctx = contextOf(notesRef.current);
-    if (ctx) drawNotes(ctx, vpRef.current, notesDataRef.current, selectedRef.current);
+    if (ctx) drawNotes(ctx, vpRef.current, notesDataRef.current, selectedRef.current, trackColour(trackTypeRef.current));
   }, []);
   const paintOverlay = useCallback(() => {
     const ctx = contextOf(overlayRef.current);
@@ -270,7 +272,7 @@ export function PianoRoll() {
   const canvasStyle = { position: 'absolute', left: 0, top: 0, width: size.width, height: size.height } as const;
 
   return (
-    <div className="pianoroll">
+    <div className="pianoroll" data-layer={trackType ?? undefined}>
       <div className="pianoroll-toolbar">
         <GridSelector />
         <VelocityInput

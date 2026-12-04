@@ -1,0 +1,88 @@
+/* Sign-in and set-up screens. Colours and spacing come from the tokens in src/ui/theme.css. */
+.auth-screen {
+  width: min(26rem, calc(100% - 2rem));
+  margin: 8vh auto;
+  padding: var(--space-5) 2rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+}
+.auth-screen h1 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+.auth-screen h1 .brand-mark {
+  filter: drop-shadow(0 0 10px var(--color-accent-glow));
+}
+.auth-screen .auth-tagline {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+.auth-screen h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.auth-screen form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.auth-screen label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.auth-screen label input {
+  width: 100%;
+  font-weight: 400;
+}
+.auth-screen form button[type='submit'] {
+  margin-top: var(--space-1);
+}
+.busy-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  min-height: 1.2em;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+.busy-note:empty {
+  min-height: 0;
+  margin: 0;
+}
+.auth-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+}
+.auth-links button {
+  padding-inline: var(--space-2);
+}
+.auth-screen > p {
+  font-size: var(--font-size-sm);
+}
+.auth-screen .privacy-notice {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+.auth-screen .privacy-notice summary {
+  color: var(--color-text);
+}
+.auth-screen .browser-note {
+  margin: var(--space-3) 0 0;
+}

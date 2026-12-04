@@ -1,13 +1,15 @@
-"""FastAPI dependencies: database session and the verified current user.
+"""FastAPI dependencies: the shared engine, the database session and the verified current user.
 
 The user id comes only from the verified token (`sub`). Tests replace
 `get_token_verifier` (or `get_current_user`) through `app.dependency_overrides`.
 """
 
 import logging
+import threading
 from collections.abc import Iterator
 
-from fastapi import Depends, Header, Request
+from fastapi import Depends, FastAPI, Header, Request
+from sqlalchemy import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.ai.memory import db_memory_source
@@ -19,7 +21,7 @@ from app.auth.supabase_hs256 import SupabaseHS256Verifier
 from app.auth.supabase_jwks import SupabaseJwksVerifier
 from app.auth.verifier import AuthUser, TokenVerifier, auth_unavailable, unauthorized
 from app.config import Settings
-from app.db.engine import create_app_engine
+from app.db.engine import create_app_engine, describe_db_error, prewarm
 from app.errors import AppError
 
 log = logging.getLogger(__name__)
@@ -29,20 +31,58 @@ def db_unavailable() -> AppError:
     return AppError(503, "db_unavailable", "The database is temporarily unavailable.")
 
 
+_engine_lock = threading.Lock()
+
+
+def get_engine(app: FastAPI) -> Engine:
+    """The app's one shared, pooled engine (also used by /health). Created on first use.
+
+    No connection is opened here. Raises `db_unavailable` (503) when DATABASE_URL is missing.
+    """
+    state = app.state
+    engine = getattr(state, "engine", None)
+    if engine is None:
+        with _engine_lock:  # two first requests at once must not build two engines
+            engine = getattr(state, "engine", None)
+            if engine is None:
+                settings: Settings = state.settings
+                try:
+                    engine = create_app_engine(settings)
+                except RuntimeError:
+                    raise db_unavailable() from None
+                state.session_factory = sessionmaker(bind=engine, expire_on_commit=False)
+                state.engine = engine
+    return engine
+
+
 def _session_factory(request: Request) -> sessionmaker[Session]:
-    """Create the engine and session factory on first use (no connection is opened yet)."""
     state = request.app.state
     factory = getattr(state, "session_factory", None)
     if factory is None:
-        settings: Settings = state.settings
-        try:
-            engine = create_app_engine(settings)
-        except RuntimeError:
-            raise db_unavailable() from None
-        state.engine = engine
-        factory = sessionmaker(bind=engine, expire_on_commit=False)
-        state.session_factory = factory
+        get_engine(request.app)
+        factory = state.session_factory
     return factory
+
+
+def start_pool_prewarm(app: FastAPI) -> threading.Thread | None:
+    """Open DB_PREWARM_CONNECTIONS pooled connections in a background thread.
+
+    Never blocks or fails startup: no DATABASE_URL or an unreachable database only logs a warning.
+    """
+    settings: Settings = app.state.settings
+    count = min(settings.db_prewarm_connections, settings.db_pool_size)
+    if count <= 0 or not settings.database_url:
+        return None
+
+    def run() -> None:
+        try:
+            prewarm(get_engine(app), count)
+        except Exception as err:  # noqa: BLE001
+            log.warning("db pool prewarm failed (%s)", describe_db_error(err))
+
+    thread = threading.Thread(target=run, name="db-prewarm", daemon=True)
+    thread.start()
+    return thread
 
 
 def get_db(request: Request) -> Iterator[Session]:

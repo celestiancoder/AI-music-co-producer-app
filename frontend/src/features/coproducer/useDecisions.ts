@@ -8,12 +8,15 @@ export interface DecisionsState {
   records: DecisionRecord[] | null;
   error: string | null;
   clear(): Promise<void>;
+  /** Loads the list again, for example after a failed load. */
+  reload(): void;
 }
 
 /** Loads on mount and whenever `projectId` or `refreshKey` changes. */
 export function useDecisions(projectId: string | null, refreshKey: number): DecisionsState {
   const [records, setRecords] = useState<DecisionRecord[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (projectId === null) return;
@@ -31,7 +34,7 @@ export function useDecisions(projectId: string | null, refreshKey: number): Deci
     return () => {
       cancelled = true;
     };
-  }, [projectId, refreshKey]);
+  }, [projectId, refreshKey, attempt]);
 
   const clear = useCallback(async () => {
     if (projectId === null) return;
@@ -44,5 +47,10 @@ export function useDecisions(projectId: string | null, refreshKey: number): Deci
     }
   }, [projectId]);
 
-  return { records, error, clear };
+  const reload = useCallback(() => {
+    setError(null);
+    setAttempt((a) => a + 1);
+  }, []);
+
+  return { records, error, clear, reload };
 }

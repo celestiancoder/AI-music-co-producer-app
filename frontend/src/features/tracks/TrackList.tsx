@@ -65,7 +65,7 @@ function ConfirmDelete({ track, onConfirm, onCancel }: { track: Track; onConfirm
         <button type="button" onClick={onCancel} autoFocus>
           Cancel
         </button>
-        <button type="button" onClick={onConfirm}>
+        <button type="button" className="btn-danger" onClick={onConfirm}>
           Delete
         </button>
       </div>
@@ -142,7 +142,7 @@ export function TrackList() {
       )}
       <ul className="track-rows">
         {tracks.map((track) => (
-          <li key={track.id} className={track.id === selectedId ? 'track-row selected' : 'track-row'}>
+          <li key={track.id} className={track.id === selectedId ? 'track-row selected' : 'track-row'} data-layer={track.type}>
             <div className="track-row-main">
               <button
                 type="button"
@@ -160,6 +160,7 @@ export function TrackList() {
               />
               <button
                 type="button"
+                className="btn-ghost track-delete"
                 aria-label={`Delete track ${track.name}`}
                 onClick={() => setPendingDelete(track)}
               >

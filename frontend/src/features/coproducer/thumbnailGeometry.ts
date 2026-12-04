@@ -2,6 +2,7 @@
 // The component draws one <rect> per entry in `marks`; `background` is never counted as a mark.
 import type { CandidatePattern, DrumLane, Layer } from '../../domain/types';
 import { barTicks } from '../../domain/ticks';
+import { TRACK_COLOURS } from '../../ui/theme';
 
 export interface ThumbRect {
   x: number;
@@ -25,12 +26,15 @@ export interface ThumbSize {
   height: number;
 }
 
-/** Layer colours: drums orange, bass blue, chords purple, melody green. */
+/**
+ * Layer colours: drums orange, bass blue, chords purple, melody green. They come from the shared
+ * theme (src/ui/theme.ts), so the thumbnail matches the track chips, drum grid and piano roll.
+ */
 export const LAYER_COLOURS: Record<Layer, string> = {
-  drums: '#f97316',
-  bass: '#2563eb',
-  chords: '#9333ea',
-  melody: '#16a34a',
+  drums: TRACK_COLOURS.drums,
+  bass: TRACK_COLOURS.bass,
+  chords: TRACK_COLOURS.chords,
+  melody: TRACK_COLOURS.melody,
 };
 
 /** Drum lanes from top row to bottom row. */

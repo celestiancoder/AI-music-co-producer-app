@@ -1,4 +1,5 @@
-/* Shared modal styling. The backdrop covers the viewport above every canvas (z-index 1000). */
+/* Shared modal styling. The backdrop covers the viewport above every canvas (z-index 1000).
+   Colours and spacing come from the tokens in theme.css. */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -6,59 +7,110 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
-  box-sizing: border-box;
-  background: rgba(0, 0, 0, 0.45);
+  padding: var(--space-4);
+  background: rgba(5, 6, 8, 0.72);
 }
 .modal-panel {
-  box-sizing: border-box;
   width: 100%;
-  max-width: 32rem;
+  max-width: 34rem;
   max-height: calc(100vh - 2rem);
   overflow: auto;
-  padding: 1.25rem;
-  background: #fff;
-  color: #1f2430;
-  border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  padding: var(--space-5);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
   outline: none;
 }
 .modal-panel h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.15rem;
+  margin: 0 0 var(--space-3);
+  font-size: 1.125rem;
+}
+.modal-panel p {
+  margin: 0 0 var(--space-2);
 }
 .modal-panel ul {
   list-style: none;
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--space-3);
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-2);
 }
 .modal-panel li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
-}
-.modal-panel button {
-  font: inherit;
-  padding: 0.35rem 0.8rem;
-  border: 1px solid #b8bdcb;
-  border-radius: 4px;
-  background: #f4f5f8;
-  color: #1f2430;
-  cursor: pointer;
-}
-.modal-panel button:disabled {
-  opacity: 0.5;
-  cursor: default;
+  gap: var(--space-2);
 }
 .modal-actions,
 .dialog-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* Projects list rows */
+.modal-panel li.project-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.project-row-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.project-row-info strong {
+  overflow-wrap: anywhere;
+}
+.project-row-date {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+.project-row-actions,
+.project-row form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+.project-row form {
+  flex: 1 1 100%;
+}
+.project-row form input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+/* Decision memory list */
+.modal-panel .decision-list li {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+}
+.decision-count {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
 }
