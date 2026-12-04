@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import type { ProjectSummary, StorageAdapter } from '../../api/storageAdapter';
 import { AuthExpiredError } from '../../api/client';
+import { readRecentCache, writeRecentCache } from '../../api/recentProjectsCache';
 import { LoadingStatus, SkeletonRows } from '../../ui/Feedback';
 
 export const RECENT_COUNT = 6;
@@ -27,6 +28,8 @@ function formatChanged(iso: string): string {
 
 interface Props {
   adapter: StorageAdapter;
+  /** Keys the saved list so users on a shared browser never see each other's projects. */
+  userId: string;
   onOpenProject: (id: string) => void;
   /** Id of the project being opened right now, or null. */
   openingId: string | null;
@@ -34,14 +37,19 @@ interface Props {
   notice: string | null;
 }
 
-export function RecentProjects({ adapter, onOpenProject, openingId, notice }: Props) {
-  const [state, setState] = useState<State>({ status: 'loading' });
+export function RecentProjects({ adapter, userId, onOpenProject, openingId, notice }: Props) {
+  const [state, setState] = useState<State>(() => {
+    const cached = readRecentCache(userId);
+    return cached ? { status: 'ready', items: cached } : { status: 'loading' };
+  });
   const [attempt, setAttempt] = useState(0);
   const [waking, setWaking] = useState(false);
+  const [showingSaved, setShowingSaved] = useState(false);
 
   useEffect(() => {
     let active = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    const cached = readRecentCache(userId);
     const load = (tryIndex: number) => {
       adapter
         .list(1, RECENT_COUNT, { timeoutMs: RECENT_LIST_TIMEOUT_MS })
@@ -50,10 +58,17 @@ export function RecentProjects({ adapter, onOpenProject, openingId, notice }: Pr
           const items = [...page.items]
             .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
             .slice(0, RECENT_COUNT);
+          writeRecentCache(userId, items);
+          setShowingSaved(false);
           setState({ status: 'ready', items });
         })
         .catch((e: unknown) => {
           if (!active) return;
+          if (cached && !(e instanceof AuthExpiredError)) {
+            // Background refresh failed: keep the saved cards.
+            setShowingSaved(true);
+            return;
+          }
           const delay = RECENT_RETRY_DELAYS_MS[tryIndex];
           if (delay === undefined || e instanceof AuthExpiredError) {
             setState({ status: 'error' });
@@ -68,7 +83,7 @@ export function RecentProjects({ adapter, onOpenProject, openingId, notice }: Pr
       active = false;
       if (timer !== undefined) clearTimeout(timer);
     };
-  }, [adapter, attempt]);
+  }, [adapter, attempt, userId]);
 
   const retry = () => {
     setWaking(false);
@@ -98,6 +113,7 @@ export function RecentProjects({ adapter, onOpenProject, openingId, notice }: Pr
           {notice}
         </p>
       )}
+      {state.status === 'ready' && showingSaved && <p className="muted">Showing saved list</p>}
       {state.status === 'ready' && state.items.length === 0 && (
         <div className="empty-state">
           <p className="empty-state-title">No projects yet</p>

@@ -17,6 +17,7 @@ import {
   type Result,
 } from './httpCall';
 import type { components } from './generated/schema';
+import { clearAllRecentCaches } from './recentProjectsCache';
 
 /** The newest document schema version this client understands (matches the store's SCHEMA_VERSION). */
 export const SUPPORTED_SCHEMA_VERSION = 1;
@@ -173,6 +174,7 @@ export class ApiStorageAdapter implements StorageAdapter {
     const data = need(
       await call((signal) => api.POST('/api/v1/projects', { body: { name, document: doc as WireProject['document'] }, signal })),
     );
+    clearAllRecentCaches();
     return toStoredProject(data);
   }
 
@@ -187,6 +189,7 @@ export class ApiStorageAdapter implements StorageAdapter {
         }),
       ),
     );
+    clearAllRecentCaches();
     return toStoredProject(data);
   }
 
@@ -201,6 +204,7 @@ export class ApiStorageAdapter implements StorageAdapter {
         }),
       ),
     );
+    clearAllRecentCaches();
     return toStoredProject(data);
   }
 
@@ -209,11 +213,13 @@ export class ApiStorageAdapter implements StorageAdapter {
     const data = need(
       await call((signal) => api.POST('/api/v1/projects/{project_id}/duplicate', { params: { path: { project_id: id } }, signal })),
     );
+    clearAllRecentCaches();
     return toStoredProject(data);
   }
 
   async remove(id: string): Promise<void> {
     const api = this.getClient();
     await call((signal) => api.DELETE('/api/v1/projects/{project_id}', { params: { path: { project_id: id } }, signal }));
+    clearAllRecentCaches();
   }
 }

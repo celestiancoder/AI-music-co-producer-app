@@ -107,6 +107,16 @@
         "executionId": "50196726-eb9f-410d-803d-e97be9286bf0",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796189491303
+      },
+      {
+        "executionId": "06f5ea96-5870-41ed-ad16-6274eb866336",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796410934863
+      },
+      {
+        "executionId": "06f5ea96-5870-41ed-ad16-6274eb866336",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796412110876
       }
     ],
     "1.3 Docker Compose with Postgres": [
@@ -1988,16 +1998,6 @@
     ],
     "39.3 Finish single-screen layout and error messaging": [
       {
-        "executionId": "0ecc6bae-b4cb-435a-993a-8a3908e0284a",
-        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
-        "timestamp": 1796406856995
-      },
-      {
-        "executionId": "0ecc6bae-b4cb-435a-993a-8a3908e0284a",
-        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
-        "timestamp": 1796407194097
-      },
-      {
         "executionId": "889748c8-c59d-476a-a19f-bfe3292943b8",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796407267549
@@ -2036,6 +2036,16 @@
         "executionId": "b770da53-fc21-4ba7-9c4f-4241b5f461f9",
         "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
         "timestamp": 1796408994449
+      },
+      {
+        "executionId": "73df68ee-5a36-4a7c-ac4f-12f1a263259b",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796412331940
+      },
+      {
+        "executionId": "73df68ee-5a36-4a7c-ac4f-12f1a263259b",
+        "chatSessionId": "sess_f3547869-1cf6-449d-b351-a2a8a970e477",
+        "timestamp": 1796412674100
       }
     ],
     "39.4 Write `docs/glossary.md`": [

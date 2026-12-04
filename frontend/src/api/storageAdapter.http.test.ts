@@ -299,3 +299,22 @@ describe('ApiStorageAdapter failures', () => {
     expect(sent(f).signal.aborted).toBe(true);
   });
 });
+
+describe('ApiStorageAdapter clears the home list cache', () => {
+  const mutations: Array<[string, number]> = [
+    ['create', 201],
+    ['save', 200],
+    ['rename', 200],
+    ['duplicate', 201],
+    ['remove', 204],
+  ];
+  it.each(mutations)('%s clears the saved recent list on success only', async (name, status) => {
+    localStorage.setItem('loopmate:recent:u1', '{"savedAt":1,"items":[]}');
+    const bad = setup(async () => json(500, errBody('server_error')));
+    await METHODS[name]!(bad.adapter).catch(() => undefined);
+    expect(localStorage.getItem('loopmate:recent:u1')).not.toBeNull();
+    const ok = setup(async () => (status === 204 ? new Response(null, { status }) : json(status, wire())));
+    await METHODS[name]!(ok.adapter);
+    expect(localStorage.getItem('loopmate:recent:u1')).toBeNull();
+  });
+});

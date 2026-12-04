@@ -40,6 +40,7 @@ describe('Home page buttons', () => {
     render(
       <HomePage
         adapter={adapter}
+        userId="u1"
         onOpenStudio={() => {}}
         onOpenDemo={() => {}}
         onOpenProject={() => {}}

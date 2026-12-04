@@ -169,6 +169,7 @@ export function AppShell({ userId, email, isAnonymous, storage }: AppShellProps)
             {view === 'home' ? (
               <HomePage
                 adapter={adapter}
+                userId={userId}
                 onOpenStudio={openStudio}
                 onOpenDemo={openDemo}
                 onOpenProject={openProject}

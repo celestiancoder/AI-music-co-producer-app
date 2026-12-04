@@ -421,6 +421,16 @@ cd frontend; npm run lint:deps
 
 Tests never call the real Gemini API or a real Supabase project. They use a mock AI provider and a mock token verifier, and the backend test run blocks network sockets.
 
+## Deploying
+
+The backend image installs exact dependency versions: `backend/requirements.txt` pins the direct packages with `==`, and `backend/constraints.txt` pins every transitive package. The Dockerfile runs `pip install -r requirements.txt -c constraints.txt`, so a rebuild on Render gets the same versions you tested. (Unpinned ranges once pulled a newer OpenTelemetry that broke FastAPI's built-in telemetry and made every request return 500.)
+
+To update a dependency:
+
+1. Change the version in `backend/requirements.txt`.
+2. Regenerate the lock in a clean Linux container: `docker run --rm -v "${PWD}/backend:/w" python:3.12-slim sh -c "pip install -q -r /w/requirements.txt && pip freeze --exclude pip"`, then copy the result into `backend/constraints.txt` (keep the two comment lines at the top).
+3. Run `cd backend; pytest`, then `docker compose build --no-cache api` and check `/api/v1/health` before deploying.
+
 ## Good to know
 
 - **Free-tier pause.** A free Supabase project pauses after about a week without activity. While paused, sign-in and saving fail (the studio shows a message and your open project stays editable and playable). Open the Supabase dashboard and press **Restore project**, then wait a few minutes.

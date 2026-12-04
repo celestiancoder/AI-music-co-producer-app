@@ -16,6 +16,7 @@ const IDLE_LEVEL = 0.1;
 
 interface Props {
   adapter: StorageAdapter;
+  userId: string;
   onOpenStudio: () => void;
   onOpenDemo: () => void;
   onOpenProject: (id: string) => void;
@@ -23,7 +24,7 @@ interface Props {
   notice: string | null;
 }
 
-export function HomePage({ adapter, onOpenStudio, onOpenDemo, onOpenProject, openingId, notice }: Props) {
+export function HomePage({ adapter, userId, onOpenStudio, onOpenDemo, onOpenProject, openingId, notice }: Props) {
   const pageRef = useRef<HTMLDivElement>(null);
   const barsRef = useRef<BeatBarsHandle>(null);
   useScrollPulse(pageRef, barsRef);
@@ -52,7 +53,7 @@ export function HomePage({ adapter, onOpenStudio, onOpenDemo, onOpenProject, ope
           </div>
         </div>
       </section>
-      <RecentProjects adapter={adapter} onOpenProject={onOpenProject} openingId={openingId} notice={notice} />
+      <RecentProjects adapter={adapter} userId={userId} onOpenProject={onOpenProject} openingId={openingId} notice={notice} />
       <HowItWorks />
       <FeatureRow />
       </main>

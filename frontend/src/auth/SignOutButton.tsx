@@ -1,5 +1,6 @@
 // Ends the Supabase session and removes the token from the browser (Req 21.4).
 import { useState } from 'react';
+import { clearAllRecentCaches } from '../api/recentProjectsCache';
 import { Spinner } from '../ui/Feedback';
 import { getSupabase } from './supabaseClient';
 
@@ -10,6 +11,7 @@ export function SignOutButton() {
   async function onClick() {
     setError(null);
     setBusy(true);
+    clearAllRecentCaches();
     try {
       const { error: err } = await getSupabase().auth.signOut();
       if (err) setError('Could not sign out. Please try again.');
