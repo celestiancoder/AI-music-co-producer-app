@@ -27,6 +27,7 @@ from uuid import UUID
 
 from app.ai.features import extract_features, feature_keys
 from app.ai.mapping import llm_drums_to_pattern, llm_notes_to_drafts
+from app.ai.memory_rules import adjustment_from_instruction, requested_features  # noqa: F401  (re-exported)
 from app.ai.providers.base import ProviderError, ProviderResult
 from app.ai.validator import validate_suggestions
 from app.schemas.ai import (
@@ -69,20 +70,6 @@ _LAYER_WORDS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("chords", re.compile(r"\bchords?\b", re.I)),
     ("melody", re.compile(r"\bmelody\b", re.I)),
 )
-# Checked in this order, so "less busy" counts as sparser.
-_ADJUST_WORDS: tuple[tuple[str, re.Pattern[str]], ...] = (
-    ("sparser", re.compile(r"\b(sparser|sparse|simpler|simple|less|fewer|minimal|emptier|calmer)\b", re.I)),
-    ("busier", re.compile(r"\b(busier|busy|more|denser|fuller|livelier)\b", re.I)),
-    ("higher", re.compile(r"\b(higher|brighter)\b", re.I)),
-    ("lower", re.compile(r"\b(lower|deeper)\b", re.I)),
-)
-# Features the user explicitly asks for with these words (design.md: explicit request override).
-_ADJUST_FEATURES: dict[str, frozenset[str]] = {
-    "busier": frozenset({"density=high"}),
-    "sparser": frozenset({"density=low"}),
-    "higher": frozenset({"register=high"}),
-    "lower": frozenset({"register=low"}),
-}
 _ADJUST_SENTENCE: dict[str, str] = {
     "busier": "You asked for something busier, so this has more going on.",
     "sparser": "You asked for something simpler, so this does less.",
@@ -100,20 +87,6 @@ def layer_from_instruction(text: str, base_layer: str) -> str:
     if not found or any(layer == base_layer for _, layer in found):
         return base_layer
     return min(found)[1]
-
-
-def adjustment_from_instruction(text: str) -> str | None:
-    """'busier', 'sparser', 'higher', 'lower' or None."""
-    for name, rx in _ADJUST_WORDS:
-        if rx.search(text):
-            return name
-    return None
-
-
-def requested_features(text: str) -> frozenset[str]:
-    """Feature keys the refinement text explicitly asks for. They are allowed even when blocked."""
-    adjust = adjustment_from_instruction(text)
-    return _ADJUST_FEATURES.get(adjust, frozenset()) if adjust else frozenset()
 
 
 def memory_adjustment(keys: list[str] | set[str], stats: Mapping[str, Mapping[str, int]]) -> float:

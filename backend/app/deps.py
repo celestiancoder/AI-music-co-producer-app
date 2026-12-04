@@ -10,6 +10,7 @@ from collections.abc import Iterator
 from fastapi import Depends, Header, Request
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.ai.memory import db_memory_source
 from app.ai.orchestrator import AiOrchestrator
 from app.ai.providers.base import AiProvider
 from app.ai.providers.registry import ProviderConfigError, get_provider
@@ -72,7 +73,9 @@ def get_orchestrator(request: Request, db: Session = Depends(get_db)) -> AiOrche
     if provider is None:
         provider = _build_primary_provider(state.settings)
         state.ai_provider = provider
-    return AiOrchestrator(db, state.settings, primary=provider, fallback=RuleBasedProvider())
+    return AiOrchestrator(
+        db, state.settings, primary=provider, fallback=RuleBasedProvider(), memory_source=db_memory_source
+    )
 
 
 def _build_verifier(settings: Settings) -> TokenVerifier:

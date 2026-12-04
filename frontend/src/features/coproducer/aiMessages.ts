@@ -64,3 +64,8 @@ export function noticeText(n: Notice): string {
       return MEMORY_EXHAUSTED_MESSAGE;
   }
 }
+
+/** Confirmation after Accept (Req 8.25). Track names are plain text, never markup. */
+export function acceptConfirmation(trackName: string, drums: boolean): string {
+  return `Added to "${trackName}". ${drums ? 'Click any step to turn it on or off.' : 'Click and drag the notes to change them.'}`;
+}

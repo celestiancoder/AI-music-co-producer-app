@@ -893,7 +893,7 @@ Location: `features/coproducer/SuggestionCard.tsx`. One card per Suggestion, up 
 |---|---|
 | 1 | Press Play to hear your song loop. Click the grid to add drum steps. |
 | 2 | Coloured blocks are notes. Higher blocks are higher sounds. Left to right is time. |
-| 3 | Click Help me and the co-producer suggests a new part and tells you why. |
+| 3 | Click Ask the co-producer and it suggests a new part and tells you why. |
 | 4 | Press Play on a suggestion to hear it. Press Accept to add it to your song. |
 
 Step 2 is the Req 15.10 step. The hint stays within 4 steps in total.

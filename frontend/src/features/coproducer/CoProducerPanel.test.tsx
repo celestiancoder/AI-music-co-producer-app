@@ -261,17 +261,17 @@ describe('CoProducerPanel', () => {
     render(<CoProducerPanel onSave={onSave} />);
     ask();
     await flush();
-    const play = () => screen.getAllByRole('button', { name: 'Play' })[0] as HTMLElement;
+    const play = () => screen.getAllByRole('button', { name: /^Play / })[0] as HTMLElement;
     fireEvent.click(play()); // suggestion a
     await flush();
     expect(mocks.engine.start).toHaveBeenCalled();
     expect(mocks.engine.startPreview).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'a' }));
     expect(suggestionsStore.getState().selectedId).toBe('a');
-    fireEvent.click(play()); // now suggestion b (a shows Stop preview)
+    fireEvent.click(play()); // now suggestion b (a shows Stop)
     await flush();
     expect(mocks.engine.startPreview).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'b' }));
     expect(suggestionsStore.getState().selectedId).toBe('b');
-    fireEvent.click(screen.getByRole('button', { name: 'Stop preview' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Stop / }));
     expect(mocks.engine.stopPreview).toHaveBeenCalledTimes(1);
     expect(suggestionsStore.getState().selectedId).toBeNull();
   });
@@ -282,7 +282,7 @@ describe('CoProducerPanel', () => {
     const { unmount } = render(<CoProducerPanel onSave={onSave} />);
     ask();
     await flush();
-    fireEvent.click(screen.getAllByRole('button', { name: 'Play' })[0] as HTMLElement);
+    fireEvent.click(screen.getAllByRole('button', { name: /^Play / })[0] as HTMLElement);
     await flush();
     unmount();
     expect(mocks.engine.stopPreview).toHaveBeenCalled();

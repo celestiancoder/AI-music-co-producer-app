@@ -17,7 +17,8 @@ import { uiStore } from '../../store/uiStore';
 import { DataDisclosureDialog } from './DataDisclosureDialog';
 import { DecisionMemory } from './DecisionMemory';
 import { SuggestionList } from './SuggestionList';
-import { describeAiFailure, layerWords, noticeText, providerLabel, rateLimitMessage } from './aiMessages';
+import { useDecisions } from './useDecisions';
+import { acceptConfirmation, describeAiFailure, layerWords, noticeText, providerLabel, rateLimitMessage } from './aiMessages';
 import { isDisclosureConfirmed, rememberDisclosureConfirmed } from './disclosure';
 import './coproducer.css';
 
@@ -28,6 +29,8 @@ interface Props {
 
 const CANNOT_ADD_MESSAGE = 'This idea could not be added safely.';
 const AUDIO_UNAVAILABLE = 'Audio could not start, so the preview cannot play.';
+
+const CONFIRMATION_MS = 6000;
 
 export function CoProducerPanel({ onSave }: Props) {
   const { session } = useSession();
@@ -49,8 +52,16 @@ export function CoProducerPanel({ onSave }: Props) {
   const [acceptError, setAcceptError] = useState<string | null>(null);
   const [unsaved, setUnsaved] = useState<{ projectId: string; decision: NewDecision } | null>(null);
   const [memoryKey, setMemoryKey] = useState(0);
+  const decisions = useDecisions(projectId, memoryKey);
   const abortRef = useRef<AbortController | null>(null);
   const previewedRef = useRef(false);
+
+  // The confirmation text disappears after a few seconds. UI text only; it schedules no audio.
+  useEffect(() => {
+    if (confirmation === null) return;
+    const id = setTimeout(() => setConfirmation(null), CONFIRMATION_MS);
+    return () => clearTimeout(id);
+  }, [confirmation]);
 
   // Seconds-until-allowed countdown. UI text only; it schedules no audio.
   useEffect(() => {
@@ -104,6 +115,7 @@ export function CoProducerPanel({ onSave }: Props) {
     const store = suggestionsStore.getState();
     store.setLoading(true);
     store.setError(null);
+    setConfirmation(null);
     setFailure(null);
     setWait(null);
     try {
@@ -216,14 +228,10 @@ export function CoProducerPanel({ onSave }: Props) {
       return;
     }
     removeSuggestion(s.id);
-    uiStore.getState().selectTrack(applied.trackId);
+    // Selects the Track (the editor switches to it) and asks the Piano_Roll to scroll to the new notes.
+    uiStore.getState().revealNotes(applied.trackId);
     const track = getState().doc.tracks.find((t) => t.id === applied.trackId);
-    const name = track?.name ?? 'the track';
-    setConfirmation(
-      s.pattern.kind === 'drums'
-        ? `Added to ${name}. Click a step to turn it on or off.`
-        : `Added to ${name}. Click a note to move it.`,
-    );
+    setConfirmation(acceptConfirmation(track?.name ?? 'the track', s.pattern.kind === 'drums'));
     record(s, 'accepted');
   };
 
@@ -295,7 +303,11 @@ export function CoProducerPanel({ onSave }: Props) {
         </div>
       )}
 
-      {confirmation && <p role="status">{confirmation}</p>}
+      {confirmation && (
+        <p role="status" aria-live="polite">
+          {confirmation}
+        </p>
+      )}
       {acceptError && <p role="alert">{acceptError}</p>}
       {unsaved && (
         <p role="alert" className="coproducer-notice">
@@ -313,9 +325,10 @@ export function CoProducerPanel({ onSave }: Props) {
         onStopPreview={stopPreview}
         onAccept={accept}
         onReject={reject}
+        decisions={decisions.records ?? []}
       />
 
-      {!saveFirst && projectId !== null && <DecisionMemory projectId={projectId} refreshKey={memoryKey} />}
+      {!saveFirst && projectId !== null && <DecisionMemory records={decisions.records} error={decisions.error} onClear={decisions.clear} />}
 
       {disclosureOpen && (
         <DataDisclosureDialog onConfirm={confirmDisclosure} onDismiss={() => setDisclosureOpen(false)} />

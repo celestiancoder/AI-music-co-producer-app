@@ -18,6 +18,7 @@ import {
   drawNotes,
   drawOverlay,
   pitchToY,
+  revealScrollRow,
   setupCanvas,
   tickToX,
   type Viewport,
@@ -71,6 +72,7 @@ function VelocityInput({ velocity, onEnter }: { velocity: number | null; onEnter
 export function PianoRoll() {
   const trackId = useUiStore((s) => s.selectedTrackId);
   const selectedIds = useUiStore((s) => s.selectedNoteIds);
+  const revealNonce = useUiStore((s) => s.revealNonce);
   const track = useProjectStore((s) => s.doc.tracks.find((t) => t.id === trackId));
   const key = useProjectStore((s) => s.doc.settings.key);
   const scale = useProjectStore((s) => s.doc.settings.scale);
@@ -147,6 +149,22 @@ export function PianoRoll() {
     }
     paintAll();
   }, [size, key, scale, paintAll]);
+
+  // Switching Track, or a reveal request after accept: scroll vertically so the notes are in view.
+  // Only the viewport changes here, never the Project_Store.
+  useEffect(() => {
+    const vp = vpRef.current;
+    const row = revealScrollRow(
+      notesDataRef.current.map((n) => n.pitch),
+      vp.scrollRow,
+      vp.height,
+      vp.rowHeight,
+    );
+    if (row !== vp.scrollRow) {
+      vpRef.current = { ...vp, scrollRow: row };
+      paintAll();
+    }
+  }, [trackId, revealNonce, paintAll]);
 
   // Notes or selection changed (including switching Track): repaint the notes layer (Req 4.4).
   useEffect(() => {

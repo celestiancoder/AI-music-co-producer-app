@@ -1,6 +1,7 @@
-// Simple list of suggestions. Task 29.3 replaces the row with the rich SuggestionCard.
-// All AI text is rendered as React text nodes, never as HTML (Req 17.5).
-import type { Suggestion } from '../../domain/types';
+// List of Suggestion_Cards. All AI text is rendered as React text nodes, never as HTML (Req 17.5).
+import type { DecisionRecord, Suggestion } from '../../domain/types';
+import { SuggestionCard } from './SuggestionCard';
+import { resolveCitations } from './citations';
 
 interface Props {
   suggestions: Suggestion[];
@@ -9,39 +10,23 @@ interface Props {
   onStopPreview(): void;
   onAccept(s: Suggestion): void;
   onReject(s: Suggestion): void;
+  onRefine?: (s: Suggestion) => void;
+  /** The project's loaded decision records, used to resolve each card's citations. */
+  decisions?: DecisionRecord[];
 }
 
-export function SuggestionList({ suggestions, selectedId, onAudition, onStopPreview, onAccept, onReject }: Props) {
+export function SuggestionList({ suggestions, selectedId, onRefine, decisions = [], ...handlers }: Props) {
   if (suggestions.length === 0) return null;
   return (
     <ul className="suggestion-list" aria-label="Suggestions">
-      {suggestions.map((s) => {
-        const playing = s.id === selectedId;
-        return (
-          <li key={s.id} className="suggestion-item" data-selected={playing || undefined}>
-            <h3>{s.title}</h3>
-            <p>{s.plainDescription}</p>
-            <p className="suggestion-rationale">{s.rationale}</p>
-            <div className="suggestion-actions">
-              {playing ? (
-                <button type="button" onClick={onStopPreview}>
-                  Stop preview
-                </button>
-              ) : (
-                <button type="button" onClick={() => onAudition(s)}>
-                  Play
-                </button>
-              )}
-              <button type="button" onClick={() => onAccept(s)}>
-                Accept
-              </button>
-              <button type="button" onClick={() => onReject(s)}>
-                Reject
-              </button>
-            </div>
-          </li>
-        );
-      })}
+      {suggestions.map((s) => (
+        <li key={s.id} className="suggestion-item">
+          <SuggestionCard suggestion={s} selected={s.id === selectedId} onRefine={onRefine}
+            citations={resolveCitations(s.citedDecisionIds, decisions)}
+            {...handlers}
+          />
+        </li>
+      ))}
     </ul>
   );
 }

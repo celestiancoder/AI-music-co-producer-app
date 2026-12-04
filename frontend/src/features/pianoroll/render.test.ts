@@ -8,6 +8,7 @@ import {
   drawNotes,
   drawOverlay,
   pitchToY,
+  revealScrollRow,
   setupCanvas,
   tickToX,
   visibleRange,
@@ -164,6 +165,25 @@ describe('drawNotes', () => {
     expect(rects[0]).toMatchObject({ fill: COLORS.note, args: [0, pitchToY(80, vp()), 48, 10] });
     expect(rects[1]).toMatchObject({ fill: COLORS.noteSelected });
     expect(rects[1]!.args[0]).toBeCloseTo(390);
+  });
+});
+
+describe('revealScrollRow (Req 8.25)', () => {
+  // 420px / 14px = 30 visible rows.
+  it('keeps the scroll when the pitches are already visible', () => {
+    expect(revealScrollRow([80, 84], 43, 420, 14)).toBe(43);
+  });
+  it('centres low bass notes that were off-screen', () => {
+    const row = revealScrollRow([36, 38], 43, 420, 14);
+    expect(row).toBeCloseTo((127 - 38 + 127 - 36 + 1) / 2 - 15);
+    const y = pitchToY(36, vp({ scrollRow: row, rowHeight: 14 }));
+    expect(y).toBeGreaterThanOrEqual(0);
+    expect(y + 14).toBeLessThanOrEqual(420);
+  });
+  it('aligns the top for a range taller than the view, clamps, and ignores empty input', () => {
+    expect(revealScrollRow([0, 127], 10, 420, 14)).toBe(0);
+    expect(revealScrollRow([0], 0, 420, 14)).toBe(127 + 1 - 30);
+    expect(revealScrollRow([], 12, 420, 14)).toBe(12);
   });
 });
 

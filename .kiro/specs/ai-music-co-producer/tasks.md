@@ -432,23 +432,23 @@ Conventions used in this plan:
 
 ### Phase 11.5 (Half day): Suggestion_Card and Pattern_Thumbnail
 
-- [ ] 29. Beginner-friendly Suggestion_Card
-  - [~] 29.1 Implement `thumbnailGeometry.ts` and `describePattern`
+- [x] 29. Beginner-friendly Suggestion_Card
+  - [x] 29.1 Implement `thumbnailGeometry.ts` and `describePattern`
     - Pure geometry: one mark per Note (note patterns) or per distinct active Step (drum patterns), scaling rules from the design, marks inside the thumbnail, `background` for bar lines and inactive cells, text alternative stating layer, count (singular and plural) and Bars
     - _Requirements: 8.20, 8.21, 8.22_
-  - [~] 29.2 Build `PatternThumbnail.tsx` (inline SVG)
+  - [x] 29.2 Build `PatternThumbnail.tsx` (inline SVG)
     - `role="img"`, `aria-label` from `describePattern`, `rect[data-mark]` per mark, colour per layer (drums orange, bass blue, chords purple, melody green), readable without colour alone
     - _Requirements: 8.20, 8.21_
-  - [~] 29.3 Build `SuggestionCard.tsx`
+  - [x] 29.3 Build `SuggestionCard.tsx`
     - Title, plain description, rationale, thumbnail, target Track name ("Adds to: {name}" or "New {Layer} track") via `resolveTargetTrack`, citation lines, Play/Audition (one click selects and starts preview), Accept, Reject, Refine buttons, all visible without extra clicks, no raw pitch or tick values in the primary description
     - _Requirements: 8.17, 8.18, 8.23, 8.24, 15.6, 15.11, 10.8_
-  - [~] 29.4 Update the accept flow to select the target Track and confirm
+  - [x] 29.4 Update the accept flow to select the target Track and confirm
     - Select the target Track, scroll the first inserted note into view, `aria-live` confirmation naming the Track ("Click and drag the notes to change them", or "Click any step to turn it on or off" for drums)
     - _Requirements: 8.25_
-  - [~] 29.5 Add `features/studio/hintSteps.ts`
+  - [x] 29.5 Add `features/studio/hintSteps.ts`
     - Four hint steps, each at most 100 characters, one step explaining that coloured blocks are notes, higher blocks are higher sounds and left to right is time
     - _Requirements: 15.2, 15.10_
-  - [~] 29.6 Write property test for the thumbnail mark count
+  - [x] 29.6 Write property test for the thumbnail mark count
     - **Property 32: Thumbnail mark count equals pattern size**
     - **Validates: Requirements 8.20, 8.22**
   - [ ]* 29.7 Write property test for thumbnail bounds and text alternative
@@ -459,25 +459,25 @@ Conventions used in this plan:
     - Testing Library tests: literal rendering of a title containing `<img src=x onerror=...>`, one `rect[data-mark]` per note, `img` role and label, one click on Play selects and starts preview (engine mocked), Accept selects the target Track and shows the confirmation naming it, hint steps count and length
     - **Validates: Requirements 8.17, 8.21, 8.24, 8.25, 15.2, 15.10**
 
-- [~] 30. Checkpoint - Day 11.5 complete
+- [x] 30. Checkpoint - Day 11.5 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 12 (Day 12): Decision memory enforcement
 
-- [ ] 31. Memory summary, rejection avoidance and citations
-  - [~] 31.1 Implement `ai/memory.py`
+- [x] 31. Memory summary, rejection avoidance and citations
+  - [x] 31.1 Implement `ai/memory.py`
     - SQL summary (counts by layer and outcome, per feature stats via `jsonb_each_text`, last 10 records), `blocked_features` for features rejected at least 2 times, `refined` neutral, owner and project filtered
     - _Requirements: 11.4, 11.6_
-  - [~] 31.2 Implement `memory_rules.enforce`
+  - [x] 31.2 Implement `memory_rules.enforce`
     - Compute each suggestion's features from its own pattern, drop any that intersect blocked features, explicit-request override from a keyword map (for example "busier" maps to `density=high`), `memory_exhausted` notice and try other candidate layers, never break the rule silently
     - _Requirements: 11.6_
-  - [~] 31.3 Integrate memory into the orchestrator and Rule_Based_Provider
+  - [x] 31.3 Integrate memory into the orchestrator and Rule_Based_Provider
     - Add the summary, blocked features and `allowed_citation_ids` to `LlmInput` and the cache inputs, scoring (+0.5 per accepted feature, -2.0 per rejected feature, extra -5.0 at 2 or more rejections), structured `cited_decision_ids`
     - _Requirements: 11.4, 11.5, 11.6, 11.7, 22.4_
-  - [~] 31.4 Show citations on the card
+  - [x] 31.4 Show citations on the card
     - "Influenced by: {outcome} {layer} on {date}" lines built from stored records, not from the model's prose
     - _Requirements: 11.7_
-  - [~] 31.5 Write property test for rejection avoidance
+  - [x] 31.5 Write property test for rejection avoidance
     - **Property 15: Rejection avoidance is enforced after generation**
     - Use outputs from `MockProvider` that deliberately contain blocked features and refinement text that does and does not request them
     - **Validates: Requirements 11.6**
@@ -488,7 +488,7 @@ Conventions used in this plan:
     - **Property 17: Decision memory summary matches the records**
     - **Validates: Requirements 11.4**
 
-- [~] 32. Checkpoint - Day 12 complete
+- [x] 32. Checkpoint - Day 12 complete
   - Run the full test suite. Ensure all tests pass, ask the user if questions arise.
 
 ### Phase 13 (Day 13): Gemini provider, prompts, cache

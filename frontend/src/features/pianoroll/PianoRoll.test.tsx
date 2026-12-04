@@ -115,7 +115,25 @@ describe('PianoRoll', () => {
     act(() => clock.emit(480, true));
     unmount();
     expect(clock.listeners.size).toBe(0);
-  });  it('does not import store actions; edits go through interactions', () => {
+  });
+
+  it('scrolls to low notes when a reveal is requested, without changing the Project (Req 8.25)', () => {
+    const bass = track('bass');
+    addNote(bass.id, { pitch: 36, startTick: 0, durationTick: 480, velocity: 100 });
+    uiStore.getState().selectTrack(bass.id);
+    render(<PianoRoll />);
+    // Pitch 36 is far below the first view, so it was scrolled into the 420px surface.
+    const y = noteRows()[0]!;
+    expect(y).toBeGreaterThanOrEqual(0);
+    expect(y + 14).toBeLessThanOrEqual(420);
+
+    const version = getState().meta.version;
+    act(() => uiStore.getState().revealNotes(bass.id));
+    expect(getState().meta.version).toBe(version);
+    expect(noteRows()[0]).toBe(y);
+  });
+
+  it('does not import store actions; edits go through interactions', () => {
     expect(source).not.toMatch(/store\/actions/);
     expect(source).toMatch(/createInteractions/);
   });

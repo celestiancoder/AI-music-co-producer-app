@@ -6,6 +6,7 @@ import { createDefaultDocument, getState } from '../../store/projectStore';
 import { suggestionsStore } from '../../store/suggestionsStore';
 import { uiStore } from '../../store/uiStore';
 import { CoProducerPanel } from './CoProducerPanel';
+import { acceptConfirmation } from './aiMessages';
 
 const mocks = vi.hoisted(() => ({
   createDecision: vi.fn(),
@@ -85,11 +86,57 @@ describe('accept and reject', () => {
     const bassTrack = getState().doc.tracks.find((t) => t.type === 'bass');
     expect(bassTrack?.notes).toHaveLength(1);
     expect(uiStore.getState().selectedTrackId).toBe(bassTrack?.id);
-    expect(screen.getByRole('status')).toHaveTextContent(`Added to ${bassTrack?.name}. Click a note to move it.`);
+    expect(screen.getByRole('status')).toHaveTextContent(`Added to "${bassTrack?.name}". Click and drag the notes to change them.`);
     expect(suggestionsStore.getState().suggestions.map((s) => s.id)).toEqual(['b']);
     expect(mocks.createDecision).toHaveBeenCalledWith(
       'p1',
       expect.objectContaining({ outcome: 'accepted', suggestionId: 'a', layer: 'bass', citedDecisionIds: ['c1'] }),
+    );
+  });
+
+  it('drum accept names the track, says to click a step, selects the track and requests a reveal (Req 8.25)', async () => {
+    const drumsSuggestion: Suggestion = {
+      ...bass('d'),
+      layer: 'drums',
+      pattern: {
+        kind: 'drums',
+        stepCount: 16,
+        steps: { kick: [0, 4, 8, 12], snare: [4, 12], closed_hat: [], open_hat: [] },
+      },
+    };
+    await setup([drumsSuggestion]);
+    const nonce = uiStore.getState().revealNonce;
+    const before = getState().meta.version;
+    click(/^Accept$/);
+    await flush();
+    const drumTrack = getState().doc.tracks.find((t) => t.type === 'drums');
+    expect(getState().meta.version).toBe(before + 1);
+    expect(uiStore.getState().selectedTrackId).toBe(drumTrack?.id);
+    expect(uiStore.getState().revealNonce).toBe(nonce + 1);
+    expect(screen.getByRole('status')).toHaveTextContent(
+      `Added to "${drumTrack?.name}". Click any step to turn it on or off.`,
+    );
+  });
+
+  it('the confirmation disappears after a few seconds', async () => {
+    vi.useFakeTimers();
+    try {
+      await setup([bass('a')]);
+      click(/^Accept$/);
+      await flush();
+      expect(screen.getByRole('status')).toHaveTextContent('Added to');
+      await act(async () => {
+        vi.advanceTimersByTime(7000);
+      });
+      expect(screen.queryByRole('status')).toBeNull();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('the confirmation is plain text even when the track name looks like markup', () => {
+    expect(acceptConfirmation('<b>x</b>', false)).toBe(
+      'Added to "<b>x</b>". Click and drag the notes to change them.',
     );
   });
 

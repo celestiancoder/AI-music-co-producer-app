@@ -43,9 +43,10 @@ from app.ai.mapping import (
     new_suggestion_id,
 )
 from app.ai.providers.base import AiProvider, ProviderError, ProviderResult
-from app.ai.providers.rule_based import layer_from_instruction, requested_features, suggestion_feature_keys
+from app.ai import memory_rules
+from app.ai.providers.rule_based import layer_from_instruction, suggestion_feature_keys
 from app.ai.quota import check_quota
-from app.ai.validator import Verdict, validate_suggestions
+from app.ai.validator import validate_suggestions
 from app.auth.verifier import AuthUser
 from app.config import Settings
 from app.db.repos import ai_cache, ai_logs
@@ -100,6 +101,14 @@ class MemorySource(Protocol):
 def empty_memory_source(session: Session, owner_id: uuid.UUID, project_id: uuid.UUID) -> DecisionMemorySummary:
     """Default until app/ai/memory.py exists: no history and nothing blocked."""
     return DecisionMemorySummary(counts_by_layer={}, feature_stats={}, blocked_features={}, recent=[])
+
+
+@dataclass(frozen=True)
+class _MemoryContext:
+    """Inputs of memory_rules.enforce that stay the same for the whole request."""
+
+    memory: DecisionMemorySummary
+    refinement_text: str | None
 
 
 @dataclass
@@ -321,17 +330,19 @@ class AiOrchestrator:
     def _generate(
         self, inp: LlmInput, memory: DecisionMemorySummary, refinement: Refinement | None, run: _Run
     ) -> None:
-        blocked = self._effective_blocked(memory, refinement)
+        rules = _MemoryContext(memory, refinement.instruction if refinement else None)
         timeout = float(self._settings.ai_timeout_seconds)
 
         if self._primary.name == self._fallback.name:
             # The configured provider is already the offline one: no retry, no fallback notice.
             run.provider_name = self._primary.name
-            if self._attempt(self._primary, inp, blocked, run, 1, timeout) is None:
+            found = self._attempt(self._primary, inp, rules, run, 1, timeout)
+            if found is None:
                 return
+            self._mark_memory_exhausted(found, rules, run)
             raise self._no_suggestions(run)
 
-        cause = self._try_primary(inp, blocked, run, timeout)
+        cause = self._try_primary(inp, rules, run, timeout)
         if cause is None:
             return
 
@@ -342,20 +353,22 @@ class AiOrchestrator:
             result = self._fallback.generate(inp, timeout_s=timeout)
         except ProviderError as exc:
             logger.warning("fallback provider failed: %s", exc.cause.value)
+            run.memory_exhausted = False
+            self._mark_memory_exhausted(exc.cause, rules, run)
             raise self._no_suggestions(run) from exc
-        self._accept(result, inp, blocked, run, attempt=3)
+        self._accept(result, inp, rules, run, attempt=3)
         if not run.valid:
             raise self._no_suggestions(run)
 
     def _try_primary(
-        self, inp: LlmInput, blocked: dict[str, set[str]], run: _Run, timeout: float
+        self, inp: LlmInput, rules: _MemoryContext, run: _Run, timeout: float
     ) -> FallbackCause | None:
         """Call the primary provider, retrying once for unusable output. None means success."""
         run.primary_called = True
         first_started = self._timer()
         cause: FallbackCause = FallbackCause.schema_invalid
         for attempt in (1, 2):
-            found = self._attempt(self._primary, inp, blocked, run, attempt, timeout)
+            found = self._attempt(self._primary, inp, rules, run, attempt, timeout)
             if found is None:
                 run.provider_name = self._primary.name
                 return None
@@ -367,7 +380,7 @@ class AiOrchestrator:
         return cause
 
     def _attempt(
-        self, provider: AiProvider, inp: LlmInput, blocked: dict[str, set[str]], run: _Run,
+        self, provider: AiProvider, inp: LlmInput, rules: _MemoryContext, run: _Run,
         attempt: int, timeout: float,
     ) -> FallbackCause | None:
         """One provider call plus validation. Returns None when at least one suggestion is valid."""
@@ -386,40 +399,53 @@ class AiOrchestrator:
             return FallbackCause.network_error
 
         run.add_tokens(result)
-        verdicts = self._accept(result, inp, blocked, run, attempt)
+        memory_dropped = self._accept(result, inp, rules, run, attempt)
         if run.valid:
             return None
         # Every suggestion was dropped. If memory rules alone did it, retrying the model is pointless.
-        run.memory_exhausted = bool(verdicts) and all("blocked_feature" in v.reasons for v in verdicts)
+        run.memory_exhausted = memory_dropped
         return FallbackCause.empty_candidates if run.memory_exhausted else FallbackCause.schema_invalid
 
     def _accept(
-        self, result: ProviderResult, inp: LlmInput, blocked: dict[str, set[str]], run: _Run, attempt: int
-    ) -> list[Verdict]:
-        """Validate a result (this also enforces blocked features) and store the valid part in `run`."""
-        verdicts = validate_suggestions(
-            result.output, inp.snapshot, inp.constraints,
-            memory_blocked=blocked, features_fn=suggestion_feature_keys,
-        )
+        self, result: ProviderResult, inp: LlmInput, rules: _MemoryContext, run: _Run, attempt: int
+    ) -> bool:
+        """Validate a result, enforce decision memory in code, and store the valid part in `run`.
+
+        Returns True when memory rules alone removed every suggestion that passed validation.
+        """
+        verdicts = validate_suggestions(result.output, inp.snapshot, inp.constraints)
         for v in verdicts:
             if v.reasons:
                 run.rejections.append(
                     {"attempt": attempt, "provider": result.provider, "index": v.index, "reasons": list(v.reasons)}
                 )
-        valid = [v.suggestion for v in verdicts if v.suggestion is not None]
-        if valid:
-            run.valid = valid
-            run.discarded = len(verdicts) - len(valid)
+        passed = [v for v in verdicts if v.suggestion is not None]
+        enforced = memory_rules.enforce(
+            [v.suggestion for v in passed if v.suggestion is not None],
+            rules.memory,
+            rules.refinement_text,
+            lambda s: suggestion_feature_keys(s, inp.snapshot),
+        )
+        for i, reasons in enforced.reasons.items():
+            if memory_rules.BLOCKED_FEATURE in reasons:
+                run.rejections.append(
+                    {"attempt": attempt, "provider": result.provider, "index": passed[i].index,
+                     "reasons": list(reasons)}
+                )
+        if enforced.kept:
+            run.valid = enforced.kept
+            run.discarded = len(verdicts) - len(enforced.kept)
             run.target_layer = result.output.target_layer
             run.provider_name = result.provider
             run.model = result.model
-        return verdicts
-
+        return enforced.memory_exhausted
     @staticmethod
-    def _effective_blocked(memory: DecisionMemorySummary, refinement: Refinement | None) -> dict[str, set[str]]:
-        """Blocked features per layer, minus features the refinement text explicitly asks for."""
-        asked = requested_features(refinement.instruction) if refinement else frozenset()
-        return {layer: set(keys) - asked for layer, keys in memory.blocked_features.items()}
+    def _mark_memory_exhausted(cause: FallbackCause, rules: _MemoryContext, run: _Run) -> None:
+        """The offline provider reports "nothing left" as empty_candidates. With blocked features
+        in memory that means the memory rules removed every option, so tell the user (Req 11.6)."""
+        has_blocked = any(rules.memory.blocked_features.values())
+        if cause == FallbackCause.empty_candidates and has_blocked:
+            run.memory_exhausted = True
 
     @staticmethod
     def _no_suggestions(run: _Run) -> AppError:

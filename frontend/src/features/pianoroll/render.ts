@@ -68,6 +68,26 @@ export const setupCanvas = (
 };
 
 export const tickToX = (tick: number, vp: Viewport): number => (tick - vp.scrollTick) * vp.pxPerTick;
+/**
+ * Scroll row that brings a set of pitches into view. Returns the current row when they are already
+ * fully visible, centres the range otherwise, and aligns the top when the range is taller than the view.
+ */
+export function revealScrollRow(
+  pitches: readonly number[],
+  currentRow: number,
+  viewHeight: number,
+  rowHeight: number,
+): number {
+  if (pitches.length === 0) return currentRow;
+  const visibleRows = viewHeight / rowHeight;
+  const maxRow = Math.max(0, MAX_PITCH + 1 - visibleRows);
+  const top = MAX_PITCH - Math.max(...pitches);
+  const bottom = MAX_PITCH - Math.min(...pitches) + 1;
+  if (top >= currentRow && bottom <= currentRow + visibleRows) return currentRow;
+  const wanted = bottom - top >= visibleRows ? top : (top + bottom) / 2 - visibleRows / 2;
+  return Math.min(maxRow, Math.max(0, wanted));
+}
+
 export const xToTick = (x: number, vp: Viewport): number => x / vp.pxPerTick + vp.scrollTick;
 /** Top edge of the row for a pitch. */
 export const pitchToY = (pitch: number, vp: Viewport): number =>

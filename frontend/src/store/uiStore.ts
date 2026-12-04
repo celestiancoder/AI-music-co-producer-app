@@ -10,6 +10,10 @@ export interface UiState {
   gridDivision: GridDivision;
   selectedTrackId: string | null;
   tool: EditorTool;
+  /** Bumped by revealNotes. The Piano_Roll scrolls to the selected Track's notes when it changes. */
+  revealNonce: number;
+  /** Selects the Track and asks the Piano_Roll to scroll its notes into view (UI only, Req 8.25). */
+  revealNotes(trackId: string): void;
   setPlaybackTick(tick: number): void;
   setSelectedNoteIds(ids: string[]): void;
   clearNoteSelection(): void;
@@ -21,8 +25,9 @@ export interface UiState {
 
 const initialData = (): Pick<
   UiState,
-  'playbackTick' | 'selectedNoteIds' | 'gridDivision' | 'selectedTrackId' | 'tool'
+  'playbackTick' | 'selectedNoteIds' | 'gridDivision' | 'selectedTrackId' | 'tool' | 'revealNonce'
 > => ({
+  revealNonce: 0,
   playbackTick: 0,
   selectedNoteIds: [],
   gridDivision: '1/16',
@@ -39,6 +44,12 @@ export const uiStore = createStore<UiState>()((set) => ({
   // Changing the Track drops the note selection, since those notes are on another Track.
   selectTrack: (id) =>
     set((s) => (s.selectedTrackId === id ? s : { selectedTrackId: id, selectedNoteIds: [] })),
+  revealNotes: (trackId) =>
+    set((s) => ({
+      selectedTrackId: trackId,
+      selectedNoteIds: s.selectedTrackId === trackId ? s.selectedNoteIds : [],
+      revealNonce: s.revealNonce + 1,
+    })),
   setTool: (t) => set({ tool: t }),
   reset: () => set(initialData()),
 }));
