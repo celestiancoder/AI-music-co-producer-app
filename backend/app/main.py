@@ -210,7 +210,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     assert_no_exposed_secrets()
     settings = settings or get_settings()
     configure_logging(settings)
-    app = FastAPI(title="AI Music Co-Producer API", version="1.0.0", lifespan=_lifespan)
+    # FastAPI's built-in OpenTelemetry layer is not used here; turn it off so a
+    # mismatched opentelemetry-api can never break requests.
+    app = FastAPI(
+        title="AI Music Co-Producer API",
+        version="1.0.0",
+        lifespan=_lifespan,
+        telemetry={"tracing": False, "metrics": False, "logs": False},
+    )
     app.state.settings = settings
 
     app.add_exception_handler(AppError, _app_error_handler)
